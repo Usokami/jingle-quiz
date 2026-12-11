@@ -96,13 +96,17 @@ const messageHandlers = {
     show('podium');
   },
 
-  kicked() {
-    connection.stop();
-    clearSession(pin);
-    $('#me').hidden = true;
-    show('kicked');
-  },
+  kicked() { leaveGame('kicked'); },
+  cancelled() { leaveGame('cancelled'); },       // host backed out of the lobby
 };
+
+// Stops reconnecting, forgets this game and shows a final screen.
+function leaveGame(finalScreenId) {
+  connection.stop();
+  clearSession(pin);
+  $('#me').hidden = true;
+  show(finalScreenId);
+}
 
 function onMessage(m) {
   if (dispatchGame(m)) return;            // a game module may consume it (rush_*)

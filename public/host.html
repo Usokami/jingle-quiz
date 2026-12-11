@@ -48,11 +48,17 @@
 <!-- Lobby -->
 <section class="screen" id="lobby" hidden>
   <div class="join-banner pop">
-    <div><small>Join at</small><span class="url" id="joinUrl"></span></div>
+    <div class="join-qr">
+      <img id="joinQr" alt="QR code: scan with a phone camera to join" width="190" height="190">
+      <button class="btn ghost qr-full" id="qrFull">⛶ Full screen</button>
+    </div>
     <div><small>Game PIN</small><span class="pinnum" id="pin"></span></div>
   </div>
   <div class="top wide">
-    <span class="pill">👥 <span id="pcount">0</span> players</span>
+    <div class="lobby-left">
+      <button class="btn ghost" id="lobbyBack">← Back</button>
+      <span class="pill">👥 <span id="pcount">0</span> players</span>
+    </div>
     <h2 style="margin:0" id="lobbyTitle"></h2>
     <button class="btn green" id="startBtn" disabled>Start ▶</button>
   </div>
@@ -104,6 +110,15 @@
   <div class="rows" id="pRest" style="width:min(600px,100%)"></div>
   <button class="btn gold" id="newBtn">New game</button>
 </section>
+
+<!-- Full-screen QR code (opened from the lobby) -->
+<div class="qr-overlay" id="qrOverlay" hidden role="dialog" aria-modal="true" aria-label="Scan to join">
+  <button class="qr-close" id="qrClose" aria-label="Close full screen">✕</button>
+  <img id="qrBig" alt="QR code: scan with a phone camera to join">
+  <div class="qr-pin"><small>Game PIN</small><span id="qrBigPin"></span></div>
+  <p class="qr-address" id="qrBigUrl"></p>
+  <p class="qr-hint">Click anywhere or press Esc to close</p>
+</div>
 
 <script src="/js/common.js"></script>
 <script src="/js/rush-host.js"></script>

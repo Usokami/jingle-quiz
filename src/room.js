@@ -136,6 +136,14 @@ class Room {
     ranked.forEach((p, i) => this.toPlayer(p, { t: 'podium', rank: i + 1, of: ranked.length, score: p.score }));
   }
 
+  // The host backed out before starting. Tells everyone and shuts the room down; returns false once play has begun.
+  cancel() {
+    if (this.state !== 'lobby') return false;
+    for (const player of this.players.values()) send(player.ws, { t: 'cancelled' });
+    this.dispose();
+    return true;
+  }
+
   dispose() {
     clearTimeout(this.timer);
     for (const player of this.players.values()) if (player.ws) player.ws.close();

@@ -5,7 +5,7 @@
 const { WebSocketServer } = require('ws');
 const { WS_MAX_PAYLOAD_BYTES } = require('./config');
 const { send, sendError } = require('./messaging');
-const { addGame, findGame } = require('./registry');
+const { addGame, findGame, removeGame } = require('./registry');
 const { clientIp } = require('./network');
 const { checkHostPassword } = require('./host-auth');
 const { createGame } = require('../games');
@@ -44,6 +44,7 @@ function handleHostMessage(game, message) {
     case 'next': return game.next();
     case 'kick': return game.kick(message.id);
     case 'end': return game.podium();
+    case 'cancel': if (game.cancel()) removeGame(game.pin); return;
   }
 }
 

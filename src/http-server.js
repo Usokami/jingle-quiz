@@ -1,11 +1,12 @@
 'use strict';
-// HTTP layer: static files from /public, page shortcuts (/host, /play) and two small JSON endpoints.
+// HTTP layer: static files from /public, page shortcuts (/host, /play) and a few small API endpoints (JSON, plus the join QR code).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { PORT, PUBLIC_DIR, PAGE_ROUTES, MIME_TYPES } = require('./config');
 const { lanAddresses } = require('./network');
 const { isPasswordRequired } = require('./host-auth');
+const { joinQrSvg } = require('./qr');
 const { publicConfig: rushPublicConfig } = require('../games/rush');
 
 const API_ROUTES = {
@@ -24,6 +25,13 @@ function respondWithJson(res, body) {
   res.end(JSON.stringify(body));
 }
 
+function respondWithQr(res, query) {
+  const svg = joinQrSvg(new URLSearchParams(query).get('text'));
+  if (!svg) return respondWithText(res, 400, 'Bad request');
+  res.writeHead(200, { 'Content-Type': MIME_TYPES['.svg'], 'Cache-Control': 'public, max-age=3600' });
+  res.end(svg);
+}
+
 function serveStaticFile(res, urlPath) {
   let file;
   try { file = path.join(PUBLIC_DIR, path.normalize(decodeURIComponent(urlPath))); }
@@ -39,7 +47,8 @@ function serveStaticFile(res, urlPath) {
 
 function createHttpServer() {
   return http.createServer((req, res) => {
-    const urlPath = req.url.split('?')[0];
+    const [urlPath, query = ''] = req.url.split('?');
+    if (urlPath === '/api/qr') return respondWithQr(res, query);
     const api = Object.hasOwn(API_ROUTES, urlPath) && API_ROUTES[urlPath];
     if (api) return respondWithJson(res, api());
     serveStaticFile(res, PAGE_ROUTES[urlPath] || urlPath);

@@ -13,6 +13,7 @@ function generatePin() {
 
 const addGame = game => games.set(game.pin, game);
 const findGame = pin => games.get(pin);
+const removeGame = pin => games.delete(pin);
 
 function isAbandoned(game, now) {
   const idleMs = now - game.lastActive;
@@ -32,4 +33,4 @@ function startSweeper() {
   setInterval(sweepAbandonedGames, SWEEP_INTERVAL_MS).unref();
 }
 
-module.exports = { generatePin, addGame, findGame, startSweeper };
+module.exports = { generatePin, addGame, findGame, removeGame, startSweeper };

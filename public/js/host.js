@@ -74,7 +74,43 @@ $('#createBtn').addEventListener('click', () => {
 
 // Every "next" style button advances the game by one step.
 $('#startBtn').onclick = $('#skipBtn').onclick = $('#rNext').onclick = $('#sNext').onclick = () => sendToServer({ t: 'next' });
+// Back out of a game that hasn't started: closes it for everyone and returns to the game picker.
+$('#lobbyBack').onclick = () => {
+  const waiting = $('#players').children.length;
+  if (waiting && !confirm(`Close this game? ${waiting} player${waiting === 1 ? '' : 's'} will be sent home.`)) return;
+  sendToServer({ t: 'cancel' });
+  sessionStorage.removeItem(HOST_SESSION_KEY);
+  show('home');
+};
 $('#newBtn').onclick = () => { sessionStorage.removeItem(HOST_SESSION_KEY); location.reload(); };
+
+// ===== Full-screen QR code (easy to scan from the back of a room) =====
+const qrOverlay = $('#qrOverlay');
+let qrIsBrowserFullscreen = false;
+
+function openQrFullscreen() {
+  $('#qrBig').src = $('#joinQr').getAttribute('src');
+  $('#qrBigPin').textContent = $('#pin').textContent;
+  $('#qrBigUrl').textContent = $('#joinQr').dataset.address;
+  qrOverlay.hidden = false;
+  // The overlay already fills the page; real browser full screen hides the tabs and address bar too.
+  if (qrOverlay.requestFullscreen) qrOverlay.requestFullscreen().catch(() => {});
+}
+
+function closeQrFullscreen() {
+  if (qrOverlay.hidden) return;
+  qrOverlay.hidden = true;
+  qrIsBrowserFullscreen = false;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+
+$('#qrFull').onclick = $('#joinQr').onclick = openQrFullscreen;
+qrOverlay.onclick = closeQrFullscreen;                         // also covers the ✕ button inside it
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeQrFullscreen(); });
+document.addEventListener('fullscreenchange', () => {          // leaving browser full screen (Esc) closes the overlay
+  if (document.fullscreenElement === qrOverlay) qrIsBrowserFullscreen = true;
+  else if (qrIsBrowserFullscreen) closeQrFullscreen();
+});
 
 // ===== Rendering helpers =====
 function choiceTiles(choices, correctIndex) {
@@ -91,6 +127,9 @@ function rankRow({ position, name, score, streak, points, delaySeconds }) {
     el('span', {}, `${position}. ${name}`, streak >= 2 ? ` 🔥${streak}` : ''),
     el('span', {}, String(score), points ? el('span', { class: 'pts' }, '+' + points) : null));
 }
+
+// The link inside the QR code: opens the join form with the game PIN already filled in.
+const joinLink = (address, pin) => `${location.protocol}//${address}/play?pin=${pin}`;
 
 const questionLabel = m => `Question ${m.index + 1} of ${m.total}`;
 
@@ -116,7 +155,9 @@ const messageHandlers = {
   created(m) {
     sessionStorage.setItem(HOST_SESSION_KEY, JSON.stringify({ pin: m.pin, key: m.key }));
     if ($('#hostPassword').value) sessionStorage.setItem(HOST_PASSWORD_KEY, $('#hostPassword').value);
-    $('#joinUrl').textContent = joinAddress(m);
+    const address = joinAddress(m);
+    $('#joinQr').dataset.address = address;          // shown only in the full-screen view
+    $('#joinQr').src = '/api/qr?text=' + encodeURIComponent(joinLink(address, m.pin));
     $('#pin').textContent = m.pin;
     $('#qPin').textContent = m.pin;
     $('#lobbyTitle').textContent = m.title;

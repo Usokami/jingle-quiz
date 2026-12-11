@@ -4,7 +4,21 @@
 .join-banner { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; background: #fff; color: #1a1a1a; border-radius: 18px; padding: 18px 36px; }
 .join-banner .pinnum { font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; letter-spacing: .06em; line-height: 1; }
 .join-banner small { display: block; font-weight: 700; color: #555; }
-.join-banner .url { font-size: 1.4rem; font-weight: 800; color: var(--red); }
+.join-qr { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.join-qr img { width: 190px; height: 190px; display: block; }
+.join-qr img { cursor: zoom-in; }
+.join-qr .qr-full { color: #1a1a1a; border-color: #bbb; padding: 6px 14px; font-size: .9rem; }
+
+/* Full-screen QR: white, as large as fits, readable from the back of a room */
+.qr-overlay { position: fixed; inset: 0; z-index: 1000; background: #fff; color: #1a1a1a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: zoom-out; }
+.qr-overlay img { width: min(64vh, 92vw); height: min(64vh, 92vw); display: block; }
+.qr-pin { text-align: center; }
+.qr-pin small { display: block; font-weight: 700; color: #555; }
+.qr-pin span { font-size: clamp(3rem, 11vh, 7rem); font-weight: 900; letter-spacing: .06em; line-height: 1; }
+.qr-address { margin: 0; font-size: clamp(1rem, 3vh, 1.8rem); font-weight: 800; color: var(--red); }
+.qr-hint { margin: 0; font-size: .9rem; color: #777; }
+.qr-close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #ccc; background: #fff; color: #1a1a1a; font-size: 1.4rem; font-weight: 800; cursor: pointer; }
+.lobby-left { display: flex; align-items: center; gap: 12px; }
 .players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 1100px; }
 .player { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 1.2rem; cursor: pointer; }
 .player:hover { text-decoration: line-through; background: rgba(200,40,58,.4); }
