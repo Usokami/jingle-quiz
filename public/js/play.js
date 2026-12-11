@@ -1,0 +1,136 @@
+// Player (phone) page: joins a game by PIN and renders each server message.
+// Rush's screens live in rush-player.js and plug in through registerGame().
+//
+// Sections: configuration · state · network · join form · message handlers · question screens
+
+// ===== Configuration =====
+const SESSION_KEY_PREFIX = 'jq:';                          // localStorage: remembers who we are in each game
+const PODIUM_MEDALS = ['🏆', '🥈', '🥉'];
+const PARTICIPATION_MEDAL = '🎁';
+const MIN_STREAK_TO_SHOW = 2;
+
+// ===== Saved session (so a refresh or dropped connection rejoins as the same player) =====
+const sessionKey = gamePin => SESSION_KEY_PREFIX + gamePin;
+const loadSession = gamePin => gamePin ? JSON.parse(localStorage.getItem(sessionKey(gamePin)) || 'null') : null;
+const saveSession = (gamePin, value) => localStorage.setItem(sessionKey(gamePin), JSON.stringify(value));
+const clearSession = gamePin => localStorage.removeItem(sessionKey(gamePin));
+
+// ===== State =====
+const timers = createTimerController();
+let pin = (new URLSearchParams(location.search).get('pin') || '').trim();
+let session = loadSession(pin);        // { id, name } once the server has accepted us, else just { name }
+let hasJoined = false;
+
+// ===== Network =====
+const connection = connect(rejoinIfSaved, onMessage);
+const sendToServer = message => connection.send(message);
+initGames({ send: sendToServer });
+
+function rejoinIfSaved() {
+  if (session) sendToServer({ t: 'join', pin, id: session.id, name: session.name });
+}
+
+// ===== Join form =====
+$('#pin').value = pin;
+(pin ? $('#name') : $('#pin')).focus();
+
+$('#joinForm').addEventListener('submit', event => {
+  event.preventDefault();
+  pin = $('#pin').value.trim();
+  const name = $('#name').value.trim();
+  if (!pin) return $('#joinErr').textContent = 'Enter the game PIN';
+  if (!name) return $('#joinErr').textContent = 'Pick a nickname';
+  $('#joinErr').textContent = '';
+  session = { name };
+  sendToServer({ t: 'join', pin, name });
+});
+
+// ===== Message handlers (one per server message type) =====
+const messageHandlers = {
+  error(m) {
+    if (!hasJoined) { session = null; clearSession(pin); show('join'); }   // join attempt rejected: back to the form
+    $('#joinErr').textContent = m.msg;
+  },
+
+  joined(m) {
+    hasJoined = true;
+    session = { id: m.id, name: m.name };
+    saveSession(m.pin, session);
+    history.replaceState(null, '', '/play?pin=' + m.pin);
+    $('#me').hidden = false;
+    $('#meName').textContent = m.name;
+    show('lobby');
+  },
+
+  question: showQuestion,
+
+  answered(m) {
+    timers.stop();
+    $('#answeredSym').textContent = SYMBOLS[m.choice];
+    show('answered');
+  },
+
+  result(m) {
+    timers.stop();
+    const outcome = m.correct ? 'correct' : m.answered ? 'wrong' : 'timeout';
+    $('#result').className = 'screen ' + (m.correct ? 'good' : 'bad');
+    $('#resMark').textContent = { correct: '✅', wrong: '❌', timeout: '⌛' }[outcome];
+    $('#resTitle').textContent = { correct: 'Correct!', wrong: 'Not quite', timeout: "Time's up" }[outcome];
+    $('#resPoints').textContent = '+' + m.points + ' points';
+    $('#resStreak').textContent = m.streak >= MIN_STREAK_TO_SHOW ? `🔥 Answer streak: ${m.streak}` : '';
+    $('#resRank').textContent = `You're #${m.rank} of ${m.of}`;
+    $('#resCorrect').textContent = m.correct ? '' : 'Correct answer: ' + m.correctText;
+    $('#meScore').textContent = m.score;
+    show('result');
+  },
+
+  wait() { timers.stop(); show('wait'); },
+
+  podium(m) {
+    timers.stop();
+    $('#podMark').textContent = PODIUM_MEDALS[m.rank - 1] || PARTICIPATION_MEDAL;
+    $('#podTitle').textContent = m.rank <= PODIUM_MEDALS.length ? `You placed #${m.rank}!` : `You finished #${m.rank} of ${m.of}`;
+    $('#podScore').textContent = m.score + ' points';
+    $('#meScore').textContent = m.score;
+    clearSession(pin);
+    show('podium');
+  },
+
+  kicked() {
+    connection.stop();
+    clearSession(pin);
+    $('#me').hidden = true;
+    show('kicked');
+  },
+};
+
+function onMessage(m) {
+  if (dispatchGame(m)) return;            // a game module may consume it (rush_*)
+  const handler = messageHandlers[m.t];
+  if (handler) handler(m);
+}
+
+// ===== Question screens =====
+function showQuestion(m) {
+  timers.stop();
+  const label = `${m.index + 1} / ${m.total}`;
+
+  const openAnswers = () => {
+    $('#ansNum').textContent = label;
+    $('#ansText').textContent = m.text;
+    const buttons = $('#ansChoices');
+    buttons.replaceChildren(...m.choices.map((text, i) =>
+      el('button', { class: 'choice c' + i, onclick: () => sendToServer({ t: 'answer', choice: i }) },
+        el('span', { class: 'sym' }, SYMBOLS[i]), el('span', {}, text))));
+    buttons.style.gridTemplateRows = m.choices.length > 2 ? '1fr 1fr' : '1fr';
+    show('answer');
+    timers.run($('#ansBar'), $('#ansTime'), m.timeMs, m.fullMs);
+  };
+
+  if (m.readyMs > 0) {
+    $('#readyNum').textContent = 'Question ' + label;
+    $('#readyText').textContent = m.text;
+    show('ready');
+  }
+  timers.afterReady(m.readyMs, $('#readyCount'), openAnswers);
+}

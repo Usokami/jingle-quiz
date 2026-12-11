@@ -1,0 +1,13 @@
+# Render Blueprint — deploys Jingle Quiz as one always-on Node web service.
+# Dashboard: New + > Blueprint > pick this repo. Render asks for HOST_PASSWORD when it creates the service.
+services:
+  - type: web
+    name: jingle-quiz
+    runtime: node
+    plan: free                  # free instances sleep after ~15 min idle; use "starter" to keep it awake
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /          # Render restarts the service if this stops answering
+    envVars:
+      - key: HOST_PASSWORD      # required to create a game; you type it in the Render dashboard
+        sync: false

@@ -1,0 +1,65 @@
+{
+  "title": "Christmas Trivia",
+  "questions": [
+    {
+      "q": "Which country is usually credited with starting the Christmas tree tradition?",
+      "choices": ["France", "Germany", "Norway", "USA"],
+      "answer": 1,
+      "time": 20
+    },
+    {
+      "q": "Counting Rudolph, how many reindeer pull Santa's sleigh?",
+      "choices": ["7", "8", "9", "12"],
+      "answer": 2,
+      "time": 15
+    },
+    {
+      "q": "People traditionally kiss under which plant?",
+      "choices": ["Holly", "Ivy", "Poinsettia", "Mistletoe"],
+      "answer": 3,
+      "time": 15
+    },
+    {
+      "q": "\"Feliz Navidad\" means Merry Christmas in which language?",
+      "choices": ["Spanish", "Italian", "Portuguese", "French"],
+      "answer": 0,
+      "time": 15
+    },
+    {
+      "q": "St. Nicholas was born in a town that is now part of which country?",
+      "choices": ["Greece", "Italy", "Turkey", "Finland"],
+      "answer": 2,
+      "time": 20
+    },
+    {
+      "q": "Boxing Day is celebrated on December 26.",
+      "choices": ["True", "False"],
+      "answer": 0,
+      "time": 10
+    },
+    {
+      "q": "What colour are mistletoe berries?",
+      "choices": ["Red", "White", "Black", "Blue"],
+      "answer": 1,
+      "time": 15
+    },
+    {
+      "q": "Panettone is a traditional Christmas bread from which country?",
+      "choices": ["Germany", "Spain", "Austria", "Italy"],
+      "answer": 3,
+      "time": 15
+    },
+    {
+      "q": "Santa Claus Village on the Arctic Circle is in which Finnish city?",
+      "choices": ["Rovaniemi", "Helsinki", "Tampere", "Oulu"],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "In the carol \"The Twelve Days of Christmas\", what is given on the first day?",
+      "choices": ["Two turtle doves", "A partridge in a pear tree", "Five gold rings", "Three French hens"],
+      "answer": 1,
+      "time": 20
+    }
+  ]
+}

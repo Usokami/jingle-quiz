@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jingle Quiz – Play</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/play.css">
+</head>
+<body>
+
+<section class="screen" id="join">
+  <h1 class="logo">Jingle<span>Quiz</span></h1>
+  <form class="card" id="joinForm">
+    <input class="field" id="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Game PIN" aria-label="Game PIN">
+    <input class="field" id="name" autocomplete="off" maxlength="20" placeholder="Nickname" aria-label="Nickname">
+    <button class="btn" id="joinBtn">Join</button>
+    <p class="err" id="joinErr"></p>
+  </form>
+</section>
+
+<section class="screen" id="lobby" hidden>
+  <div class="mark">🎅</div>
+  <h2 style="margin:0">You're in!</h2>
+  <p class="sub">See your nickname on the big screen?<br>Wait for the host to start.</p>
+</section>
+
+<section class="screen" id="ready" hidden>
+  <span class="pill" id="readyNum"></span>
+  <h2 id="readyText" style="font-size:1.5rem;max-width:600px"></h2>
+  <p class="big pop" id="readyCount"></p>
+</section>
+
+<section class="screen" id="answer" hidden>
+  <div class="bar"><span id="ansNum"></span><span class="pill" id="ansTime"></span></div>
+  <div class="timerbar"><div id="ansBar"></div></div>
+  <p id="ansText" style="margin:4px 0;font-weight:700"></p>
+  <div class="choices" id="ansChoices"></div>
+</section>
+
+<section class="screen" id="answered" hidden>
+  <div class="mark pop" id="answeredSym"></div>
+  <h2 style="margin:0">Answer locked in!</h2>
+  <p class="sub">Were you fast enough?</p>
+</section>
+
+<section class="screen" id="result" hidden>
+  <div class="mark pop" id="resMark"></div>
+  <h2 id="resTitle" style="margin:0;font-size:2rem"></h2>
+  <span class="pill" id="resPoints"></span>
+  <p id="resStreak" style="margin:0;font-weight:700"></p>
+  <p class="sub" id="resRank"></p>
+  <p class="sub" id="resCorrect"></p>
+</section>
+
+<section class="screen" id="wait" hidden>
+  <div class="mark">⏳</div>
+  <h2 style="margin:0">Hang tight…</h2>
+  <p class="sub">You'll join in on the next question.</p>
+</section>
+
+<section class="screen" id="podium" hidden>
+  <div class="mark pop" id="podMark"></div>
+  <h2 id="podTitle" style="margin:0;font-size:2rem"></h2>
+  <p class="sub" id="podScore"></p>
+  <a class="btn gold" href="/" style="text-decoration:none">Play again</a>
+</section>
+
+<section class="screen" id="kicked" hidden>
+  <div class="mark">🦌</div>
+  <h2 style="margin:0">You were removed from the game</h2>
+  <a class="btn" href="/" style="text-decoration:none">Back</a>
+</section>
+
+<div class="me" id="me" hidden><span id="meName"></span><span id="meScore">0</span></div>
+
+<script src="/js/common.js"></script>
+<script src="/js/rush-player.js"></script>
+<script src="/js/play.js"></script>
+</body>
+</html>

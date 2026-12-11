@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jingle Quiz – Host</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/host.css">
+</head>
+<body>
+
+<!-- Home: pick a game -->
+<section class="screen" id="home" style="justify-content:center">
+  <h1 class="logo">Jingle<span>Quiz</span> 🎄</h1>
+  <p class="sub">Choose a game to host — players join on their phones</p>
+  <div class="card" id="passwordBox" hidden>
+    <input class="field" id="hostPassword" type="password" autocomplete="current-password" placeholder="Host password" aria-label="Host password">
+    <p class="err" id="homeErr"></p>
+  </div>
+  <div class="games">
+    <button class="gamecard" id="pickQuiz">
+      <span class="ico">🎁</span><h2>Christmas Quiz</h2>
+      <p>Multiple-choice questions. Faster correct answers score more.</p>
+    </button>
+  </div>
+</section>
+
+<!-- Setup: quiz -->
+<section class="screen" id="setup" hidden style="justify-content:center">
+  <h1 class="logo">Jingle<span>Quiz</span> 🎄</h1>
+  <p class="sub">Host a live quiz — players join on their phones</p>
+  <div class="card" style="width:min(560px,100%)">
+    <div class="opts">
+      <label><input type="radio" name="src" value="builtin" checked> Built-in Christmas Trivia (10 questions)</label>
+      <label><input type="radio" name="src" value="custom"> My own quiz (JSON)</label>
+    </div>
+    <div id="customBox" hidden class="opts">
+      <input type="file" id="file" accept=".json,application/json">
+      <textarea id="json" spellcheck="false" placeholder='{"title":"My quiz","questions":[{"q":"2 + 2 = ?","choices":["3","4","5","22"],"answer":1,"time":20}]}'></textarea>
+      <small class="sub"><code>answer</code> is the index of the right choice (0 = first). 2–4 choices, <code>time</code> in seconds.</small>
+    </div>
+    <button class="btn" id="createBtn">Create game</button>
+    <button class="btn ghost backBtn">← Back</button>
+    <p class="err" id="setupErr"></p>
+  </div>
+</section>
+
+<!-- Lobby -->
+<section class="screen" id="lobby" hidden>
+  <div class="join-banner pop">
+    <div><small>Join at</small><span class="url" id="joinUrl"></span></div>
+    <div><small>Game PIN</small><span class="pinnum" id="pin"></span></div>
+  </div>
+  <div class="top wide">
+    <span class="pill">👥 <span id="pcount">0</span> players</span>
+    <h2 style="margin:0" id="lobbyTitle"></h2>
+    <button class="btn green" id="startBtn" disabled>Start ▶</button>
+  </div>
+  <p class="sub" id="lobbyHint">Waiting for players… (click a name to remove it)</p>
+  <div class="players" id="players"></div>
+</section>
+
+<!-- Question -->
+<section class="screen" id="question" hidden>
+  <div class="top wide">
+    <span class="pill" id="qNum"></span>
+    <span class="pill">PIN <span id="qPin"></span></span>
+    <button class="btn ghost" id="skipBtn">Skip ⏭</button>
+  </div>
+  <p class="qtext wide pop" id="qText"></p>
+  <div class="timerbar wide"><div id="qBar"></div></div>
+  <div class="mid wide">
+    <div class="circle" id="qTime"></div>
+    <div class="big" id="qReady" style="font-size:4rem"></div>
+    <div class="count"><b id="qAnswers">0</b>answers</div>
+  </div>
+  <div class="choices wide" id="qChoices"></div>
+</section>
+
+<!-- Reveal -->
+<section class="screen" id="reveal" hidden>
+  <div class="top wide">
+    <span class="pill" id="rNum"></span>
+    <button class="btn green" id="rNext">Next ▶</button>
+  </div>
+  <p class="qtext wide" id="rText"></p>
+  <div class="bars wide" id="rBars"></div>
+  <div class="choices wide" id="rChoices"></div>
+</section>
+
+<!-- Scoreboard -->
+<section class="screen" id="scoreboard" hidden>
+  <div class="top wide">
+    <h2 style="margin:0;font-size:2.4rem">🏅 Scoreboard</h2>
+    <button class="btn green" id="sNext">Next ▶</button>
+  </div>
+  <div class="rows" id="sRows"></div>
+</section>
+
+<!-- Podium -->
+<section class="screen" id="podium" hidden>
+  <h1 class="logo" id="pTitle" style="font-size:3rem"></h1>
+  <div class="podium" id="pSteps"></div>
+  <div class="rows" id="pRest" style="width:min(600px,100%)"></div>
+  <button class="btn gold" id="newBtn">New game</button>
+</section>
+
+<script src="/js/common.js"></script>
+<script src="/js/rush-host.js"></script>
+<script src="/js/host.js"></script>
+</body>
+</html>

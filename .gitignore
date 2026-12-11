@@ -1,0 +1,13 @@
+# dependencies (Render runs `npm install`)
+node_modules/
+
+# secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# logs and OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

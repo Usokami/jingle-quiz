@@ -1,0 +1,48 @@
+'use strict';
+// Loading and validating quiz definitions (questions.json or a quiz pasted on the host screen).
+const fs = require('fs');
+const { DEFAULT_QUIZ_PATH } = require('./config');
+
+const LIMITS = {
+  maxQuestions: 100,
+  minChoices: 2,
+  maxChoices: 4,
+  maxTitleLength: 100,
+  maxQuestionLength: 300,
+  maxChoiceLength: 120,
+  defaultSeconds: 20,
+  minSeconds: 5,
+  maxSeconds: 120,
+};
+
+function validateQuestion(raw, number) {
+  if (!raw || typeof raw.q !== 'string' || !raw.q.trim()) throw new Error(`Question ${number}: missing "q" text`);
+
+  const choices = Array.isArray(raw.choices) ? raw.choices.map(c => String(c).slice(0, LIMITS.maxChoiceLength)) : [];
+  if (choices.length < LIMITS.minChoices || choices.length > LIMITS.maxChoices)
+    throw new Error(`Question ${number}: needs 2–4 "choices"`);
+
+  const answer = Number(raw.answer);
+  if (!Number.isInteger(answer) || answer < 0 || answer >= choices.length)
+    throw new Error(`Question ${number}: "answer" must be a choice index 0–${choices.length - 1}`);
+
+  const time = Math.min(LIMITS.maxSeconds, Math.max(LIMITS.minSeconds, Number(raw.time) || LIMITS.defaultSeconds));
+  return { q: raw.q.trim().slice(0, LIMITS.maxQuestionLength), choices, answer, time };
+}
+
+// Returns a clean { title, questions } or throws an Error whose message is shown to the host.
+function validateQuiz(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.questions) || !raw.questions.length)
+    throw new Error('Quiz needs a non-empty "questions" array');
+  if (raw.questions.length > LIMITS.maxQuestions) throw new Error(`At most ${LIMITS.maxQuestions} questions`);
+  return {
+    title: String(raw.title || 'Quiz').slice(0, LIMITS.maxTitleLength),
+    questions: raw.questions.map((question, index) => validateQuestion(question, index + 1)),
+  };
+}
+
+function loadDefaultQuiz() {
+  return validateQuiz(JSON.parse(fs.readFileSync(DEFAULT_QUIZ_PATH, 'utf8')));
+}
+
+module.exports = { validateQuiz, loadDefaultQuiz };

@@ -1,0 +1,130 @@
+// Shared client helpers for Jingle Quiz. Loaded first by every page.
+//
+// Sections: constants · game-module registry · DOM helpers · network · timers · snowfall
+
+// ===== Constants =====
+const SYMBOLS = ['★', '🎄', '🔔', '❄'];   // answer symbols, matching the colour classes .c0–.c3
+
+// ===== Game-module registry =====
+// A game's screens live in their own script (e.g. rush-host.js / rush-player.js), which calls
+// registerGame({ init(ctx), onMsg(m) }). A page runs dispatchGame(message) before its own handlers:
+// a module's onMsg returns true to consume the message, false to let the page see it too.
+const GAME_MODULES = [];
+const registerGame = module => GAME_MODULES.push(module);
+const initGames = context => GAME_MODULES.forEach(g => g.init && g.init(context));
+const dispatchGame = message => GAME_MODULES.some(g => g.onMsg && g.onMsg(message));
+
+// ===== DOM helpers =====
+const $ = selector => document.querySelector(selector);
+
+// Shows the .screen with this id and hides every other screen.
+function show(screenId) {
+  document.querySelectorAll('.screen').forEach(screen => { screen.hidden = screen.id !== screenId; });
+}
+
+// Tiny element builder: el('div', { class: 'x', onclick: fn }, child, 'text', ...)
+function el(tag, attrs = {}, ...children) {
+  const element = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) {
+    if (name === 'class') element.className = value;
+    else if (name.startsWith('on')) element.addEventListener(name.slice(2), value);
+    else element.setAttribute(name, value);
+  }
+  for (const child of children) if (child != null) element.append(child);
+  return element;
+}
+
+// ===== Network =====
+const RECONNECT_DELAY_MS = 1000;
+
+// WebSocket to the game server with automatic reconnect. onOpen runs on every (re)connect.
+function connect(onOpen, onMessage) {
+  let socket, stopped = false;
+  const open = () => {
+    socket = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
+    socket.onopen = onOpen;
+    socket.onmessage = event => { try { onMessage(JSON.parse(event.data)); } catch (err) { console.error(err); } };
+    socket.onclose = () => { if (!stopped) setTimeout(open, RECONNECT_DELAY_MS); };
+  };
+  open();
+  return {
+    send(message) { if (socket && socket.readyState === 1) socket.send(JSON.stringify(message)); },
+    stop() { stopped = true; socket && socket.close(); },
+  };
+}
+
+// ===== Timers =====
+// Animates a shrinking bar and/or a seconds number over `ms`. Returns a cancel function.
+function runTimer(barElement, numberElement, ms, fullMs = ms) {
+  let frame;
+  const endsAt = performance.now() + ms;
+  const tick = () => {
+    const left = Math.max(0, endsAt - performance.now());
+    if (barElement) barElement.style.transform = `scaleX(${left / fullMs})`;
+    if (numberElement) numberElement.textContent = Math.ceil(left / 1000);
+    if (left > 0) frame = requestAnimationFrame(tick);
+  };
+  tick();
+  return () => cancelAnimationFrame(frame);
+}
+
+// Owns one screen's timers so they can all be cancelled together when the screen changes.
+function createTimerController() {
+  let cancelAnimation = () => {};
+  let pendingTimeout;
+  return {
+    stop() { cancelAnimation(); clearTimeout(pendingTimeout); },
+
+    // Shrinking bar/number for `ms` (see runTimer).
+    run(barElement, numberElement, ms, fullMs) { cancelAnimation = runTimer(barElement, numberElement, ms, fullMs); },
+
+    // Runs `callback` once after `ms`.
+    later(ms, callback) { pendingTimeout = setTimeout(callback, ms); },
+
+    // The common "get ready" pattern: count down `readyMs` into countdownElement, then call onOpen
+    // (immediately if there is nothing to wait for).
+    afterReady(readyMs, countdownElement, onOpen) {
+      if (readyMs > 0) {
+        cancelAnimation = runTimer(null, countdownElement, readyMs);
+        pendingTimeout = setTimeout(onOpen, readyMs);
+      } else onOpen();
+    },
+  };
+}
+
+// ===== Snowfall (decoration) =====
+function startSnowfall() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = el('canvas', { id: 'snow' });
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  let flakes = [];
+
+  const resize = () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    flakes = Array.from({ length: Math.round(innerWidth / 12) }, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      radius: Math.random() * 2.5 + .8, speed: Math.random() * .6 + .3, drift: Math.random() * Math.PI * 2,
+    }));
+  };
+  addEventListener('resize', resize);
+  resize();
+
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (const flake of flakes) {
+      flake.y += flake.speed;
+      flake.drift += .01;
+      flake.x += Math.sin(flake.drift) * .4;
+      if (flake.y > canvas.height) { flake.y = -5; flake.x = Math.random() * canvas.width; }
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, 7);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  draw();
+}
+startSnowfall();
