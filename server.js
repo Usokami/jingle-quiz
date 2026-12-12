@@ -2,7 +2,7 @@
 // Jingle Quiz — entry point. A live multiplayer game server: static pages + WebSocket game logic.
 //
 //   src/       shared infrastructure (config, HTTP, WebSocket routing, rooms, registry)
-//   games/     the playable games (quiz, rush) — one file each, listed in games/index.js
+//   games/     the playable games (quiz, price) — one file each, listed in games/index.js
 //   public/    browser pages and scripts
 const { PORT } = require('./src/config');
 const { lanAddresses } = require('./src/network');

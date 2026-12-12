@@ -33,6 +33,10 @@
 .barcol > div { width: 100%; border-radius: 8px 8px 0 0; min-height: 8px; transition: height .6s cubic-bezier(.2,1,.4,1); }
 .barcol.dim { opacity: .3; }
 .rows { display: flex; flex-direction: column; gap: 10px; width: min(800px, 100%); }
+/* Many players: smaller rows in columns; the list scrolls inside the screen so the Next button stays visible */
+.rows.compact { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-content: start; gap: 8px; width: min(1300px, 100%); max-height: calc(100vh - 170px); overflow-y: auto; padding-right: 6px; }
+.rows.compact .row { padding: 8px 14px; font-size: 1.15rem; border-radius: 10px; }
+.rows.compact .row .pts { font-size: .85rem; margin-left: 6px; }
 .row { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #fff; color: #1a1a1a; border-radius: 12px; font-size: 1.6rem; font-weight: 800; animation: pop .4s both; }
 .row .pts { color: var(--green); font-size: 1rem; margin-left: 10px; }
 .podium { display: flex; align-items: flex-end; justify-content: center; gap: 16px; margin-top: 20px; }

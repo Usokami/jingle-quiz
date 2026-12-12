@@ -40,7 +40,7 @@ keep it to a single instance.
 server.js            entry point (wires HTTP + WebSocket, starts listening)
 src/                 shared infrastructure
   config.js            every tunable constant (ports, limits, timeouts, MIME types)
-  http-server.js       static files, /host and /play shortcuts, /api/info, /api/rush
+  http-server.js       static files, /host and /play shortcuts, /api/info, /api/price, /api/qr
   connection.js        WebSocket message routing (host vs player)
   room.js              base class: PIN, host, players, lobby, reconnect, podium
   registry.js          live games by PIN, PIN generation, cleanup of abandoned games
@@ -49,20 +49,32 @@ src/                 shared infrastructure
 games/               one file per game
   index.js             the list of games
   quiz.js              Christmas Quiz
-  rush.js              Snowball Rush (settings in rush.json)
+  price.js             Guess the Price (settings in price.json, items in prices.json)
 public/              browser side
   index.html, host.html, play.html
   css/                 style.css (shared), host.css, play.css
   js/                  common.js (shared helpers), host.js, play.js,
-                       rush-host.js, rush-player.js (Rush's screens, self-contained)
+                       price-host.js, price-player.js (Guess the Price's screens, self-contained)
+  img/price/           sample product pictures (original SVG drawings)
 ```
 To add a game: write `games/<name>.js`, register it in `games/index.js`, and add a `<name>-host.js` / `<name>-player.js`
-pair that calls `registerGame()` (copy the Rush ones), then load them from `host.html` / `play.html`.
+pair that calls `registerGame()` (copy the price ones), then load them from `host.html` / `play.html`.
 
 ## Games
 The host home screen offers two games (same PIN, lobby and podium):
 - **Christmas Quiz** – multiple-choice questions (details below).
-- **Snowball Rush** – tap race. Pick a round length (10–60 s); everyone taps a big snowball on their phone and the host screen shows a live leaderboard. The server caps taps at 14 per second per player, so auto-clickers can't win.
+- **Guess the Price** – a product picture and name appear; everyone types a price guess before the timer runs out.
+  After each round the host screen shows the actual price and the closest guesses, each phone shows the actual price
+  next to the player's own guess, and a leaderboard follows. Points per round:
+  `round(1000 * max(0, 1 - |guess - actual| / actual))` — exact = 1000, off by 50% or more = 0. Guesses within 10%
+  also earn up to +100 for answering quickly. The actual price is never sent to phones before the reveal.
+  Settings (title, currency, rounds, bonus) are in `price.json`; the items are in `prices.json`
+  (`{ "name", "imageUrl", "actualPrice", "time"? }` — `imageUrl` is a `/img/...` file in `public/img/` or an https address).
+
+## Leaderboard
+After every question or round the host screen shows **all players** with their total score and the points they just
+earned (🔥 marks an answer streak). With more than 8 players the rows switch to a compact multi-column layout that
+scrolls inside the screen, so the Next button stays visible even with 300 players. The final podium still shows the top 10.
 
 ## How the quiz works
 Lobby → question (4 s "get ready", then a countdown) → answer reveal with a bar chart → scoreboard → … → podium.

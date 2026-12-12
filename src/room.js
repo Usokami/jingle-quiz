@@ -1,6 +1,6 @@
 'use strict';
 // Room: everything every game type shares — PIN, host, players, lobby, reconnect snapshots, podium.
-// Concrete games (games/quiz.js, games/rush.js) extend it and add their own rules.
+// Concrete games (games/quiz.js, games/price.js) extend it and add their own rules.
 //
 // Wire-protocol field names (t, pin, key, ...) are a contract with public/js/*.js; don't rename them.
 const crypto = require('crypto');

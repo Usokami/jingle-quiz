@@ -1,5 +1,5 @@
 // Host (projector) page: picks a game, shows the lobby, and renders each server message.
-// Rush's screens live in rush-host.js and plug in through registerGame().
+// Guess the Price's screens live in price-host.js and plug in through registerGame().
 //
 // Sections: configuration · state · network · setup screens · rendering helpers · message handlers
 
@@ -16,6 +16,8 @@ const PODIUM_STEPS = [                                    // indexed by place (0
 ];
 const PODIUM_STEP_DELAYS_S = [.6, 1.2, 0];                // reveal order: 3rd, then 2nd, then winner
 const ROW_STAGGER_S = .08;
+const ROW_STAGGER_MAX_S = 1;                              // long lists must not take ages to appear
+const SCOREBOARD_COMPACT_ABOVE = 8;                       // more players than this: smaller rows in columns
 const PODIUM_LIST_START_DELAY_S = 1.6;
 const REVEAL_BAR_MAX_PERCENT = 75;
 const REVEAL_BAR_MIN_PERCENT = 4;
@@ -217,8 +219,10 @@ const messageHandlers = {
 
   scoreboard(m) {
     $('#sNext').textContent = m.last ? 'Final results 🏆' : 'Next question ▶';
+    $('#sRows').classList.toggle('compact', m.top.length > SCOREBOARD_COMPACT_ABOVE);
     $('#sRows').replaceChildren(...m.top.map((p, i) => rankRow({
-      position: i + 1, name: p.name, score: p.score, streak: p.streak, points: p.points, delaySeconds: i * ROW_STAGGER_S,
+      position: i + 1, name: p.name, score: p.score, streak: p.streak, points: p.points,
+      delaySeconds: Math.min(i * ROW_STAGGER_S, ROW_STAGGER_MAX_S),
     })));
     if (!m.top.length) $('#sRows').append(el('p', { class: 'sub' }, 'No players'));
     show('scoreboard');
@@ -250,7 +254,7 @@ const messageHandlers = {
 
 // ===== Message routing =====
 function onMessage(m) {
-  if (dispatchGame(m)) return;            // a game module may consume it (rush_*)
+  if (dispatchGame(m)) return;            // a game module may consume it (price_*)
   const handler = messageHandlers[m.t];
   if (handler) handler(m);
 }

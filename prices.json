@@ -1,0 +1,10 @@
+[
+  { "name": "Ceramic coffee mug",        "imageUrl": "/img/price/mug.svg",        "actualPrice": 189 },
+  { "name": "Running sneakers",          "imageUrl": "/img/price/sneakers.svg",   "actualPrice": 2490 },
+  { "name": "Wireless headphones",       "imageUrl": "/img/price/headphones.svg", "actualPrice": 3290 },
+  { "name": "School backpack",           "imageUrl": "/img/price/backpack.svg",   "actualPrice": 1190 },
+  { "name": "Analog wristwatch",         "imageUrl": "/img/price/watch.svg",      "actualPrice": 4500 },
+  { "name": "Desk lamp",                 "imageUrl": "/img/price/lamp.svg",       "actualPrice": 890 },
+  { "name": "Sunglasses",                "imageUrl": "/img/price/sunglasses.svg", "actualPrice": 1290 },
+  { "name": "Football",                  "imageUrl": "/img/price/football.svg",   "actualPrice": 650 }
+]

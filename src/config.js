@@ -9,7 +9,8 @@ module.exports = {
   ROOT_DIR,
   PUBLIC_DIR: path.join(ROOT_DIR, 'public'),
   DEFAULT_QUIZ_PATH: path.join(ROOT_DIR, 'questions.json'),
-  RUSH_CONFIG_PATH: path.join(ROOT_DIR, 'rush.json'),
+  PRICE_CONFIG_PATH: path.join(ROOT_DIR, 'price.json'),
+  PRICE_DATA_PATH: path.join(ROOT_DIR, 'prices.json'),
 
   // ----- Server -----
   PORT: Number(process.env.PORT) || 3000,
@@ -41,6 +42,10 @@ module.exports = {
     '.json': 'application/json',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.gif': 'image/gif',
     '.ico': 'image/x-icon',
   },
 };

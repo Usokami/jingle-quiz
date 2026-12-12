@@ -6,7 +6,7 @@
 const SYMBOLS = ['★', '🎄', '🔔', '❄'];   // answer symbols, matching the colour classes .c0–.c3
 
 // ===== Game-module registry =====
-// A game's screens live in their own script (e.g. rush-host.js / rush-player.js), which calls
+// A game's screens live in their own script (e.g. price-host.js / price-player.js), which calls
 // registerGame({ init(ctx), onMsg(m) }). A page runs dispatchGame(message) before its own handlers:
 // a module's onMsg returns true to consume the message, false to let the page see it too.
 const GAME_MODULES = [];

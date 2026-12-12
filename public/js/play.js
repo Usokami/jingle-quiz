@@ -1,5 +1,5 @@
 // Player (phone) page: joins a game by PIN and renders each server message.
-// Rush's screens live in rush-player.js and plug in through registerGame().
+// Guess the Price's screens live in price-player.js and plug in through registerGame().
 //
 // Sections: configuration · state · network · join form · message handlers · question screens
 
@@ -109,7 +109,7 @@ function leaveGame(finalScreenId) {
 }
 
 function onMessage(m) {
-  if (dispatchGame(m)) return;            // a game module may consume it (rush_*)
+  if (dispatchGame(m)) return;            // a game module may consume it (price_*)
   const handler = messageHandlers[m.t];
   if (handler) handler(m);
 }

@@ -1,12 +1,12 @@
 'use strict';
 // The list of playable games. To add a game: write games/<name>.js exporting a create function
-// and register it here (plus a pair of screens in public/js — see rush-host.js / rush-player.js).
+// and register it here (plus a pair of screens in public/js — see price-host.js / price-player.js).
 const { createQuizGame } = require('./quiz');
-const { createRushGame } = require('./rush');
+const { createPriceGame } = require('./price');
 
 const GAME_FACTORIES = new Map([
   ['quiz', createQuizGame],
-  ['rush', createRushGame],
+  ['price', createPriceGame],
 ]);
 
 // `request` is the host's "create" message; request.game picks the game (quiz is the default).
