@@ -28,7 +28,11 @@ const autoSkipTimers = createTimerController();            // the "everyone answ
 const KEEP_AUTO_SKIP_BANNER = new Set(['autoSkip', 'answerCount', 'lobby']);   // any other message means the screen moved on
 
 // ===== Network =====
-const connection = connect(resumeSavedGame, onMessage);
+let passwordRequired = false;       // the server has HOST_PASSWORD set
+let hostUnlocked = false;           // the server accepted the password (or none is needed): game choices are visible
+let socketOpen = false;
+
+const connection = connect(onSocketOpen, onMessage);
 initGames({ send: sendToServer });
 
 // Every "create" request carries the host password (when one was typed); games don't need to know about it.
@@ -41,16 +45,55 @@ function sendToServer(message) {
   connection.send(message);
 }
 
+function onSocketOpen() {
+  socketOpen = true;
+  resumeSavedGame();
+  tryAutoUnlock();
+}
+
 function resumeSavedGame() {
   const saved = JSON.parse(sessionStorage.getItem(HOST_SESSION_KEY) || 'null');
   if (saved) sendToServer({ t: 'resume', pin: saved.pin, key: saved.key });
 }
 
-// ===== Host password (only shown when the server has HOST_PASSWORD set) =====
+// ===== Host password: the game choices stay hidden until the server accepts it =====
+const HINT_LOCKED = 'Enter the host password to continue';
+const HINT_UNLOCKED = 'Choose a game to host — players join on their phones';
+
+function lockHome() {
+  hostUnlocked = false;
+  $('#unlockForm').hidden = false;
+  $('.games').hidden = true;
+  $('#homeHint').textContent = HINT_LOCKED;
+}
+
+function unlockHome() {
+  hostUnlocked = true;
+  $('#unlockForm').hidden = true;
+  $('.games').hidden = false;
+  $('#homeHint').textContent = HINT_UNLOCKED;
+}
+
+// A password remembered for this tab (after a successful unlock) is re-checked silently, e.g. after "New game".
+function tryAutoUnlock() {
+  const saved = sessionStorage.getItem(HOST_PASSWORD_KEY);
+  if (!passwordRequired || hostUnlocked || !socketOpen || !saved) return;
+  $('#hostPassword').value = saved;
+  sendToServer({ t: 'auth', password: saved });
+}
+
+$('#unlockForm').addEventListener('submit', event => {
+  event.preventDefault();
+  $('#homeErr').textContent = '';
+  sendToServer({ t: 'auth', password: $('#hostPassword').value });
+});
+
 fetch('/api/host').then(r => r.json()).then(config => {
-  $('#passwordBox').hidden = !config.passwordRequired;
-  $('#hostPassword').value = sessionStorage.getItem(HOST_PASSWORD_KEY) || '';
-}).catch(() => {});
+  passwordRequired = config.passwordRequired;
+  if (!passwordRequired) return unlockHome();
+  lockHome();
+  tryAutoUnlock();
+}).catch(unlockHome);
 
 // ===== Setup screens =====
 const selectedQuizSource = () => document.querySelector('input[name=src]:checked').value;
@@ -158,12 +201,18 @@ function joinAddress(created) {
 // ===== Message handlers (one per server message type) =====
 const messageHandlers = {
   error(m) {
-    if (m.code === 'password') {                      // wrong password: back to the home screen to retry
+    if (m.code === 'password') {                      // wrong password: lock the home screen again
       sessionStorage.removeItem(HOST_PASSWORD_KEY);
       $('#homeErr').textContent = m.msg;
+      lockHome();
       return show('home');
     }
     $('#setupErr').textContent = m.msg;
+  },
+
+  authOk() {
+    if ($('#hostPassword').value) sessionStorage.setItem(HOST_PASSWORD_KEY, $('#hostPassword').value);
+    unlockHome();
   },
 
   gone() { sessionStorage.removeItem(HOST_SESSION_KEY); show('home'); },

@@ -12,12 +12,13 @@
 <!-- Home: pick a game -->
 <section class="screen" id="home" style="justify-content:center">
   <h1 class="logo">Jingle<span>Quiz</span> 🎄</h1>
-  <p class="sub">Choose a game to host — players join on their phones</p>
-  <div class="card" id="passwordBox" hidden>
+  <p class="sub" id="homeHint">Choose a game to host — players join on their phones</p>
+  <form class="card" id="unlockForm" hidden>
     <input class="field" id="hostPassword" type="password" autocomplete="current-password" placeholder="Host password" aria-label="Host password">
+    <button class="btn" id="unlockBtn">Unlock</button>
     <p class="err" id="homeErr"></p>
-  </div>
-  <div class="games">
+  </form>
+  <div class="games" hidden>
     <button class="gamecard" id="pickQuiz">
       <span class="ico">🎁</span><h2>Christmas Quiz</h2>
       <p>Multiple-choice questions. Faster correct answers score more.</p>

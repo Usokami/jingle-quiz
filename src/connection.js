@@ -19,6 +19,13 @@ function bindSocket(socket, role, game, player) {
 }
 
 // ----- Host messages -----
+// Lets the host page verify the password before it shows the game choices. (Creating a game checks it again.)
+function checkHostAccess(socket, request) {
+  const denied = checkHostPassword(request.password, socket.ip);
+  if (denied) return sendError(socket, denied, 'password');
+  send(socket, { t: 'authOk' });
+}
+
 function createGameForHost(socket, request) {
   const denied = checkHostPassword(request.password, socket.ip);
   if (denied) return sendError(socket, denied, 'password');
@@ -64,6 +71,7 @@ function joinGame(socket, request) {
 
 // ----- Routing -----
 function routeMessage(socket, message) {
+  if (message.t === 'auth') return checkHostAccess(socket, message);
   if (message.t === 'create') return createGameForHost(socket, message);
   if (message.t === 'resume') return resumeHost(socket, message);
   if (socket.role === ROLE.HOST) return handleHostMessage(socket.game, message);

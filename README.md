@@ -19,7 +19,7 @@ the game (players are told) and returns to the game picker — it only works bef
 the server, so it works on a LAN with no internet.
 
 ## Host password
-Set `HOST_PASSWORD` and the host screen asks for it before anyone can create a game (players never need it):
+Set `HOST_PASSWORD` and the host page at `/host` shows only a password box with an **Unlock** button. The game choices (Christmas Quiz, Guess the Price) appear only after the server accepts the password, and creating a game checks it again on the server. Players never need it:
 ```bash
 HOST_PASSWORD=choose-something npm start
 ```
