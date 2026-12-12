@@ -55,3 +55,6 @@ a { color: var(--gold); }
 
 @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 .pop { animation: pop .35s cubic-bezier(.2,1.4,.5,1); }
+
+/* Small "Host a game" button at the bottom of the player entry page (hosting itself needs the host password) */
+.host-link { position: fixed; bottom: 18px; left: 0; right: 0; width: fit-content; margin: 0 auto; z-index: 2; text-decoration: none; padding: 9px 20px; font-size: .95rem; opacity: .85; }
