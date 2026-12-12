@@ -125,7 +125,7 @@ class Room {
 
   // ----- Podium (shared final screen) -----
   showPodium() {
-    clearTimeout(this.timer);
+    this.clearTimers();
     this.state = 'podium';
     const ranked = this.ranked();
     this.hostView = {
@@ -145,9 +145,12 @@ class Room {
   }
 
   dispose() {
-    clearTimeout(this.timer);
+    this.clearTimers();
     for (const player of this.players.values()) if (player.ws) player.ws.close();
   }
+
+  // Stops every pending timer of this room (games with extra timers extend this).
+  clearTimers() { clearTimeout(this.timer); }
 
   // ----- Hooks for concrete games -----
   createdExtras() { return {}; }

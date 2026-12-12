@@ -71,6 +71,17 @@ The host home screen offers two games (same PIN, lobby and podium):
   Settings (title, currency, rounds, bonus) are in `price.json`; the items are in `prices.json`
   (`{ "name", "imageUrl", "actualPrice", "time"? }` — `imageUrl` is a `/img/...` file in `public/img/` or an https address).
 
+## Auto skip
+When **every** player has answered, the host screen shows "✅ Everyone answered! Results in 5…" and the results appear
+by themselves when it reaches 0 (the host can still press **Skip** to go sooner). The countdown is cancelled if a new
+player joins before answering, and it is the same for both games. Change the length with the `AUTO_SKIP_SECONDS`
+environment variable (default `5`; `0` reveals immediately, as before):
+```bash
+AUTO_SKIP_SECONDS=3 npm start
+```
+On Render, add `AUTO_SKIP_SECONDS` under the service's Environment settings. If not everybody answers, the round still
+ends when its timer runs out.
+
 ## Leaderboard
 After every question or round the host screen shows **all players** with their total score and the points they just
 earned (🔥 marks an answer streak). With more than 8 players the rows switch to a compact multi-column layout that

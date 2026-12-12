@@ -24,6 +24,11 @@ module.exports = {
   // Behind a reverse proxy (Render sets RENDER) the real client IP is in X-Forwarded-For.
   TRUST_PROXY: process.env.TRUST_PROXY === '1' || Boolean(process.env.RENDER),
 
+  // ----- Rounds -----
+  // When every player has answered, the host sees a countdown of this many seconds and then the round
+  // reveals by itself (the host can still press Skip). Set AUTO_SKIP_SECONDS=0 to reveal immediately.
+  AUTO_SKIP_MS: (() => { const s = Number(process.env.AUTO_SKIP_SECONDS ?? 5); return (Number.isFinite(s) && s >= 0 ? s : 5) * 1000; })(),
+
   // ----- Players -----
   MAX_PLAYERS: 300,
   MAX_NICKNAME_LENGTH: 20,

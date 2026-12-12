@@ -111,6 +111,9 @@
   <button class="btn gold" id="newBtn">New game</button>
 </section>
 
+<!-- Shown on any question screen once every player has answered -->
+<div class="autoskip" id="autoSkip" hidden role="status" aria-live="polite">✅ Everyone answered! Results in <b id="autoSkipNum"></b></div>
+
 <!-- Full-screen QR code (opened from the lobby) -->
 <div class="qr-overlay" id="qrOverlay" hidden role="dialog" aria-modal="true" aria-label="Scan to join">
   <button class="qr-close" id="qrClose" aria-label="Close full screen">✕</button>

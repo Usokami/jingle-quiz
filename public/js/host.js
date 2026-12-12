@@ -24,6 +24,8 @@ const REVEAL_BAR_MIN_PERCENT = 4;
 
 // ===== State =====
 const timers = createTimerController();
+const autoSkipTimers = createTimerController();            // the "everyone answered" countdown banner
+const KEEP_AUTO_SKIP_BANNER = new Set(['autoSkip', 'answerCount', 'lobby']);   // any other message means the screen moved on
 
 // ===== Network =====
 const connection = connect(resumeSavedGame, onMessage);
@@ -114,6 +116,18 @@ document.addEventListener('fullscreenchange', () => {          // leaving browse
   else if (qrIsBrowserFullscreen) closeQrFullscreen();
 });
 
+// ===== "Everyone answered" countdown =====
+function showAutoSkip(ms) {
+  autoSkipTimers.stop();
+  $('#autoSkip').hidden = false;
+  autoSkipTimers.run(null, $('#autoSkipNum'), ms);
+}
+
+function hideAutoSkip() {
+  autoSkipTimers.stop();
+  $('#autoSkip').hidden = true;
+}
+
 // ===== Rendering helpers =====
 function choiceTiles(choices, correctIndex) {
   const revealing = correctIndex != null;
@@ -196,6 +210,10 @@ const messageHandlers = {
 
   answerCount(m) { $('#qAnswers').textContent = `${m.n}/${m.total}`; },
 
+  autoSkip(m) { showAutoSkip(m.ms); },
+
+  autoSkipCancel() { hideAutoSkip(); },
+
   reveal(m) {
     timers.stop();
     $('#rNum').textContent = questionLabel(m);
@@ -254,6 +272,7 @@ const messageHandlers = {
 
 // ===== Message routing =====
 function onMessage(m) {
+  if (!KEEP_AUTO_SKIP_BANNER.has(m.t)) hideAutoSkip();
   if (dispatchGame(m)) return;            // a game module may consume it (price_*)
   const handler = messageHandlers[m.t];
   if (handler) handler(m);

@@ -15,6 +15,7 @@
 //   handlePlayerMessage() calls submit(player, value) for the game's own message type
 const { Room } = require('./room');
 const { send } = require('./messaging');
+const { AUTO_SKIP_MS } = require('./config');
 
 const ROUND_READY_MS = 4000;          // "get ready" pause before responses open
 const LATE_RESPONSE_GRACE_MS = 250;   // network slack after the clock hits zero
@@ -24,6 +25,8 @@ class RoundGame extends Room {
     super(title);
     this.rounds = rounds;
     this.roundIndex = -1;
+    this.autoSkipTimer = null;          // counts down after everyone has answered
+    this.autoSkipEndsAt = 0;
   }
 
   get round() { return this.rounds[this.roundIndex]; }
@@ -51,7 +54,7 @@ class RoundGame extends Room {
     for (const p of this.players.values()) this.toPlayer(p, message);
     this.toHost(this.answerCountMsg());
 
-    clearTimeout(this.timer);
+    this.clearTimers();
     this.timer = setTimeout(() => this.reveal(), this.answersCloseAt - Date.now() + LATE_RESPONSE_GRACE_MS);
   }
 
@@ -69,19 +72,45 @@ class RoundGame extends Room {
 
     const count = this.answerCountMsg();
     this.toHost(count);
-    if (count.n >= count.total) this.reveal();   // everyone responded: no need to wait
+    if (count.n >= count.total) this.everyoneAnswered();
+  }
+
+  // ----- Auto skip: everyone answered, so count down on the host screen and reveal by itself -----
+  everyoneAnswered() {
+    if (!AUTO_SKIP_MS) return this.reveal();     // 0 = reveal immediately
+    if (this.autoSkipTimer) return;
+    this.autoSkipEndsAt = Date.now() + AUTO_SKIP_MS;
+    this.toHost({ t: 'autoSkip', ms: AUTO_SKIP_MS });
+    this.autoSkipTimer = setTimeout(() => this.reveal(), AUTO_SKIP_MS);
+  }
+
+  // Somebody new is still to answer (a late joiner): the countdown no longer applies.
+  cancelAutoSkip() {
+    if (!this.autoSkipTimer) return;
+    clearTimeout(this.autoSkipTimer);
+    this.autoSkipTimer = null;
+    this.toHost({ t: 'autoSkipCancel' });
+  }
+
+  clearTimers() {
+    super.clearTimers();
+    clearTimeout(this.autoSkipTimer);
+    this.autoSkipTimer = null;
   }
 
   // Phones drop briefly (screen lock), so a disconnect only updates the count; the timer ends the round.
   rosterChanged() {
     super.rosterChanged();
-    if (this.state === 'question') this.toHost(this.answerCountMsg());
+    if (this.state !== 'question') return;
+    const count = this.answerCountMsg();
+    this.toHost(count);
+    if (count.n < count.total) this.cancelAutoSkip();
   }
 
   // ----- Reveal / scoreboard -----
   reveal() {
     if (this.state !== 'question') return;
-    clearTimeout(this.timer);
+    this.clearTimers();
     this.state = 'reveal';
     const summary = this.scoreRound();
     this.sendResults();
@@ -122,6 +151,7 @@ class RoundGame extends Room {
     if (this.state === 'question') {
       this.toHost(this.roundMsg());
       this.toHost(this.answerCountMsg());
+      if (this.autoSkipTimer) this.toHost({ t: 'autoSkip', ms: Math.max(0, this.autoSkipEndsAt - Date.now()) });
     } else if (this.state !== 'lobby') this.toHost(this.hostView);
   }
 
