@@ -3,7 +3,7 @@
 // Sections: constants · game-module registry · DOM helpers · network · timers · snowfall
 
 // ===== Constants =====
-const SYMBOLS = ['★', '🎄', '🔔', '❄'];   // answer symbols, matching the colour classes .c0–.c3
+const SYMBOLS = ['▲', '◆', '●', '■'];   // answer shapes, matching the colour classes .c0–.c3
 
 // ===== Game-module registry =====
 // A game's screens live in their own script (e.g. price-host.js / price-player.js), which calls

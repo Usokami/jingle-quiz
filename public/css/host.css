@@ -42,7 +42,6 @@
 .games { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: min(900px, 100%); }
 .gamecard { flex: 1 1 340px; cursor: pointer; text-align: center; padding: 30px 24px; border-radius: 20px; border: 2px solid var(--line); background: var(--card); color: var(--ink); transition: transform .15s, border-color .15s; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .gamecard:hover, .gamecard:focus-visible { transform: translateY(-4px); border-color: var(--gold); outline: none; }
-.gamecard .ico { font-size: 4.5rem; line-height: 1; }
 .gamecard h2 { margin: 0; font-size: 1.8rem; }
 .gamecard p { margin: 0; color: var(--muted); }
 textarea { width: 100%; min-height: 160px; border-radius: 12px; padding: 12px; font: 13px/1.4 ui-monospace, monospace; }

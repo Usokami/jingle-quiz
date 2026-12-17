@@ -6,6 +6,7 @@
 #result.good { background: linear-gradient(var(--green), #135d33); }
 #result.bad  { background: linear-gradient(var(--red), #7d1522); }
 .mark { font-size: 5rem; line-height: 1; }
+.mark:empty { display: none; }
 .me { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 10px 16px; background: rgba(0,0,0,.35); font-weight: 700; z-index: 2; }
 #answer .q-image { max-height: 20vh; }
 .text-answer { width: min(420px, 100%); margin: 12px auto 0; display: flex; flex-direction: column; gap: 10px; }

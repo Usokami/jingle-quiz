@@ -47,7 +47,6 @@
     </section>
 
     <section class="screen" id="priceLocked" hidden>
-      <div class="mark pop">🔒</div>
       <h2 style="margin:0">Guess locked in!</h2>
       <p class="big" id="priceLockedGuess" style="font-size:3rem"></p>
       <p class="sub">Waiting for the others…</p>
@@ -75,10 +74,10 @@
   function verdict(m) {
     const accuracy = accuracyPoints(m);
     if (m.guess === null) return { mark: '⌛', title: "Time's up" };
-    if (accuracy >= 950) return { mark: '🎯', title: 'Spot on!' };
-    if (accuracy >= 800) return { mark: '🔥', title: 'So close!' };
-    if (accuracy >= 500) return { mark: '👍', title: 'Not bad' };
-    return { mark: '😅', title: 'Way off' };
+    if (accuracy >= 950) return { title: 'Spot on!' };
+    if (accuracy >= 800) return { title: 'So close!' };
+    if (accuracy >= 500) return { title: 'Not bad' };
+    return { title: 'Way off' };
   }
 
   // ----- Guess form -----
@@ -127,7 +126,7 @@
     timers.stop();
     const { mark, title } = verdict(m);
     $('#priceResult').className = 'screen ' + (accuracyPoints(m) >= 500 ? 'good' : 'bad');
-    $('#priceResMark').textContent = mark;
+    $('#priceResMark').textContent = mark || '';
     $('#priceResTitle').textContent = title;
     $('#priceResActual').textContent = formatPrice(m.currency, m.actualPrice);
     $('#priceResGuess').textContent = m.guess === null ? '—' : formatPrice(m.currency, m.guess);

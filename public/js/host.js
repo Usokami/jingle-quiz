@@ -183,7 +183,7 @@ function renderChoiceReveal(m) {
 
 // Typed questions have no buttons on the host screen: just tell the room where to answer.
 function typeHint() {
-  return el('div', { class: 'type-hint' }, '✍️ Type your answer on your phone', el('small', {}, 'พิมพ์คำตอบบนมือถือของคุณ'));
+  return el('div', { class: 'type-hint' }, 'Type your answer on your phone', el('small', {}, 'พิมพ์คำตอบบนมือถือของคุณ'));
 }
 
 // Reveal for a typed question: how many were right / wrong / silent, then the correct answer.
@@ -278,9 +278,9 @@ const messageHandlers = {
 
   answerCount(m) { $('#qAnswers').textContent = `${m.n}/${m.total}`; },
 
-  autoSkip(m) { showCountdown('✅ Everyone answered! Results in', m.ms); },
+  autoSkip(m) { showCountdown('Everyone answered! Results in', m.ms); },
 
-  autoNext(m) { showCountdown('⏭ Next in', m.ms); },
+  autoNext(m) { showCountdown('Next in', m.ms); },
 
   autoSkipCancel() { hideCountdown(); },
 
@@ -296,7 +296,7 @@ const messageHandlers = {
   },
 
   scoreboard(m) {
-    $('#sNext').textContent = m.last ? 'Final results 🏆' : 'Next question ▶';
+    $('#sNext').textContent = m.last ? 'Final results' : 'Next question';
     $('#sRows').classList.toggle('compact', m.top.length > SCOREBOARD_COMPACT_ABOVE);
     $('#sRows').replaceChildren(...m.top.map((p, i) => rankRow({
       position: i + 1, name: p.name, score: p.score, streak: p.streak, points: p.points,
@@ -308,7 +308,7 @@ const messageHandlers = {
 
   podium(m) {
     timers.stop();
-    $('#pTitle').textContent = '🏆 ' + m.title;
+    $('#pTitle').textContent = m.title;
 
     const placesShown = PODIUM_DISPLAY_ORDER.filter(place => m.top[place]);
     $('#pSteps').replaceChildren(...placesShown.map((place, k) => {

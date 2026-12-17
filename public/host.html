@@ -20,7 +20,7 @@
   <p class="err" id="homeErr"></p>
   <div class="games" hidden>
     <button class="gamecard" id="pickQuiz">
-      <span class="ico">🎁</span><h2>Christmas Quiz</h2>
+      <h2>Christmas Quiz</h2>
       <p>Multiple-choice questions. Faster correct answers score more.</p>
     </button>
   </div>
@@ -31,17 +31,17 @@
   <div class="join-banner pop">
     <div class="join-qr">
       <img id="joinQr" alt="QR code: scan with a phone camera to join" width="190" height="190">
-      <button class="btn ghost qr-full" id="qrFull">⛶ Full screen</button>
+      <button class="btn ghost qr-full" id="qrFull">Full screen</button>
     </div>
     <div><small>Game PIN</small><span class="pinnum" id="pin"></span></div>
   </div>
   <div class="top wide">
     <div class="lobby-left">
       <button class="btn ghost" id="lobbyBack">← Back</button>
-      <span class="pill">👥 <span id="pcount">0</span> players</span>
+      <span class="pill"><span id="pcount">0</span> players</span>
     </div>
     <h2 style="margin:0" id="lobbyTitle"></h2>
-    <button class="btn green" id="startBtn" disabled>Start ▶</button>
+    <button class="btn green" id="startBtn" disabled>Start</button>
   </div>
   <p class="sub" id="lobbyHint">Waiting for players… (click a name to remove it)</p>
   <div class="players" id="players"></div>
@@ -50,9 +50,9 @@
 <!-- Question -->
 <section class="screen" id="question" hidden>
   <div class="top wide">
-    <button class="btn danger" id="qEnd">⏹ End game</button>
+    <button class="btn danger" id="qEnd">End game</button>
     <span class="pill">PIN <span id="qPin"></span></span>
-    <button class="btn ghost" id="skipBtn">Skip ⏭</button>
+    <button class="btn ghost" id="skipBtn">Skip</button>
   </div>
   <p class="qtext wide pop" id="qText"></p>
   <img class="q-image" id="qImage" alt="" hidden>
@@ -68,8 +68,8 @@
 <!-- Reveal -->
 <section class="screen" id="reveal" hidden>
   <div class="top wide">
-    <button class="btn danger" id="rEnd">⏹ End game</button>
-    <button class="btn green" id="rNext">Next ▶</button>
+    <button class="btn danger" id="rEnd">End game</button>
+    <button class="btn green" id="rNext">Next</button>
   </div>
   <p class="qtext wide" id="rText"></p>
   <img class="q-image" id="rImage" alt="" hidden>
@@ -80,8 +80,8 @@
 <!-- Scoreboard -->
 <section class="screen" id="scoreboard" hidden>
   <div class="top wide">
-    <h2 style="margin:0;font-size:2.4rem">🏅 Scoreboard</h2>
-    <button class="btn green" id="sNext">Next ▶</button>
+    <h2 style="margin:0;font-size:2.4rem">Scoreboard</h2>
+    <button class="btn green" id="sNext">Next</button>
   </div>
   <div class="rows" id="sRows"></div>
 </section>

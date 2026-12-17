@@ -67,7 +67,7 @@ const messageHandlers = {
   answered(m) {
     timers.stop();
     const typed = m.text !== undefined;               // a typed answer shows what was typed
-    $('#answeredSym').textContent = typed ? '🔒' : SYMBOLS[m.choice];
+    $('#answeredSym').textContent = typed ? '' : SYMBOLS[m.choice];
     $('#answeredText').hidden = !typed;
     $('#answeredText').textContent = typed ? m.text : '';
     show('answered');

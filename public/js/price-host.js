@@ -32,16 +32,16 @@
 
   document.querySelector('.games').insertAdjacentHTML('beforeend', `
     <button class="gamecard" id="pickPrice">
-      <span class="ico">🏷️</span><h2>Guess the Price</h2>
+      <h2>Guess the Price</h2>
       <p>A product appears — type your price guess. The closest guess scores the most.</p>
     </button>`);
 
   document.body.insertAdjacentHTML('beforeend', `
     <section class="screen" id="priceRound" hidden>
       <div class="top wide">
-        <button class="btn danger" id="priceEnd">⏹ End game</button>
+        <button class="btn danger" id="priceEnd">End game</button>
         <span class="pill">PIN <span id="pricePin"></span></span>
-        <button class="btn ghost" id="priceSkip">Skip ⏭</button>
+        <button class="btn ghost" id="priceSkip">Skip</button>
       </div>
       <div class="timerbar wide"><div id="priceBar"></div></div>
       <div class="price-stage wide">
@@ -56,8 +56,8 @@
 
     <section class="screen" id="priceReveal" hidden>
       <div class="top wide">
-        <button class="btn danger" id="priceRevealEnd">⏹ End game</button>
-        <button class="btn green" id="priceRevealNext">Next ▶</button>
+        <button class="btn danger" id="priceRevealEnd">End game</button>
+        <button class="btn green" id="priceRevealNext">Next</button>
       </div>
       <div class="price-stage wide">
         <div class="price-item"><img id="priceRevealImg" alt=""><h2 id="priceRevealName"></h2></div>
