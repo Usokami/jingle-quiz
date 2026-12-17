@@ -60,6 +60,24 @@
       "choices": ["Two turtle doves", "A partridge in a pear tree", "Five gold rings", "Three French hens"],
       "answer": 1,
       "time": 20
+    },
+     {
+      "q": "Santa Claus Village on the Arctic Circle is in which Finnish city?",
+      "choices": ["Rovaniemi", "Helsinki", "Tampere", "Oulu"],
+      "answer": 0,
+      "time": 20
+    },
+     {
+      "q": "Santa Claus Village on the Arctic Circle is in which Finnish city?",
+      "choices": ["Rovaniemi", "Helsinki", "Tampere", "Oulu"],
+      "answer": 0,
+      "time": 20
+    },
+     {
+      "q": "Santa Claus Village on the Arctic Circle is in which Finnish city?",
+      "choices": ["Rovaniemi", "Helsinki", "Tampere", "Oulu"],
+      "answer": 0,
+      "time": 20
     }
   ]
 }
