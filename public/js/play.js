@@ -5,8 +5,7 @@
 
 // ===== Configuration =====
 const SESSION_KEY_PREFIX = 'jq:';                          // localStorage: remembers who we are in each game
-const PODIUM_MEDALS = ['🏆', '🥈', '🥉'];
-const PARTICIPATION_MEDAL = '🎁';
+const PODIUM_PLACES = 3;                                   // ranks that get a "You placed #N!" message
 const MIN_STREAK_TO_SHOW = 2;
 
 // ===== Saved session (so a refresh or dropped connection rejoins as the same player) =====
@@ -67,7 +66,7 @@ const messageHandlers = {
   answered(m) {
     timers.stop();
     const typed = m.text !== undefined;               // a typed answer shows what was typed
-    $('#answeredSym').textContent = typed ? '🔒' : SYMBOLS[m.choice];
+    $('#answeredSym').textContent = typed ? '' : SYMBOLS[m.choice];
     $('#answeredText').hidden = !typed;
     $('#answeredText').textContent = typed ? m.text : '';
     show('answered');
@@ -77,10 +76,10 @@ const messageHandlers = {
     timers.stop();
     const outcome = m.correct ? 'correct' : m.answered ? 'wrong' : 'timeout';
     $('#result').className = 'screen ' + (m.correct ? 'good' : 'bad');
-    $('#resMark').textContent = { correct: '✅', wrong: '❌', timeout: '⌛' }[outcome];
+    $('#resMark').textContent = { correct: '✓', wrong: '✕', timeout: '–' }[outcome];
     $('#resTitle').textContent = { correct: 'Correct!', wrong: 'Not quite', timeout: "Time's up" }[outcome];
     $('#resPoints').textContent = '+' + m.points + ' points';
-    $('#resStreak').textContent = m.streak >= MIN_STREAK_TO_SHOW ? `🔥 Answer streak: ${m.streak}` : '';
+    $('#resStreak').textContent = m.streak >= MIN_STREAK_TO_SHOW ? `Answer streak: ${m.streak}` : '';
     $('#resRank').textContent = `You're #${m.rank} of ${m.of}`;
     $('#resCorrect').textContent = m.correct ? '' : 'Correct answer: ' + m.correctText;
     $('#meScore').textContent = m.score;
@@ -91,8 +90,7 @@ const messageHandlers = {
 
   podium(m) {
     timers.stop();
-    $('#podMark').textContent = PODIUM_MEDALS[m.rank - 1] || PARTICIPATION_MEDAL;
-    $('#podTitle').textContent = m.rank <= PODIUM_MEDALS.length ? `You placed #${m.rank}!` : `You finished #${m.rank} of ${m.of}`;
+    $('#podTitle').textContent = m.rank <= PODIUM_PLACES ? `You placed #${m.rank}!` : `You finished #${m.rank} of ${m.of}`;
     $('#podScore').textContent = m.score + ' points';
     $('#meScore').textContent = m.score;
     clearSession(pin);

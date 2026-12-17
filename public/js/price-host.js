@@ -11,13 +11,13 @@
   // ----- Markup and styles -----
   document.head.append(el('style', {}, `
     .price-stage { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
-    .price-item { background: #fff; color: #1a1a1a; border-radius: 22px; padding: 18px 26px 14px; text-align: center; box-shadow: 0 8px 0 rgba(0,0,0,.25); }
+    .price-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 26px 14px; text-align: center; }
     .price-item img { width: min(48vh, 80vw); height: min(36vh, 60vw); object-fit: contain; display: block; }
     .price-item h2 { margin: 8px 0 0; font-size: clamp(1.4rem, 3.4vw, 2.6rem); }
     .price-side { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 200px; }
-    .price-side small { font-weight: 700; color: var(--muted); font-size: 1.2rem; }
-    .price-actual { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 900; color: var(--gold); line-height: 1; }
-    .price-closest-title { margin: 0; font-weight: 800; font-size: 1.4rem; color: var(--muted); }
+    .price-side small { font-weight: 600; color: var(--muted); font-size: 1.2rem; }
+    .price-actual { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 700; color: var(--ink); line-height: 1; }
+    .price-closest-title { margin: 0; font-weight: 600; font-size: 1.4rem; color: var(--muted); }
     .price-closest .row { animation-delay: 0s; }
     .price-closest-box { min-width: min(340px, 100%); }
     #priceReveal .price-item { padding: 12px 18px 10px; }
@@ -32,16 +32,16 @@
 
   document.querySelector('.games').insertAdjacentHTML('beforeend', `
     <button class="gamecard" id="pickPrice">
-      <span class="ico">🏷️</span><h2>Guess the Price</h2>
+      <h2>Guess the Price</h2>
       <p>A product appears — type your price guess. The closest guess scores the most.</p>
     </button>`);
 
   document.body.insertAdjacentHTML('beforeend', `
     <section class="screen" id="priceRound" hidden>
       <div class="top wide">
-        <button class="btn danger" id="priceEnd">⏹ End game</button>
+        <button class="btn danger" id="priceEnd">End game</button>
         <span class="pill">PIN <span id="pricePin"></span></span>
-        <button class="btn ghost" id="priceSkip">Skip ⏭</button>
+        <button class="btn ghost" id="priceSkip">Skip</button>
       </div>
       <div class="timerbar wide"><div id="priceBar"></div></div>
       <div class="price-stage wide">
@@ -56,8 +56,8 @@
 
     <section class="screen" id="priceReveal" hidden>
       <div class="top wide">
-        <button class="btn danger" id="priceRevealEnd">⏹ End game</button>
-        <button class="btn green" id="priceRevealNext">Next ▶</button>
+        <button class="btn danger" id="priceRevealEnd">End game</button>
+        <button class="btn green" id="priceRevealNext">Next</button>
       </div>
       <div class="price-stage wide">
         <div class="price-item"><img id="priceRevealImg" alt=""><h2 id="priceRevealName"></h2></div>
