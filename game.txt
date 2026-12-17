@@ -26,7 +26,7 @@
 
 2) เกม Christmas Quiz (ตอบคำถามปรนัย)
 ------------------------------------------------------------
-- แต่ละข้อมี 2-4 ตัวเลือก (ปุ่มสีพร้อมสัญลักษณ์) กดเลือกได้คำตอบเดียว
+- แต่ละข้อมี 2-4 ตัวเลือก (ปุ่มสีพร้อมสัญลักษณ์ ▲ ◆ ● ■) กดเลือกได้คำตอบเดียว
   เมื่อกดแล้วเปลี่ยนคำตอบไม่ได้
 - ตอบถูกได้ 500-1,000 คะแนน ยิ่งตอบเร็วยิ่งได้มาก
     ตอบทันที                       ประมาณ 1,000 คะแนน
@@ -80,21 +80,22 @@
 - หลังจบแต่ละรอบ หน้าจอโฮสต์แสดงตารางคะแนนของผู้เล่นทุกคน
   เรียงจากคะแนนรวมมากไปน้อย (อันดับ 1 อยู่บนสุด)
   พร้อมคะแนนที่ได้ในรอบนั้น (+คะแนน)
-  และมีสัญลักษณ์ไฟ เมื่อตอบถูกติดกันตั้งแต่ 2 ข้อ (เกม Quiz)
+  และมีข้อความ "· N streak" ต่อท้ายชื่อ เมื่อตอบถูกติดกันตั้งแต่ 2 ข้อ (เกม Quiz)
 - บนมือถือ ผู้เล่นแต่ละคนจะเห็นผลของตัวเองหลังเฉลย
   พร้อมอันดับปัจจุบัน เช่น "You're #2 of 10"
 
 เมื่อจบเกม
 - หน้าจอโฮสต์แสดง "โพเดียม":
-    อันดับ 1 (เหรียญทอง)    อยู่ตรงกลาง และสูงที่สุด
-    อันดับ 2 (เหรียญเงิน)    อยู่ทางซ้าย
-    อันดับ 3 (เหรียญทองแดง)  อยู่ทางขวา
-  พร้อมชื่อและคะแนนรวม ส่วนอันดับ 4-10 แสดงเป็นรายการด้านล่าง
-- บนมือถือ:
-    อันดับ 1 เห็นถ้วยรางวัล และข้อความ "You placed #1!"
-    อันดับ 2 เห็นเหรียญเงิน   และข้อความ "You placed #2!"
-    อันดับ 3 เห็นเหรียญทองแดง และข้อความ "You placed #3!"
-    อันดับอื่น เห็นกล่องของขวัญ และข้อความ "You finished #N of M"
+    อันดับ 1 (แท่งสีดำ)       อยู่ตรงกลาง และสูงที่สุด
+    อันดับ 2 (แท่งสีเทาเข้ม)  อยู่ทางซ้าย
+    อันดับ 3 (แท่งสีเทาอ่อน)  อยู่ทางขวา
+  แต่ละแท่งมีเลขอันดับ 1 / 2 / 3 พร้อมชื่อและคะแนนรวม
+  ส่วนอันดับ 4-10 แสดงเป็นรายการด้านล่าง
+- บนมือถือ (ข้อความล้วน ไม่มีรูปถ้วยหรือเหรียญ):
+    อันดับ 1 เห็นข้อความ "You placed #1!"
+    อันดับ 2 เห็นข้อความ "You placed #2!"
+    อันดับ 3 เห็นข้อความ "You placed #3!"
+    อันดับอื่น เห็นข้อความ "You finished #N of M"
     (N = อันดับของตัวเอง, M = จำนวนผู้เล่นทั้งหมด) พร้อมคะแนนรวม
 
 
@@ -161,15 +162,17 @@ How to win
 
 How to see who won / the top three
 - During the game: after every round the host screen lists ALL players,
-  best total score first, with the points just earned (+points) and a flame
-  for 2+ correct answers in a row (Quiz). On a phone, each player sees their own
-  result and current rank, for example "You're #2 of 10".
-- At the end: the host screen shows the podium. 1st place (gold) stands in the
-  middle on the tallest step, 2nd place (silver) on the left, 3rd place (bronze)
-  on the right, each with name and total score. Places 4-10 are listed below.
-- On phones: 1st sees a trophy and "You placed #1!", 2nd sees a silver medal
-  and "You placed #2!", 3rd sees a bronze medal and "You placed #3!". Everyone
-  else sees a gift box and "You finished #N of M" with their total score.
+  best total score first, with the points just earned (+points) and a
+  "· N streak" note after the name for 2+ correct answers in a row (Quiz).
+  On a phone, each player sees their own result and current rank, for example
+  "You're #2 of 10".
+- At the end: the host screen shows the podium. 1st place (black step) stands in
+  the middle on the tallest step, 2nd place (dark grey) on the left, 3rd place
+  (light grey) on the right, each step numbered 1 / 2 / 3 with the name and total
+  score. Places 4-10 are listed below.
+- On phones (text only, no trophy or medal pictures): 1st sees "You placed #1!",
+  2nd sees "You placed #2!", 3rd sees "You placed #3!". Everyone else sees
+  "You finished #N of M". The total score is shown under it.
 
 Notes
 - Ties: there is no special tie-break; players with equal scores are listed in
@@ -179,3 +182,194 @@ Notes
   rejoin.
 - Players who join mid-game can play the current or next round, but do not
   receive points for earlier rounds.
+
+
+
+============================================================
+ สรุปโครงการ (CONCLUSION) — ข้อมูลสรุป
+============================================================
+
+1) ข้อมูลสรุปของเกม
+------------------------------------------------------------
+- ชื่อระบบ: Jingle Quiz (เว็บเกมตอบคำถามสดผ่านมือถือ ไม่ต้องติดตั้งแอป)
+- เกมที่มี 2 เกม:
+    Christmas Quiz   20 ข้อ
+        ข้อ 1-10   ปรนัย 4 ตัวเลือก โจทย์ตรรกะ/ปริศนาภาษาไทยแบบยาก (30 วินาที/ข้อ)
+        ข้อ 11-20  "ภาพนี้คืออะไร" ตอบด้วยการพิมพ์ (30 วินาที/ข้อ)
+    Guess the Price  5 รอบ (สุ่มจากสินค้า 8 ชิ้น) ทายราคาเป็นบาท (20 วินาที/รอบ)
+- ผู้เล่นได้สูงสุด 300 คนต่อเกม และมีคำถามได้สูงสุด 100 ข้อต่อควิซ
+- ผู้เล่นเข้าด้วยรหัส PIN 6 หลัก หรือสแกน QR code แล้วตั้งชื่อเล่น (ไม่เกิน 20 ตัวอักษร)
+
+2) ลำดับการจัดเกม (ฝั่งโฮสต์)
+------------------------------------------------------------
+  1. เปิดหน้า /host แล้วใส่รหัสผ่านโฮสต์ กด "Unlock"
+  2. กดเลือกเกม -> สร้างเกมทันทีและเข้าห้องรอ (แสดง PIN และ QR code)
+     ปุ่ม "Full screen" ขยาย QR ให้เต็มจอ  ปุ่ม "Back" ยกเลิกเกมก่อนเริ่ม
+  3. รอผู้เล่นเข้าครบ แล้วกด "Start"
+  4. แต่ละรอบ: เตรียมตัว 4 วินาที -> ตอบ -> เฉลยพร้อมกราฟแท่ง
+     -> ตารางคะแนนทุกคน -> ข้อต่อไป
+  5. ถ้าทุกคนตอบครบ จะนับถอยหลัง 5 วินาทีแล้วเฉลยเอง
+     หลังเฉลยและหลังตารางคะแนน จะไปต่อเองใน 15 วินาที
+     (กดปุ่มนับถอยหลังกลางขวาของจอ หรือปุ่ม "Next" เพื่อไปต่อทันที)
+  6. กด "End game" (มีข้อความยืนยัน) เพื่อจบเกมได้ทุกเมื่อ
+  7. จบเกม: โพเดียมอันดับ 1-3 และรายชื่ออันดับ 4-10 บนจอโฮสต์
+     ส่วนมือถือแต่ละคนจะเห็นอันดับและคะแนนรวมของตัวเอง
+
+3) สรุปคะแนนและผู้ชนะ
+------------------------------------------------------------
+- Quiz: ตอบถูก 500-1,000 คะแนน (ยิ่งเร็วยิ่งได้มาก) + โบนัสตอบถูกติดกัน
+  สูงสุด +500  ตอบผิด/ไม่ตอบ = 0
+- Guess the Price: คะแนน = 1,000 x (1 - ส่วนต่าง/ราคาจริง) ต่ำสุด 0
+  + โบนัสความเร็วสูงสุด +100 เมื่อทายคลาดไม่เกิน 10%
+- ผู้ชนะ = คะแนนรวมสูงสุดเมื่อจบทุกรอบ  คะแนนเท่ากันเรียงตามลำดับที่เข้าเกมก่อน
+
+4) กราฟหลังตอบ (บนจอโฮสต์)
+------------------------------------------------------------
+- Quiz ปรนัย: แท่งสีต่อหนึ่งตัวเลือก มีจำนวนคนและเปอร์เซ็นต์ด้านบน
+  ป้ายคำตอบด้านล่าง มี ✔ ที่ข้อถูก และ ✖ ที่ข้อผิด + แท่งสีเทาสำหรับคนที่ไม่ตอบ
+- Quiz พิมพ์ตอบ: 3 แท่ง ตอบถูก / ตอบผิด / ไม่ได้ตอบ พร้อมคำตอบที่ถูกต้อง
+- Guess the Price: 5 แท่ง ทายคลาดไม่เกิน 10% / 10-25% / 25-50% / เกิน 50% / ไม่ได้ทาย
+
+5) ค่าที่ตั้งได้ และไฟล์ที่ต้องแก้
+------------------------------------------------------------
+  ตัวแปรสภาพแวดล้อม (ตั้งใน Render > Environment)
+    HOST_PASSWORD        รหัสผ่านโฮสต์ (ควรตั้งเสมอเมื่อใช้งานออนไลน์)
+    AUTO_SKIP_SECONDS    นับถอยหลังเมื่อทุกคนตอบครบ  (ค่าเริ่มต้น 5, 0 = เฉลยทันที)
+    AUTO_NEXT_SECONDS    ไปหน้าถัดไปเอง             (ค่าเริ่มต้น 15, 0 = ปิด)
+  ไฟล์ในโปรเจกต์
+    questions.json       คำถามของ Christmas Quiz (ปรนัย หรือ "type": "text")
+    prices.json          สินค้าของ Guess the Price (name, imageUrl, actualPrice)
+    price.json           ชื่อเกม สกุลเงิน จำนวนรอบ เวลา และโบนัสความเร็ว
+    public/img/quiz/     รูปสำหรับข้อ "ภาพนี้คืออะไร"
+    public/img/price/    รูปสินค้า (ชื่อไฟล์ใช้ได้เฉพาะ a-z 0-9 - _ .)
+  แก้ไฟล์แล้วไม่ต้องรีสตาร์ต (ยกเว้น price.json และตัวแปรสภาพแวดล้อม)
+  แต่บน Render ต้อง commit และ push ก่อน เกมจึงจะอัปเดต
+
+6) การใช้งานออนไลน์ (Render)
+------------------------------------------------------------
+- เว็บผู้เล่น: https://jingle-quiz.onrender.com
+  เว็บโฮสต์: https://jingle-quiz.onrender.com/host
+- แผนฟรีจะหลับเมื่อไม่มีคนใช้ ~15 นาที การเปิดครั้งแรกใช้เวลา ~50 วินาที
+  ควรเปิดหน้า /host ล่วงหน้าก่อนเริ่มงาน หรือใช้แผนที่ไม่หลับ
+- เกมเก็บอยู่ในหน่วยความจำ: ถ้าเซิร์ฟเวอร์รีสตาร์ต (เช่น push โค้ดใหม่) เกมที่กำลังเล่นจะหายไป
+  ห้าม push ระหว่างงาน และใช้เซิร์ฟเวอร์เพียง 1 ตัว
+- เปิดหน้าโฮสต์ผ่านที่อยู่ของ Render ไม่ใช่ localhost เพื่อให้ QR code ใช้ได้กับทุกคน
+
+7) ผลการทดสอบ
+------------------------------------------------------------
+- ทดสอบอัตโนมัติแล้ว: ล็อบบี้ การเข้าเกม คะแนน การตอบพิมพ์ กราฟ การนับถอยหลัง
+  ปุ่ม End game รหัสผ่านโฮสต์ และ QR code (อ่านรหัสจากภาพได้ตรงลิงก์)
+- ทดสอบโหลดบนเครื่องทดสอบ: ผู้เล่น 300 คนเข้าเกมเดียวพร้อมกัน ไม่มีข้อผิดพลาด
+  เข้าเกมเสร็จใน ~21 มิลลิวินาที (p95) และคนที่ 301 ถูกปฏิเสธว่าเกมเต็ม
+- ภาพหน้าจอจริงใน Chrome ที่ 1366x768 และ 1920x1080 พอดีจอโดยไม่ต้องเลื่อน
+- ยังไม่ได้ทดสอบ: มือถือจริง เครือข่ายจริง และแผนฟรีของ Render ที่ผู้เล่นจำนวนมาก
+  ควรซ้อม 1 เกมเต็มด้วยมือถือผ่านเน็ตมือถือก่อนวันงาน
+
+8) เช็กลิสต์ก่อนวันงานจริง
+------------------------------------------------------------
+  [ ] แก้ข้อ 11-20 ใน questions.json: ใส่รูปจริง (image) และคำตอบที่ถูกต้อง (answers)
+      ตอนนี้ทั้ง 10 ข้อยังเป็นรูปและคำตอบตัวอย่าง
+  [ ] ตรวจสินค้า/ราคาใน prices.json ให้ตรงกับที่ต้องการ
+  [ ] ตั้ง HOST_PASSWORD ใน Render และจดรหัสผ่านไว้
+  [ ] commit และ push การแก้ไขทั้งหมด แล้วรอให้ Render ขึ้นสถานะ Live
+  [ ] เปิดหน้า /host ล่วงหน้าเพื่อปลุกเซิร์ฟเวอร์ และลองเล่น 1 เกมจากมือถือ
+  [ ] ตัดสินกติกากรณีคะแนนเท่ากัน (ระบบไม่มีกติกาพิเศษ)
+
+9) ข้อจำกัดที่ควรรู้
+------------------------------------------------------------
+- ชื่อเกมบนจอยังเป็น "Christmas Quiz / Christmas Trivia" ทั้งที่เนื้อหาไม่ใช่คริสต์มาส
+  (เปลี่ยนชื่อได้ใน questions.json และบนการ์ดเกม)
+- กราฟแสดงเฉพาะบนจอโฮสต์ มือถือของผู้เล่นไม่มีกราฟ
+- ผู้เล่นตอบได้ครั้งเดียวต่อข้อ และแก้คำตอบไม่ได้
+- ระบบไม่มีฐานข้อมูล จึงไม่เก็บประวัติเกมหรือคะแนนหลังเกมจบ
+
+
+
+============================================================
+ CONCLUSION — SUMMARY DATA (English)
+============================================================
+
+1) Game summary
+- System: Jingle Quiz, a live quiz played on phones in the browser (no app to install).
+- Two games:
+    Christmas Quiz   20 questions
+        1-10    multiple choice, hard Thai logic puzzles / riddles (30 s each)
+        11-20   "What is this picture?" answered by typing (30 s each)
+    Guess the Price  5 rounds (drawn from 8 sample products), prices in baht (20 s each)
+- Up to 300 players per game and up to 100 questions per quiz.
+- Players join with a 6-digit PIN or by scanning the QR code, then pick a nickname (max 20 characters).
+
+2) Host flow
+  1. Open /host, enter the host password and press "Unlock".
+  2. Click a game: it is created at once and the lobby opens (PIN + QR code).
+     "Full screen" enlarges the QR code; "Back" cancels the game before it starts.
+  3. When everybody is in, press "Start".
+  4. Each round: 4-second get-ready -> answer -> reveal with a column chart
+     -> leaderboard of all players -> next question.
+  5. When everyone has answered, a 5-second countdown reveals the results by itself.
+     After the reveal and after the leaderboard the game moves on by itself in 15 seconds
+     (click the countdown button at the right-middle of the screen, or "Next", to go now).
+  6. "End game" (with a confirmation) stops the game at any time.
+  7. At the end: a podium for places 1-3 and a list for places 4-10 on the host screen;
+     each phone shows its own rank and total score.
+
+3) Scoring and winner
+- Quiz: correct = 500-1,000 points (faster = more) + a streak bonus up to +500;
+  wrong or no answer = 0.
+- Guess the Price: points = 1,000 x (1 - difference / actual price), never below 0,
+  + a speed bonus up to +100 when within 10%.
+- The winner has the highest total after the last round; ties are listed in join order.
+
+4) The chart after each answer (host screen only)
+- Multiple choice: one coloured column per choice with its count and percentage on top,
+  an answer tile underneath (tick on the right one, cross on the others) and a grey
+  column for players who did not answer.
+- Typed answers: three columns - correct / wrong / no answer - plus the correct answer.
+- Guess the Price: five columns - within 10% / 10-25% / 25-50% / 50%+ off / no guess.
+
+5) Settings and files
+  Environment variables (Render > Environment)
+    HOST_PASSWORD        host password (always set it online)
+    AUTO_SKIP_SECONDS    countdown when everyone answered (default 5, 0 = reveal at once)
+    AUTO_NEXT_SECONDS    automatic next step (default 15, 0 = off)
+  Project files
+    questions.json       Christmas Quiz questions (multiple choice, or "type": "text")
+    prices.json          Guess the Price items (name, imageUrl, actualPrice)
+    price.json           title, currency, rounds, time and speed bonus
+    public/img/quiz/     pictures for the "What is this?" questions
+    public/img/price/    product pictures (file names: a-z 0-9 - _ . only)
+  Editing the files needs no restart (except price.json and the environment variables),
+  but on Render you must commit and push before the live game changes.
+
+6) Online (Render)
+- Players: https://jingle-quiz.onrender.com   Host: https://jingle-quiz.onrender.com/host
+- The free plan sleeps after ~15 minutes idle; the first visit takes ~50 seconds. Open /host
+  ahead of time, or use a plan that does not sleep.
+- Games live in memory: a restart (for example pushing new code) ends any running game.
+  Never push during an event, and run a single instance.
+- Open the host page through the Render address, not localhost, so the QR code works for everyone.
+
+7) Test results
+- Automated tests cover the lobby, joining, scoring, typed answers, charts, countdowns,
+  End game, the host password and the QR code (decoded back to the right link).
+- Load test on a test machine: 300 players joined one game at once with no errors
+  (join time ~21 ms, 95th percentile) and the 301st player was refused ("Game is full").
+- Real Chrome screenshots at 1366x768 and 1920x1080: every screen fits without scrolling.
+- Not tested yet: real phones, real networks, and Render's free plan with many players.
+  Play one full game from phones on mobile data before the event.
+
+8) Checklist before the real event
+  [ ] Fill in questions 11-20 in questions.json: real pictures (image) and correct answers (answers);
+      all 10 still hold the sample picture and answer.
+  [ ] Check the products and prices in prices.json.
+  [ ] Set HOST_PASSWORD in Render and keep a note of it.
+  [ ] Commit and push all edits, then wait until Render shows "Live".
+  [ ] Open /host ahead of time to wake the server and play one game from a phone.
+  [ ] Decide your own tie-break rule (the system has none).
+
+9) Things to know
+- The on-screen names still say "Christmas Quiz / Christmas Trivia" although the content
+  is not about Christmas (rename in questions.json and on the game card).
+- Charts appear on the host screen only; phones do not show a chart.
+- Each player answers once per question and cannot change the answer.
+- There is no database, so no game history or scores are kept after a game ends.
