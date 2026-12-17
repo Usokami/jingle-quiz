@@ -102,3 +102,7 @@ Edit `questions.json`, or choose "My own quiz (JSON)" on the host screen:
   "questions": [ { "q": "Question?", "choices": ["A", "B", "C", "D"], "answer": 0, "time": 20 } ] }
 ```
 `answer` is the index of the correct choice (0 = first). Each question needs 2–4 choices; `time` is in seconds (5–120).
+
+A question can also show a picture ("What is this?"): add `"image": "/img/quiz/dog.jpg"`, where the file is in
+`public/img/quiz/` (or use an `https://...` address). File names may use only English letters, numbers, `-`, `_` and `.`.
+The picture appears on the host screen, on phones, and again at the reveal. Questions without `image` look as before.

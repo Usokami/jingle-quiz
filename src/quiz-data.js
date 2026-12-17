@@ -2,6 +2,7 @@
 // Loading and validating quiz definitions (questions.json or a quiz pasted on the host screen).
 const fs = require('fs');
 const { DEFAULT_QUIZ_PATH } = require('./config');
+const { isImageUrl } = require('./image-url');
 
 const LIMITS = {
   maxQuestions: 100,
@@ -27,7 +28,13 @@ function validateQuestion(raw, number) {
     throw new Error(`Question ${number}: "answer" must be a choice index 0–${choices.length - 1}`);
 
   const time = Math.min(LIMITS.maxSeconds, Math.max(LIMITS.minSeconds, Number(raw.time) || LIMITS.defaultSeconds));
-  return { q: raw.q.trim().slice(0, LIMITS.maxQuestionLength), choices, answer, time };
+
+  // Optional picture shown with the question ("What is this?" style questions).
+  const image = raw.image == null || raw.image === '' ? undefined : raw.image;
+  if (image !== undefined && !isImageUrl(image))
+    throw new Error(`Question ${number}: "image" must be a /img/... path or an http(s) address`);
+
+  return { q: raw.q.trim().slice(0, LIMITS.maxQuestionLength), choices, answer, time, ...(image && { image }) };
 }
 
 // Returns a clean { title, questions } or throws an Error whose message is shown to the host.

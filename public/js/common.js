@@ -34,6 +34,14 @@ function el(tag, attrs = {}, ...children) {
   return element;
 }
 
+// Shows a picture, or hides the <img> when there is none. A broken link just hides it, so the text stays readable.
+function setPicture(img, url) {
+  img.onerror = () => { img.style.visibility = 'hidden'; };
+  img.style.visibility = '';
+  img.hidden = !url;
+  if (url) img.src = url; else img.removeAttribute('src');
+}
+
 // ===== Network =====
 const RECONNECT_DELAY_MS = 1000;
 

@@ -2,80 +2,232 @@
   "title": "Christmas Trivia",
   "questions": [
     {
-      "q": "สวัดดีครับ",
-      "choices": ["France", "Germany", "Norway", "USA"],
-      "answer": 1,
-      "time": 20
-    },
-    {
-      "q": "Counting Rudolph, how many reindeer pull Santa's sleigh?",
-      "choices": ["7", "8", "9", "12"],
-      "answer": 2,
-      "time": 15
-    },
-    {
-      "q": "People traditionally kiss under which plant?",
-      "choices": ["Holly", "Ivy", "Poinsettia", "Mistletoe"],
-      "answer": 3,
-      "time": 15
-    },
-    {
-      "q": "\"Feliz Navidad\" means Merry Christmas in which language?",
-      "choices": ["Spanish", "Italian", "Portuguese", "French"],
-      "answer": 0,
-      "time": 15
-    },
-    {
-      "q": "St. Nicholas was born in a town that is now part of which country?",
-      "choices": ["Greece", "Italy", "Turkey", "Finland"],
+      "q": "อะไรเอ่ย ยิ่งเอาออก ยิ่งใหญ่ขึ้น?",
+      "choices": [
+        "กระเป๋าตังค์",
+        "ลูกโป่ง",
+        "หลุม",
+        "ความอดทน"
+      ],
       "answer": 2,
       "time": 20
     },
     {
-      "q": "Boxing Day is celebrated on December 26.",
-      "choices": ["True", "False"],
+      "q": "อะไรเอ่ย ยิ่งใช้ ยิ่งสั้น?",
+      "choices": [
+        "ดินสอ",
+        "กระดานดำ",
+        "ความสูงของคุณพ่อ",
+        "ภูเขา"
+      ],
       "answer": 0,
-      "time": 10
+      "time": 20
     },
     {
-      "q": "What colour are mistletoe berries?",
-      "choices": ["Red", "White", "Black", "Blue"],
-      "answer": 1,
-      "time": 15
-    },
-    {
-      "q": "Panettone is a traditional Christmas bread from which country?",
-      "choices": ["Germany", "Spain", "Austria", "Italy"],
+      "q": "อะไรเอ่ย มีหัวแต่ไม่มีสมอง มีขาแต่ไม่เคยเดิน?",
+      "choices": [
+        "ตะปู",
+        "หมอน",
+        "แมว",
+        "เตียง"
+      ],
       "answer": 3,
-      "time": 15
-    },
-    {
-      "q": "Santa Claus Village on the Arctic Circle is in which Finnish city?",
-      "choices": ["Rovaniemi", "Helsinki", "Tampere", "Oulu"],
-      "answer": 0,
       "time": 20
     },
     {
-      "q": "In the carol \"The Twelve Days of Christmas\", what is given on the first day?",
-      "choices": ["Two turtle doves", "A partridge in a pear tree", "Five gold rings", "Three French hens"],
+      "q": "ปลาอะไรเอ่ย ไม่เคยว่ายน้ำเลยตลอดชีวิต?",
+      "choices": [
+        "ปลาทอง",
+        "ปลากระป๋อง",
+        "ปลาฉลาม",
+        "ปลาการ์ตูน"
+      ],
       "answer": 1,
       "time": 20
     },
-     {
-      "q": "Santa Claus Village on the Arctic Circle is in which Finnish city?",
-      "choices": ["Rovaniemi", "Helsinki", "Tampere", "Oulu"],
+    {
+      "q": "ผักอะไรเอ่ย พอปอกแล้วทำให้คนร้องไห้ ทั้งที่ไม่ได้เสียใจ?",
+      "choices": [
+        "แตงโม",
+        "แตงกวา",
+        "หอมหัวใหญ่",
+        "ข้าวโพด"
+      ],
+      "answer": 2,
+      "time": 20
+    },
+    {
+      "q": "ลูกของพ่อแม่เรา ที่ไม่ใช่พี่และไม่ใช่น้อง คือใคร?",
+      "choices": [
+        "ตัวเราเอง",
+        "เพื่อนบ้าน",
+        "สุนัขของเรา",
+        "ลูกพี่ลูกน้อง"
+      ],
       "answer": 0,
       "time": 20
     },
-     {
-      "q": "Santa Claus Village on the Arctic Circle is in which Finnish city?",
-      "choices": ["Rovaniemi", "Helsinki", "Tampere", "Oulu"],
+    {
+      "q": "ถ้าคุณวิ่งแข่งแล้วแซงคนที่วิ่งอยู่อันดับ 2 คุณจะได้อันดับที่เท่าไร?",
+      "choices": [
+        "อันดับ 1",
+        "อันดับ 2",
+        "อันดับ 3",
+        "ไม่ได้อันดับ เพราะลืมใส่รองเท้า"
+      ],
+      "answer": 1,
+      "time": 20
+    },
+    {
+      "q": "ต้มไข่ 3 ฟองในหม้อเดียวกันใช้เวลา 9 นาที ถ้าต้มไข่ 1 ฟองในหม้อเดียวกัน จะใช้เวลากี่นาที?",
+      "choices": [
+        "3 นาที",
+        "27 นาที",
+        "1 นาที",
+        "9 นาที"
+      ],
+      "answer": 3,
+      "time": 25
+    },
+    {
+      "q": "คุณเดินเข้าห้องมืด มีเทียน ตะเกียง และเตาผิงอย่างละหนึ่ง แต่มีไม้ขีดไฟแค่ก้านเดียว คุณต้องจุดอะไรก่อน?",
+      "choices": [
+        "เทียน",
+        "ตะเกียง",
+        "ไม้ขีดไฟ",
+        "เตาผิง"
+      ],
+      "answer": 2,
+      "time": 25
+    },
+    {
+      "q": "เดือนไหนในหนึ่งปีมี 28 วัน?",
+      "choices": [
+        "ทุกเดือน",
+        "กุมภาพันธ์เท่านั้น",
+        "เมษายน",
+        "ไม่มีเดือนไหนเลย"
+      ],
       "answer": 0,
       "time": 20
     },
-     {
-      "q": "Santa Claus Village on the Arctic Circle is in which Finnish city?",
-      "choices": ["Rovaniemi", "Helsinki", "Tampere", "Oulu"],
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
+      "answer": 0,
+      "time": 20
+    },
+    {
+      "q": "ภาพนี้คืออะไร",
+      "image": "/img/quiz/placeholder.svg",
+      "choices": [
+        "คำตอบ ก",
+        "คำตอบ ข",
+        "คำตอบ ค",
+        "คำตอบ ง"
+      ],
       "answer": 0,
       "time": 20
     }

@@ -87,13 +87,6 @@
   const formatPrice = (currency, amount) => currency + amount.toLocaleString('en-US', { maximumFractionDigits: 2 });
   const roundLabel = m => `Round ${m.index + 1} of ${m.total}`;
 
-  // Shows a product picture; a broken link just leaves the name visible.
-  function setPicture(img, url) {
-    img.style.visibility = '';
-    img.onerror = () => { img.style.visibility = 'hidden'; };
-    img.src = url;
-  }
-
   // ----- Live screens -----
   function showRound(m) {
     timers.stop();

@@ -122,6 +122,7 @@ function showQuestion(m) {
   const openAnswers = () => {
     $('#ansNum').textContent = label;
     $('#ansText').textContent = m.text;
+    setPicture($('#ansImage'), m.image);
     const buttons = $('#ansChoices');
     buttons.replaceChildren(...m.choices.map((text, i) =>
       el('button', { class: 'choice c' + i, onclick: () => sendToServer({ t: 'answer', choice: i }) },
@@ -134,6 +135,7 @@ function showQuestion(m) {
   if (m.readyMs > 0) {
     $('#readyNum').textContent = 'Question ' + label;
     $('#readyText').textContent = m.text;
+    setPicture($('#readyImage'), m.image);
     show('ready');
   }
   timers.afterReady(m.readyMs, $('#readyCount'), openAnswers);

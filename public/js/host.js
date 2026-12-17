@@ -243,6 +243,7 @@ const messageHandlers = {
     timers.stop();
     $('#qNum').textContent = questionLabel(m);
     $('#qText').textContent = m.text;
+    setPicture($('#qImage'), m.image);
     $('#qChoices').replaceChildren();
     $('#qTime').hidden = true;
     $('#qReady').hidden = false;
@@ -267,6 +268,7 @@ const messageHandlers = {
     timers.stop();
     $('#rNum').textContent = questionLabel(m);
     $('#rText').textContent = m.text;
+    setPicture($('#rImage'), m.image);
 
     const tallest = Math.max(1, ...m.counts);
     const columns = m.counts.map((count, i) => el('div', { class: 'barcol' + (i === m.answer ? '' : ' dim') },

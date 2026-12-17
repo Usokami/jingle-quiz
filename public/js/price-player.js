@@ -68,12 +68,6 @@
   // ----- Helpers -----
   const formatPrice = (currency, amount) => currency + amount.toLocaleString('en-US', { maximumFractionDigits: 2 });
 
-  function setPicture(img, url) {
-    img.style.visibility = '';
-    img.onerror = () => { img.style.visibility = 'hidden'; };
-    img.src = url;
-  }
-
   // How accurate the guess was: the points without the speed bonus (0 to 1000).
   const accuracyPoints = m => m.points - (m.bonus || 0);
 

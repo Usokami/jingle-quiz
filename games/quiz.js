@@ -67,7 +67,7 @@ class QuizGame extends RoundGame {
   roundMsg() {
     return {
       t: 'question', index: this.roundIndex, total: this.totalRounds,
-      text: this.round.q, choices: this.round.choices, ...this.timingFields(),
+      text: this.round.q, choices: this.round.choices, image: this.round.image, ...this.timingFields(),
     };
   }
 
@@ -77,7 +77,7 @@ class QuizGame extends RoundGame {
     const question = this.round;
     return {
       t: 'reveal', index: this.roundIndex, total: this.totalRounds, text: question.q,
-      choices: question.choices, answer: question.answer, counts: answerCounts,
+      choices: question.choices, answer: question.answer, counts: answerCounts, image: question.image,
     };
   }
 }

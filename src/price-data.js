@@ -3,11 +3,9 @@
 // { name, imageUrl, actualPrice, time? } objects.
 const fs = require('fs');
 const { PRICE_DATA_PATH } = require('./config');
+const { isImageUrl } = require('./image-url');
 
 const LIMITS = { maxItems: 200, maxNameLength: 80, maxPrice: 1e9, minSeconds: 5, maxSeconds: 120 };
-
-// A picture is a file served from /img/ (no "..") or an http(s) address.
-const isImageUrl = url => typeof url === 'string' && !url.includes('..') && /^(\/img\/[\w\-./]+|https?:\/\/\S+)$/i.test(url);
 
 function validateItem(raw, number, defaultSeconds) {
   if (!raw || typeof raw.name !== 'string' || !raw.name.trim()) throw new Error(`Item ${number}: missing "name"`);

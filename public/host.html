@@ -32,7 +32,7 @@
   <p class="sub">Host a live quiz — players join on their phones</p>
   <div class="card" style="width:min(560px,100%)">
     <div class="opts">
-      <label><input type="radio" name="src" value="builtin" checked> Built-in Christmas Trivia (10 questions)</label>
+      <label><input type="radio" name="src" value="builtin" checked> Built-in questions (questions.json)</label>
       <label><input type="radio" name="src" value="custom"> My own quiz (JSON)</label>
     </div>
     <div id="customBox" hidden class="opts">
@@ -75,6 +75,7 @@
     <button class="btn ghost" id="skipBtn">Skip ⏭</button>
   </div>
   <p class="qtext wide pop" id="qText"></p>
+  <img class="q-image" id="qImage" alt="" hidden>
   <div class="timerbar wide"><div id="qBar"></div></div>
   <div class="mid wide">
     <div class="circle" id="qTime"></div>
@@ -91,6 +92,7 @@
     <button class="btn green" id="rNext">Next ▶</button>
   </div>
   <p class="qtext wide" id="rText"></p>
+  <img class="q-image" id="rImage" alt="" hidden>
   <div class="bars wide" id="rBars"></div>
   <div class="choices wide" id="rChoices"></div>
 </section>
