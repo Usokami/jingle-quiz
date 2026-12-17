@@ -7,12 +7,10 @@ const { PORT, PUBLIC_DIR, PAGE_ROUTES, MIME_TYPES } = require('./config');
 const { lanAddresses } = require('./network');
 const { isPasswordRequired } = require('./host-auth');
 const { joinQrSvg } = require('./qr');
-const { publicConfig: pricePublicConfig } = require('../games/price');
 
 const API_ROUTES = {
   '/api/info': () => ({ port: PORT, lan: lanAddresses() }),
   '/api/host': () => ({ passwordRequired: isPasswordRequired() }),   // lets the host page show its password box
-  '/api/price': pricePublicConfig,
 };
 
 function respondWithText(res, status, text) {

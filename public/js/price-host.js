@@ -2,7 +2,7 @@
 // Self-contained: injects its own game card, screens and styles, and plugs into host.js through
 // registerGame() (see common.js). The leaderboard between rounds and the final podium are host.js's
 // shared #scoreboard / #podium screens. Relies on the host page's shared classes (.screen, .top, .wide,
-// .circle, .count, .rows, .row, .gamecard, .backBtn) and on the server's price_* messages.
+// .circle, .count, .rows, .row, .gamecard) and on the server's price_* messages.
 (() => {
   const timers = createTimerController();
   let sendToServer = () => {};
@@ -28,17 +28,6 @@
     </button>`);
 
   document.body.insertAdjacentHTML('beforeend', `
-    <section class="screen" id="setupPrice" hidden style="justify-content:center">
-      <h1 class="logo">🏷️ Guess the <span>Price</span></h1>
-      <div class="card" style="width:min(460px,100%)">
-        <label class="opts"><span style="font-weight:700">Number of rounds</span>
-          <select id="priceRounds" class="field" style="font-size:1.1rem"></select></label>
-        <button class="btn" id="createPrice">Create game</button>
-        <button class="btn ghost backBtn">← Back</button>
-        <p class="err" id="priceErr"></p>
-      </div>
-    </section>
-
     <section class="screen" id="priceRound" hidden>
       <div class="top wide">
         <button class="btn danger" id="priceEnd">⏹ End game</button>
@@ -73,15 +62,8 @@
       <div class="rows wide price-closest" id="priceClosest" style="width:min(800px,100%);gap:8px"></div>
     </section>`);
 
-  // ----- Setup screen -----
-  // Round choices come from price.json via the server.
-  fetch('/api/price').then(r => r.json()).then(config => {
-    $('#priceRounds').replaceChildren(...config.roundOptions.map(rounds =>
-      el('option', rounds === config.defaultRounds ? { value: rounds, selected: '' } : { value: rounds }, rounds + ' rounds')));
-  }).catch(() => {});
-
-  $('#pickPrice').onclick = () => show('setupPrice');
-  $('#createPrice').onclick = () => sendToServer({ t: 'create', game: 'price', rounds: Number($('#priceRounds').value) });
+  // ----- Choosing the game creates it straight away (rounds come from price.json) -----
+  $('#pickPrice').onclick = () => sendToServer({ t: 'create', game: 'price' });
   $('#priceSkip').onclick = $('#priceRevealNext').onclick = () => sendToServer({ t: 'next' });
   $('#priceEnd').onclick = $('#priceRevealEnd').onclick = () => endGame();
 
@@ -126,7 +108,6 @@
     price_reveal: showReveal,
   };
   const observingHandlers = {                 // react, but let host.js process the message as well
-    error(m) { if (m.code !== 'password') $('#priceErr').textContent = m.msg; },   // password errors show on the home screen
     created(m) { $('#pricePin').textContent = m.pin; },
     answerCount(m) { $('#priceAnswers').textContent = `${m.n}/${m.total}`; },
     podium() { timers.stop(); },

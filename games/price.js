@@ -19,7 +19,6 @@ const DEFAULT_CONFIG = {
   title: 'Guess the Price',
   currency: '฿',
   defaultRounds: 5,
-  roundOptions: [3, 5, 8],
   defaultSeconds: 20,
   speedBonusMax: 100,
   bonusMinAccuracy: 0.9,
@@ -36,13 +35,10 @@ function loadPriceConfig() {
   try { raw = JSON.parse(fs.readFileSync(PRICE_CONFIG_PATH, 'utf8')); }
   catch (e) { console.warn('price.json not usable, using defaults:', e.message); }
 
-  const options = Array.isArray(raw.roundOptions)
-    ? raw.roundOptions.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 50).slice(0, 10) : [];
   return {
     title: String(raw.title || DEFAULT_CONFIG.title).slice(0, 60),
     currency: String(raw.currency ?? DEFAULT_CONFIG.currency).slice(0, 5),
     defaultRounds: clampNumber(raw.defaultRounds, DEFAULT_CONFIG.defaultRounds, 1, 50),
-    roundOptions: options.length ? options : DEFAULT_CONFIG.roundOptions,
     defaultSeconds: clampNumber(raw.defaultSeconds, DEFAULT_CONFIG.defaultSeconds, 5, 120),
     speedBonusMax: clampNumber(raw.speedBonusMax, DEFAULT_CONFIG.speedBonusMax, 0, 500),
     bonusMinAccuracy: clampNumber(raw.bonusMinAccuracy, DEFAULT_CONFIG.bonusMinAccuracy, 0, 1),
@@ -151,15 +147,4 @@ function createPriceGame(request) {
   return game;
 }
 
-// The slice of the config the host's setup screen needs (served at /api/price).
-function publicConfig() {
-  let available = Infinity;
-  try { available = loadPriceItems(config.defaultSeconds).length; } catch { /* shown when a game is created */ }
-  const options = config.roundOptions.filter(n => n <= available);
-  return {
-    title: config.title, currency: config.currency,
-    defaultRounds: config.defaultRounds, roundOptions: options.length ? options : [Math.min(config.defaultRounds, available)],
-  };
-}
-
-module.exports = { PriceGame, createPriceGame, publicConfig, proximityPoints, speedBonus };
+module.exports = { PriceGame, createPriceGame, proximityPoints, speedBonus };

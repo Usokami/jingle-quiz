@@ -61,7 +61,7 @@ To add a game: write `games/<name>.js`, register it in `games/index.js`, and add
 pair that calls `registerGame()` (copy the price ones), then load them from `host.html` / `play.html`.
 
 ## Games
-The host home screen offers two games (same PIN, lobby and podium):
+The host home screen offers two games. Choosing one creates the game and opens its lobby at once (same PIN, lobby and podium):
 - **Christmas Quiz** – multiple-choice questions (details below).
 - **Guess the Price** – a product picture and name appear; everyone types a price guess before the timer runs out.
   After each round the host screen shows the actual price and the closest guesses, each phone shows the actual price
@@ -106,7 +106,7 @@ Scoring: correct answers earn 500–1000 points depending on speed, plus +100 pe
 Players and the host can refresh or reconnect without losing progress.
 
 ## Your own questions
-Edit `questions.json`, or choose "My own quiz (JSON)" on the host screen:
+Edit `questions.json` (the host page has no setup screen: choosing **Christmas Quiz** creates the game straight away with these questions):
 ```json
 { "title": "My quiz",
   "questions": [ { "q": "Question?", "choices": ["A", "B", "C", "D"], "answer": 0, "time": 20 } ] }

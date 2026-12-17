@@ -16,33 +16,13 @@
   <form class="card" id="unlockForm" hidden>
     <input class="field" id="hostPassword" type="password" autocomplete="current-password" placeholder="Host password" aria-label="Host password">
     <button class="btn" id="unlockBtn">Unlock</button>
-    <p class="err" id="homeErr"></p>
   </form>
+  <p class="err" id="homeErr"></p>
   <div class="games" hidden>
     <button class="gamecard" id="pickQuiz">
       <span class="ico">🎁</span><h2>Christmas Quiz</h2>
       <p>Multiple-choice questions. Faster correct answers score more.</p>
     </button>
-  </div>
-</section>
-
-<!-- Setup: quiz -->
-<section class="screen" id="setup" hidden style="justify-content:center">
-  <h1 class="logo">Jingle<span>Quiz</span> 🎄</h1>
-  <p class="sub">Host a live quiz — players join on their phones</p>
-  <div class="card" style="width:min(560px,100%)">
-    <div class="opts">
-      <label><input type="radio" name="src" value="builtin" checked> Built-in questions (questions.json)</label>
-      <label><input type="radio" name="src" value="custom"> My own quiz (JSON)</label>
-    </div>
-    <div id="customBox" hidden class="opts">
-      <input type="file" id="file" accept=".json,application/json">
-      <textarea id="json" spellcheck="false" placeholder='{"title":"My quiz","questions":[{"q":"2 + 2 = ?","choices":["3","4","5","22"],"answer":1,"time":20}]}'></textarea>
-      <small class="sub"><code>answer</code> is the index of the right choice (0 = first). 2–4 choices, <code>time</code> in seconds.</small>
-    </div>
-    <button class="btn" id="createBtn">Create game</button>
-    <button class="btn ghost backBtn">← Back</button>
-    <p class="err" id="setupErr"></p>
   </div>
 </section>
 

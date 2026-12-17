@@ -2,7 +2,6 @@
   "title": "Guess the Price",
   "currency": "฿",
   "defaultRounds": 5,
-  "roundOptions": [3, 5, 8],
   "defaultSeconds": 20,
   "speedBonusMax": 100,
   "bonusMinAccuracy": 0.9

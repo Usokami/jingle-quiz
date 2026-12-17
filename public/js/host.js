@@ -1,12 +1,13 @@
 // Host (projector) page: picks a game, shows the lobby, and renders each server message.
 // Guess the Price's screens live in price-host.js and plug in through registerGame().
 //
-// Sections: configuration · state · network · setup screens · rendering helpers · message handlers
+// Sections: configuration · state · network · host password · choosing a game · rendering helpers · message handlers
 
 // ===== Configuration =====
 const HOST_SESSION_KEY = 'jq:host';                       // sessionStorage: lets a refresh resume the game
 const HOST_PASSWORD_KEY = 'jq:hostpw';                    // sessionStorage: remembered for this tab only
 const LOCAL_HOSTNAMES = ['localhost', '127.0.0.1'];
+const CREATE_DEBOUNCE_MS = 2000;                             // ignore repeated "create" clicks within this time
 
 const PODIUM_DISPLAY_ORDER = [1, 0, 2];                   // left to right: 2nd, 1st, 3rd place
 const PODIUM_STEPS = [                                    // indexed by place (0 = winner)
@@ -36,8 +37,11 @@ const connection = connect(onSocketOpen, onMessage);
 initGames({ send: sendToServer, endGame: confirmAndEndGame });
 
 // Every "create" request carries the host password (when one was typed); games don't need to know about it.
+let lastCreateAt = 0;
 function sendToServer(message) {
   if (message.t === 'create') {
+    if (Date.now() - lastCreateAt < CREATE_DEBOUNCE_MS) return;     // a double click must not create two games
+    lastCreateAt = Date.now();
     $('#homeErr').textContent = '';
     const password = $('#hostPassword').value;
     if (password) message = { ...message, password };
@@ -95,29 +99,9 @@ fetch('/api/host').then(r => r.json()).then(config => {
   tryAutoUnlock();
 }).catch(unlockHome);
 
-// ===== Setup screens =====
-const selectedQuizSource = () => document.querySelector('input[name=src]:checked').value;
-
-document.querySelectorAll('input[name=src]').forEach(radio =>
-  radio.addEventListener('change', () => { $('#customBox').hidden = radio.value !== 'custom' || !radio.checked; }));
-
-$('#file').addEventListener('change', async event => {
-  const file = event.target.files[0];
-  if (file) $('#json').value = await file.text();
-});
-
-$('#pickQuiz').onclick = () => show('setup');
-document.querySelectorAll('.backBtn').forEach(button => { button.onclick = () => show('home'); });
-
-$('#createBtn').addEventListener('click', () => {
-  $('#setupErr').textContent = '';
-  let quiz;
-  if (selectedQuizSource() === 'custom') {
-    try { quiz = JSON.parse($('#json').value); }
-    catch { return $('#setupErr').textContent = 'That is not valid JSON'; }
-  }
-  sendToServer({ t: 'create', quiz });
-});
+// ===== Choosing a game creates it straight away =====
+// The server answers with the lobby, or with an error that is shown on this home screen.
+$('#pickQuiz').onclick = () => sendToServer({ t: 'create' });
 
 // "End game": asks first (it cannot be undone), then everybody jumps to the final results.
 function confirmAndEndGame() {
@@ -231,7 +215,8 @@ const messageHandlers = {
       lockHome();
       return show('home');
     }
-    $('#setupErr').textContent = m.msg;
+    $('#homeErr').textContent = m.msg;                // e.g. a mistake in questions.json
+    show('home');
   },
 
   authOk() {
