@@ -93,11 +93,12 @@ AUTO_NEXT_SECONDS=10 npm start
 On Render, add it under the service's Environment settings. Phones are not affected: they simply follow the host screen.
 
 ## Answer chart
-After every question the host's reveal screen shows a bar chart of how the players answered: one labelled bar per choice
-(the right one highlighted) plus anyone who did not answer, with each bar's count and share of the players. Typed-answer
-questions chart Correct / Wrong / No answer, and Guess the Price charts how close the guesses were (within 10%, 10–25%,
-25–50%, 50%+ off, no guess) next to the list of closest guesses. The "Next in 15" / "Everyone answered! Results in 5"
-countdown sits at the right-middle of the screen and is a button: click it to go to the next step right away.
+After every question the host's reveal screen shows a column chart of how the players answered: one coloured column per
+choice (the count and share of the players on top, the answer tile with a ✔ or ✖ underneath, the right one highlighted),
+plus a grey column for anyone who did not answer. Typed-answer questions chart Correct / Wrong / No answer, and Guess the
+Price charts how close the guesses were (within 10%, 10–25%, 25–50%, 50%+ off, no guess) beside the closest guesses.
+The "Next in 15" / "Everyone answered! Results in 5" countdown sits at the right-middle of the screen and is a button:
+click it to go to the next step right away.
 
 ## Leaderboard
 After every question or round the host screen shows **all players** with their total score and the points they just

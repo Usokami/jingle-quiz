@@ -10,7 +10,7 @@
 
   // ----- Markup and styles -----
   document.head.append(el('style', {}, `
-    .price-stage { display: flex; align-items: center; justify-content: center; gap: 48px; flex: 1; flex-wrap: wrap; }
+    .price-stage { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
     .price-item { background: #fff; color: #1a1a1a; border-radius: 22px; padding: 18px 26px 14px; text-align: center; box-shadow: 0 8px 0 rgba(0,0,0,.25); }
     .price-item img { width: min(48vh, 80vw); height: min(36vh, 60vw); object-fit: contain; display: block; }
     .price-item h2 { margin: 8px 0 0; font-size: clamp(1.4rem, 3.4vw, 2.6rem); }
@@ -19,8 +19,15 @@
     .price-actual { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 900; color: var(--gold); line-height: 1; }
     .price-closest-title { margin: 0; font-weight: 800; font-size: 1.4rem; color: var(--muted); }
     .price-closest .row { animation-delay: 0s; }
-    .price-below { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-    @media (max-width: 1000px) { .price-below { grid-template-columns: 1fr; } }
+    .price-closest-box { min-width: min(340px, 100%); }
+    #priceReveal .price-item { padding: 12px 18px 10px; }
+    #priceReveal .price-item img { width: min(30vh, 60vw); height: min(20vh, 40vw); }
+    #priceReveal .price-item h2 { font-size: clamp(1.2rem, 2.4vw, 1.9rem); }
+    #priceReveal .price-actual { font-size: clamp(2.6rem, 7vw, 5rem); }
+    #priceReveal .chart-bar { height: clamp(50px, 12vh, 150px); }
+    #priceReveal .chart-tile { min-height: 64px; }
+    .price-closest-box .row { padding: 8px 16px; font-size: 1.15rem; border-radius: 10px; }
+    .price-closest-box .row .pts { font-size: .85rem; margin-left: 6px; }
   `));
 
   document.querySelector('.games').insertAdjacentHTML('beforeend', `
@@ -59,17 +66,12 @@
           <div class="price-actual pop" id="priceActual"></div>
           <small id="priceGuessedCount"></small>
         </div>
-      </div>
-      <div class="price-below wide">
-        <div>
-          <p class="price-closest-title">How close were the guesses?</p>
-          <div class="chart" id="priceChart"></div>
-        </div>
-        <div>
+        <div class="price-closest-box">
           <p class="price-closest-title" id="priceClosestTitle">Closest guesses</p>
-          <div class="rows price-closest" id="priceClosest" style="width:100%;gap:8px"></div>
+          <div class="rows price-closest" id="priceClosest"></div>
         </div>
       </div>
+      <div class="chart wide" id="priceChart"></div>
     </section>`);
 
   // ----- Choosing the game creates it straight away (rounds come from price.json) -----
@@ -105,11 +107,15 @@
     $('#priceActual').textContent = formatPrice(m.currency, m.actualPrice);
     $('#priceGuessedCount').textContent = `${m.guessed} of ${m.players} guessed`;
     $('#priceClosestTitle').hidden = m.closest.length === 0;
-    const bandLabels = ['Within 10% · ใกล้มาก', '10–25% off · คลาด 10–25%', '25–50% off · คลาด 25–50%', '50%+ off · คลาดเกิน 50%'];
-    const bandClasses = ['ok', 'near', 'far', 'bad'];
+    const bands = [
+      { label: 'Within 10%', sub: 'ใกล้มาก', className: 'ok', mark: '✔' },
+      { label: '10–25% off', sub: 'คลาด 10–25%', className: 'near' },
+      { label: '25–50% off', sub: 'คลาด 25–50%', className: 'far' },
+      { label: '50%+ off', sub: 'คลาดเกิน 50%', className: 'bad' },
+    ];
     renderChart($('#priceChart'), [
-      ...m.bands.map((count, i) => ({ label: bandLabels[i], count, className: bandClasses[i], highlight: i === 0 })),
-      { label: 'No guess · ไม่ได้ทาย', count: m.players - m.guessed, className: 'none', dim: true },
+      ...bands.map((band, i) => ({ ...band, count: m.bands[i], highlight: i === 0, dim: i !== 0 })),
+      { label: 'No guess', sub: 'ไม่ได้ทาย', count: m.players - m.guessed, className: 'none', dim: true },
     ], { total: m.players });
     $('#priceClosest').replaceChildren(...m.closest.map((guess, i) => el('div', { class: 'row' },
       el('span', {}, `${i + 1}. ${guess.name}`),

@@ -174,9 +174,9 @@ function renderChoiceReveal(m) {
   const silent = Math.max(0, m.players - m.counts.reduce((sum, count) => sum + count, 0));
   const rows = m.choices.map((text, i) => ({
     symbol: SYMBOLS[i], label: text, count: m.counts[i], className: 'c' + i,
-    highlight: i === m.answer, dim: i !== m.answer,
+    highlight: i === m.answer, dim: i !== m.answer, mark: i === m.answer ? '✔' : '✖',
   }));
-  if (silent) rows.push({ label: '⌛ No answer · ไม่ได้ตอบ', count: silent, className: 'none', dim: true });
+  if (silent) rows.push({ label: 'No answer', sub: 'ไม่ได้ตอบ', count: silent, className: 'none', dim: true, mark: '⌛' });
   renderChart($('#rChart'), rows, { total: m.players });
   $('#rAnswer').replaceChildren();
 }
@@ -189,9 +189,9 @@ function typeHint() {
 // Reveal for a typed question: how many were right / wrong / silent, then the correct answer.
 function renderTypedReveal(m) {
   renderChart($('#rChart'), [
-    { label: '✔ Correct · ตอบถูก', count: m.stats.correct, className: 'ok', highlight: true },
-    { label: '✖ Wrong · ตอบผิด', count: m.stats.wrong, className: 'bad' },
-    { label: '⌛ No answer · ไม่ได้ตอบ', count: m.stats.none, className: 'none', dim: true },
+    { label: 'Correct', sub: 'ตอบถูก', count: m.stats.correct, className: 'ok', highlight: true, mark: '✔' },
+    { label: 'Wrong', sub: 'ตอบผิด', count: m.stats.wrong, className: 'bad', dim: true, mark: '✖' },
+    { label: 'No answer', sub: 'ไม่ได้ตอบ', count: m.stats.none, className: 'none', dim: true, mark: '⌛' },
   ]);
   const alsoAccepted = m.answers.slice(1);
   $('#rAnswer').replaceChildren(el('div', { class: 'typed-answer pop' },
@@ -289,6 +289,7 @@ const messageHandlers = {
     $('#rText').textContent = m.text;
     setPicture($('#rImage'), m.image);
 
+    $('#reveal').classList.toggle('compact', !!m.image || m.type === 'text');   // a picture / answer panel needs the room
     if (m.type === 'text') renderTypedReveal(m);         // typed question: right / wrong / silent + the answer
     else renderChoiceReveal(m);
     show('reveal');

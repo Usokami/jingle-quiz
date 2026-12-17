@@ -43,21 +43,26 @@ function setPicture(img, url) {
 }
 
 // ===== Charts =====
-// Horizontal bar chart. rows: [{ label, count, symbol?, className?, highlight?, dim? }]. Each bar shows its share of
-// `total` (default: the sum of the counts); the bars grow from zero when the chart appears.
+// Column chart ("how everyone answered"). rows: [{ label, sub?, symbol?, count, className?, highlight?, dim?, mark? }].
+// Every column shows its count and share of `total` (default: the sum of the counts) above a bar whose height is relative
+// to the tallest bar, with a coloured tile underneath holding the answer and a mark (✔ / ✖). The bars grow from zero.
 function renderChart(container, rows, { total } = {}) {
   const whole = Math.max(1, total ?? rows.reduce((sum, row) => sum + row.count, 0));
-  const parts = rows.map(row => {
-    const share = row.count / whole * 100;
-    const fill = el('div', { class: 'chart-fill ' + (row.className || ''), style: 'width:0' });
-    const element = el('div', { class: 'chart-row' + (row.highlight ? ' correct' : '') + (row.dim ? ' dim' : '') },
-      el('div', { class: 'chart-label' }, row.symbol ? el('span', { class: 'sym' }, row.symbol) : null, el('span', {}, row.label)),
-      el('div', { class: 'chart-track' }, fill),
-      el('div', { class: 'chart-value' }, el('b', {}, String(row.count)), el('small', {}, Math.round(share) + '%')));
-    return { element, fill, width: row.count > 0 ? Math.max(share, 1.5) : 0 };
+  const tallest = Math.max(1, ...rows.map(row => row.count));
+  container.style.gridTemplateColumns = `repeat(${rows.length}, minmax(0, 1fr))`;
+  const columns = rows.map(row => {
+    const fill = el('div', { class: 'chart-fill ' + (row.className || ''), style: 'height:0' });
+    const element = el('div', { class: 'chart-col' + (row.highlight ? ' correct' : '') + (row.dim ? ' dim' : '') },
+      el('div', { class: 'chart-value' }, el('b', {}, String(row.count)), el('small', {}, Math.round(row.count / whole * 100) + '%')),
+      el('div', { class: 'chart-bar' }, fill),
+      el('div', { class: 'chart-tile ' + (row.className || '') },
+        row.symbol ? el('span', { class: 'sym' }, row.symbol) : null,
+        el('span', { class: 'chart-label' }, row.label, row.sub ? el('small', {}, row.sub) : null),
+        row.mark ? el('span', { class: 'chart-mark' }, row.mark) : null));
+    return { element, fill, height: row.count / tallest * 100 };
   });
-  container.replaceChildren(...parts.map(part => part.element));
-  requestAnimationFrame(() => requestAnimationFrame(() => parts.forEach(part => { part.fill.style.width = part.width + '%'; })));
+  container.replaceChildren(...columns.map(column => column.element));
+  requestAnimationFrame(() => requestAnimationFrame(() => columns.forEach(column => { column.fill.style.height = column.height + '%'; })));
 }
 
 // ===== Network =====
