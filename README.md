@@ -124,6 +124,9 @@ Edit `questions.json` (the host page has no setup screen: choosing **Quizmas** c
 A question can also show a picture ("What is this?"): add `"image": "/img/quiz/dog.jpg"`, where the file is in
 `public/img/quiz/` (or use an `https://...` address). File names may use only English letters, numbers, `-`, `_` and `.`.
 The picture appears on the host screen, on phones, and again at the reveal. Questions without `image` look as before.
+On the host screen the picture is shown large: up to 2.5x a 420x180 picture (1050x450), with the timer and answer count beside it;
+on a shorter screen it shrinks to fit rather than scrolling. A small file is enlarged and looks soft, so use a higher-resolution picture
+(about 1050x450 or more, same shape) for a sharp result on a projector.
 
 **Typed answers** (for "What is this?" style questions): instead of `choices` and `answer`, give `"type": "text"` and the list of
 spellings that count as correct:

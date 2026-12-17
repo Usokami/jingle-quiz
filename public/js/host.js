@@ -262,6 +262,7 @@ const messageHandlers = {
     timers.stop();
     $('#qText').textContent = m.text;
     setPicture($('#qImage'), m.image);
+    $('#question').classList.toggle('pic', !!m.image);   // picture questions get the big-picture layout (host.css)
     $('#qChoices').replaceChildren();
     $('#qTime').hidden = true;
     $('#qReady').hidden = false;

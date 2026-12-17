@@ -79,6 +79,26 @@ textarea { width: 100%; min-height: 160px; border-radius: 12px; padding: 12px; f
 .chart-mark { margin-left: auto; font-size: 1.7em; line-height: 1; }
 .chart .ok { background: #2ea36b; } .chart .bad { background: #d94a5a; } .chart .near { background: var(--gold); } .chart .far { background: #e8833a; } .chart .none { background: #8a96a8; }
 
+/* Picture question on the projector: the picture is the star, shown 2.5x the old size (a 420x180 file becomes 1050x450).
+   To make room the timer and the answer count sit beside the picture instead of under it, and the picture shrinks to fit
+   a shorter screen rather than the page scrolling. Questions without a picture keep the normal layout above. */
+#question.pic:not([hidden]) {
+  display: grid; grid-template-columns: 1fr minmax(0, 1062px) 1fr; grid-template-rows: auto auto minmax(120px, 1fr) auto auto;
+  gap: 10px 18px; height: 100vh; height: 100dvh; padding: 16px 40px;
+}
+#question.pic .wide { grid-column: 1 / -1; justify-self: center; width: min(1200px, 100%); }
+#question.pic .top { grid-row: 1; }
+#question.pic .qtext { grid-row: 2; padding: 10px 30px; font-size: clamp(1.3rem, 2.6vw, 2rem); }
+#question.pic .q-image { grid-row: 3; grid-column: 2; justify-self: center; height: 100%; width: auto; min-height: 0; max-width: 100%; max-height: 462px; }
+#question.pic .mid { display: contents; }
+#question.pic #qTime, #question.pic #qReady { grid-row: 3; grid-column: 1; justify-self: center; }
+#question.pic .count { grid-row: 3; grid-column: 3; }
+#question.pic .circle { width: 84px; height: 84px; font-size: 2.4rem; }
+#question.pic .count b { font-size: 2.2rem; }
+#question.pic .timerbar { grid-row: 4; }
+#question.pic #qChoices { grid-row: 5; }
+#question.pic .type-hint { padding: 10px 20px; font-size: clamp(1.1rem, 2vw, 1.6rem); }
+
 /* Reveal screens must fit a 16:9 laptop or projector without scrolling: shrink pictures and bars when there is more to show */
 #reveal.compact .q-image { max-height: 15vh; }
 #reveal.compact .chart-bar { height: clamp(50px, 12vh, 140px); }
