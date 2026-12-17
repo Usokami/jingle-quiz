@@ -84,7 +84,7 @@ ends when its timer runs out.
 
 ## Auto next
 After a round's results (the reveal) and again after the leaderboard, the game moves on **by itself after 15 seconds**
-(reveal → leaderboard → next question; after the last leaderboard, the final podium). The host sees "Next in 15…" and can
+(reveal → leaderboard → next question; after the last leaderboard, the final podium). The host sees "⏭ Next in 15…" and can
 still press **Next** to go sooner or **End game** to stop. Change the length with `AUTO_NEXT_SECONDS` (default `15`;
 `0` = wait for the host's Next button):
 ```bash
@@ -102,7 +102,7 @@ click it to go to the next step right away.
 
 ## Leaderboard
 After every question or round the host screen shows **all players** with their total score and the points they just
-earned (a "· N streak" note marks an answer streak). With more than 8 players the rows switch to a compact multi-column layout that
+earned (🔥 marks an answer streak). With more than 8 players the rows switch to a compact multi-column layout that
 scrolls inside the screen, so the Next button stays visible even with 300 players. The final podium still shows the top 10.
 
 ## How the quiz works

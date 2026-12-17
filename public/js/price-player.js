@@ -8,18 +8,18 @@
 
   // ----- Markup and styles -----
   document.head.append(el('style', {}, `
-    .price-photo { width: min(86vw, 360px); height: min(26vh, 230px); object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; display: block; }
+    .price-photo { width: min(86vw, 360px); height: min(26vh, 230px); object-fit: contain; background: #fff; border-radius: 18px; padding: 8px; display: block; }
     #priceGuess.screen { justify-content: flex-start; padding: 16px; gap: 10px; }
     #priceGuess h2, #priceReady h2 { margin: 0; font-size: 1.5rem; max-width: 600px; }
     .price-form { width: min(420px, 100%); display: flex; flex-direction: column; gap: 10px; }
     .price-input { position: relative; }
-    .price-input span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-weight: 600; font-size: 1.3rem; color: var(--muted); }
+    .price-input span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-weight: 900; font-size: 1.4rem; color: #555; }
     .price-input input { padding-left: 44px; }
-    #priceResult.good { background: #eef6f1; }
-    #priceResult.bad { background: #faefee; }
+    #priceResult.good { background: linear-gradient(var(--green), #135d33); }
+    #priceResult.bad { background: linear-gradient(var(--red), #7d1522); }
     .price-compare { display: flex; gap: 28px; justify-content: center; }
-    .price-compare small { display: block; color: var(--muted); font-weight: 500; }
-    .price-compare b { font-size: 1.9rem; font-weight: 700; }
+    .price-compare small { display: block; opacity: .85; font-weight: 700; }
+    .price-compare b { font-size: 1.9rem; }
   `));
 
   document.body.insertAdjacentHTML('beforeend', `
@@ -47,12 +47,14 @@
     </section>
 
     <section class="screen" id="priceLocked" hidden>
+      <div class="mark pop">🔒</div>
       <h2 style="margin:0">Guess locked in!</h2>
       <p class="big" id="priceLockedGuess" style="font-size:3rem"></p>
       <p class="sub">Waiting for the others…</p>
     </section>
 
     <section class="screen" id="priceResult" hidden>
+      <div class="mark pop" id="priceResMark"></div>
       <h2 id="priceResTitle" style="margin:0;font-size:2rem"></h2>
       <div class="price-compare">
         <div><small>Actual price</small><b id="priceResActual"></b></div>
@@ -72,11 +74,11 @@
   // How the result is described. Judged on accuracy only, so a quick answer never upgrades the label.
   function verdict(m) {
     const accuracy = accuracyPoints(m);
-    if (m.guess === null) return { title: "Time's up" };
-    if (accuracy >= 950) return { title: 'Spot on!' };
-    if (accuracy >= 800) return { title: 'So close!' };
-    if (accuracy >= 500) return { title: 'Not bad' };
-    return { title: 'Way off' };
+    if (m.guess === null) return { mark: '⌛', title: "Time's up" };
+    if (accuracy >= 950) return { mark: '🎯', title: 'Spot on!' };
+    if (accuracy >= 800) return { mark: '🔥', title: 'So close!' };
+    if (accuracy >= 500) return { mark: '👍', title: 'Not bad' };
+    return { mark: '😅', title: 'Way off' };
   }
 
   // ----- Guess form -----
@@ -123,8 +125,9 @@
 
   function showResult(m) {
     timers.stop();
-    const { title } = verdict(m);
+    const { mark, title } = verdict(m);
     $('#priceResult').className = 'screen ' + (accuracyPoints(m) >= 500 ? 'good' : 'bad');
+    $('#priceResMark').textContent = mark;
     $('#priceResTitle').textContent = title;
     $('#priceResActual').textContent = formatPrice(m.currency, m.actualPrice);
     $('#priceResGuess').textContent = m.guess === null ? '—' : formatPrice(m.currency, m.guess);

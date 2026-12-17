@@ -26,7 +26,7 @@
 
 2) เกม Christmas Quiz (ตอบคำถามปรนัย)
 ------------------------------------------------------------
-- แต่ละข้อมี 2-4 ตัวเลือก (ปุ่มสีพร้อมสัญลักษณ์ ▲ ◆ ● ■) กดเลือกได้คำตอบเดียว
+- แต่ละข้อมี 2-4 ตัวเลือก (ปุ่มสีพร้อมสัญลักษณ์) กดเลือกได้คำตอบเดียว
   เมื่อกดแล้วเปลี่ยนคำตอบไม่ได้
 - ตอบถูกได้ 500-1,000 คะแนน ยิ่งตอบเร็วยิ่งได้มาก
     ตอบทันที                       ประมาณ 1,000 คะแนน
@@ -80,22 +80,21 @@
 - หลังจบแต่ละรอบ หน้าจอโฮสต์แสดงตารางคะแนนของผู้เล่นทุกคน
   เรียงจากคะแนนรวมมากไปน้อย (อันดับ 1 อยู่บนสุด)
   พร้อมคะแนนที่ได้ในรอบนั้น (+คะแนน)
-  และมีข้อความ "· N streak" ต่อท้ายชื่อ เมื่อตอบถูกติดกันตั้งแต่ 2 ข้อ (เกม Quiz)
+  และมีสัญลักษณ์ไฟ เมื่อตอบถูกติดกันตั้งแต่ 2 ข้อ (เกม Quiz)
 - บนมือถือ ผู้เล่นแต่ละคนจะเห็นผลของตัวเองหลังเฉลย
   พร้อมอันดับปัจจุบัน เช่น "You're #2 of 10"
 
 เมื่อจบเกม
 - หน้าจอโฮสต์แสดง "โพเดียม":
-    อันดับ 1 (แท่งสีดำ)       อยู่ตรงกลาง และสูงที่สุด
-    อันดับ 2 (แท่งสีเทาเข้ม)  อยู่ทางซ้าย
-    อันดับ 3 (แท่งสีเทาอ่อน)  อยู่ทางขวา
-  แต่ละแท่งมีเลขอันดับ 1 / 2 / 3 พร้อมชื่อและคะแนนรวม
-  ส่วนอันดับ 4-10 แสดงเป็นรายการด้านล่าง
-- บนมือถือ (ข้อความล้วน ไม่มีรูปถ้วยหรือเหรียญ):
-    อันดับ 1 เห็นข้อความ "You placed #1!"
-    อันดับ 2 เห็นข้อความ "You placed #2!"
-    อันดับ 3 เห็นข้อความ "You placed #3!"
-    อันดับอื่น เห็นข้อความ "You finished #N of M"
+    อันดับ 1 (เหรียญทอง)    อยู่ตรงกลาง และสูงที่สุด
+    อันดับ 2 (เหรียญเงิน)    อยู่ทางซ้าย
+    อันดับ 3 (เหรียญทองแดง)  อยู่ทางขวา
+  พร้อมชื่อและคะแนนรวม ส่วนอันดับ 4-10 แสดงเป็นรายการด้านล่าง
+- บนมือถือ:
+    อันดับ 1 เห็นถ้วยรางวัล และข้อความ "You placed #1!"
+    อันดับ 2 เห็นเหรียญเงิน   และข้อความ "You placed #2!"
+    อันดับ 3 เห็นเหรียญทองแดง และข้อความ "You placed #3!"
+    อันดับอื่น เห็นกล่องของขวัญ และข้อความ "You finished #N of M"
     (N = อันดับของตัวเอง, M = จำนวนผู้เล่นทั้งหมด) พร้อมคะแนนรวม
 
 
@@ -162,17 +161,15 @@ How to win
 
 How to see who won / the top three
 - During the game: after every round the host screen lists ALL players,
-  best total score first, with the points just earned (+points) and a
-  "· N streak" note after the name for 2+ correct answers in a row (Quiz).
-  On a phone, each player sees their own result and current rank, for example
-  "You're #2 of 10".
-- At the end: the host screen shows the podium. 1st place (black step) stands in
-  the middle on the tallest step, 2nd place (dark grey) on the left, 3rd place
-  (light grey) on the right, each step numbered 1 / 2 / 3 with the name and total
-  score. Places 4-10 are listed below.
-- On phones (text only, no trophy or medal pictures): 1st sees "You placed #1!",
-  2nd sees "You placed #2!", 3rd sees "You placed #3!". Everyone else sees
-  "You finished #N of M". The total score is shown under it.
+  best total score first, with the points just earned (+points) and a flame
+  for 2+ correct answers in a row (Quiz). On a phone, each player sees their own
+  result and current rank, for example "You're #2 of 10".
+- At the end: the host screen shows the podium. 1st place (gold) stands in the
+  middle on the tallest step, 2nd place (silver) on the left, 3rd place (bronze)
+  on the right, each with name and total score. Places 4-10 are listed below.
+- On phones: 1st sees a trophy and "You placed #1!", 2nd sees a silver medal
+  and "You placed #2!", 3rd sees a bronze medal and "You placed #3!". Everyone
+  else sees a gift box and "You finished #N of M" with their total score.
 
 Notes
 - Ties: there is no special tie-break; players with equal scores are listed in

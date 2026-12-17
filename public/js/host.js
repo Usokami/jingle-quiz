@@ -11,9 +11,9 @@ const CREATE_DEBOUNCE_MS = 2000;                             // ignore repeated 
 
 const PODIUM_DISPLAY_ORDER = [1, 0, 2];                   // left to right: 2nd, 1st, 3rd place
 const PODIUM_STEPS = [                                    // indexed by place (0 = winner)
-  { height: 220, colorClass: 'first', medal: '1' },
-  { height: 160, colorClass: 'second', medal: '2' },
-  { height: 110, colorClass: 'third', medal: '3' },
+  { height: 220, colorClass: 'c2', medal: '🥇' },
+  { height: 160, colorClass: 'c3', medal: '🥈' },
+  { height: 110, colorClass: 'c0', medal: '🥉' },
 ];
 const PODIUM_STEP_DELAYS_S = [.6, 1.2, 0];                // reveal order: 3rd, then 2nd, then winner
 const ROW_STAGGER_S = .08;
@@ -176,14 +176,14 @@ function renderChoiceReveal(m) {
     symbol: SYMBOLS[i], label: text, count: m.counts[i], className: 'c' + i,
     highlight: i === m.answer, dim: i !== m.answer, mark: i === m.answer ? '✔' : '✖',
   }));
-  if (silent) rows.push({ label: 'No answer', sub: 'ไม่ได้ตอบ', count: silent, className: 'none', dim: true, mark: '–' });
+  if (silent) rows.push({ label: 'No answer', sub: 'ไม่ได้ตอบ', count: silent, className: 'none', dim: true, mark: '⌛' });
   renderChart($('#rChart'), rows, { total: m.players });
   $('#rAnswer').replaceChildren();
 }
 
 // Typed questions have no buttons on the host screen: just tell the room where to answer.
 function typeHint() {
-  return el('div', { class: 'type-hint' }, 'Type your answer on your phone', el('small', {}, 'พิมพ์คำตอบบนมือถือของคุณ'));
+  return el('div', { class: 'type-hint' }, '✍️ Type your answer on your phone', el('small', {}, 'พิมพ์คำตอบบนมือถือของคุณ'));
 }
 
 // Reveal for a typed question: how many were right / wrong / silent, then the correct answer.
@@ -191,7 +191,7 @@ function renderTypedReveal(m) {
   renderChart($('#rChart'), [
     { label: 'Correct', sub: 'ตอบถูก', count: m.stats.correct, className: 'ok', highlight: true, mark: '✔' },
     { label: 'Wrong', sub: 'ตอบผิด', count: m.stats.wrong, className: 'bad', dim: true, mark: '✖' },
-    { label: 'No answer', sub: 'ไม่ได้ตอบ', count: m.stats.none, className: 'none', dim: true, mark: '–' },
+    { label: 'No answer', sub: 'ไม่ได้ตอบ', count: m.stats.none, className: 'none', dim: true, mark: '⌛' },
   ]);
   const alsoAccepted = m.answers.slice(1);
   $('#rAnswer').replaceChildren(el('div', { class: 'typed-answer pop' },
@@ -203,7 +203,7 @@ function renderTypedReveal(m) {
 // One row of the scoreboard / podium list. streak and points are optional.
 function rankRow({ position, name, score, streak, points, delaySeconds }) {
   return el('div', { class: 'row', style: `animation-delay:${delaySeconds}s` },
-    el('span', {}, `${position}. ${name}`, streak >= 2 ? ` · ${streak} streak` : ''),
+    el('span', {}, `${position}. ${name}`, streak >= 2 ? ` 🔥${streak}` : ''),
     el('span', {}, String(score), points ? el('span', { class: 'pts' }, '+' + points) : null));
 }
 
@@ -278,9 +278,9 @@ const messageHandlers = {
 
   answerCount(m) { $('#qAnswers').textContent = `${m.n}/${m.total}`; },
 
-  autoSkip(m) { showCountdown('Everyone answered! Results in', m.ms); },
+  autoSkip(m) { showCountdown('✅ Everyone answered! Results in', m.ms); },
 
-  autoNext(m) { showCountdown('Next in', m.ms); },
+  autoNext(m) { showCountdown('⏭ Next in', m.ms); },
 
   autoSkipCancel() { hideCountdown(); },
 
@@ -296,7 +296,7 @@ const messageHandlers = {
   },
 
   scoreboard(m) {
-    $('#sNext').textContent = m.last ? 'Final results' : 'Next question';
+    $('#sNext').textContent = m.last ? 'Final results 🏆' : 'Next question ▶';
     $('#sRows').classList.toggle('compact', m.top.length > SCOREBOARD_COMPACT_ABOVE);
     $('#sRows').replaceChildren(...m.top.map((p, i) => rankRow({
       position: i + 1, name: p.name, score: p.score, streak: p.streak, points: p.points,
@@ -308,7 +308,7 @@ const messageHandlers = {
 
   podium(m) {
     timers.stop();
-    $('#pTitle').textContent = m.title;
+    $('#pTitle').textContent = '🏆 ' + m.title;
 
     const placesShown = PODIUM_DISPLAY_ORDER.filter(place => m.top[place]);
     $('#pSteps').replaceChildren(...placesShown.map((place, k) => {

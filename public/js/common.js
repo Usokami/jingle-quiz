@@ -1,9 +1,9 @@
 // Shared client helpers for Jingle Quiz. Loaded first by every page.
 //
-// Sections: constants · game-module registry · DOM helpers · charts · network · timers
+// Sections: constants · game-module registry · DOM helpers · network · timers · snowfall
 
 // ===== Constants =====
-const SYMBOLS = ['▲', '◆', '●', '■'];   // answer symbols, matching the colour classes .c0–.c3
+const SYMBOLS = ['★', '🎄', '🔔', '❄'];   // answer symbols, matching the colour classes .c0–.c3
 
 // ===== Game-module registry =====
 // A game's screens live in their own script (e.g. price-host.js / price-player.js), which calls
@@ -122,3 +122,40 @@ function createTimerController() {
     },
   };
 }
+
+// ===== Snowfall (decoration) =====
+function startSnowfall() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = el('canvas', { id: 'snow' });
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  let flakes = [];
+
+  const resize = () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    flakes = Array.from({ length: Math.round(innerWidth / 12) }, () => ({
+      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+      radius: Math.random() * 2.5 + .8, speed: Math.random() * .6 + .3, drift: Math.random() * Math.PI * 2,
+    }));
+  };
+  addEventListener('resize', resize);
+  resize();
+
+  const draw = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (const flake of flakes) {
+      flake.y += flake.speed;
+      flake.drift += .01;
+      flake.x += Math.sin(flake.drift) * .4;
+      if (flake.y > canvas.height) { flake.y = -5; flake.x = Math.random() * canvas.width; }
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, 7);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  draw();
+}
+startSnowfall();
