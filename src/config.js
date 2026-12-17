@@ -28,9 +28,9 @@ module.exports = {
   // When every player has answered, the host sees a countdown of this many seconds and then the round
   // reveals by itself (the host can still press Skip). Set AUTO_SKIP_SECONDS=0 to reveal immediately.
   AUTO_SKIP_MS: (() => { const s = Number(process.env.AUTO_SKIP_SECONDS ?? 5); return (Number.isFinite(s) && s >= 0 ? s : 5) * 1000; })(),
-  // After the reveal and after the leaderboard the game moves on by itself once this many seconds have passed
-  // (the host can still press Next sooner). Set AUTO_NEXT_SECONDS=0 to wait for the host's Next button instead.
-  AUTO_NEXT_MS: (() => { const s = Number(process.env.AUTO_NEXT_SECONDS ?? 15); return (Number.isFinite(s) && s >= 0 ? s : 15) * 1000; })(),
+  // Off by default: the game waits for the host's Next button after the reveal and after the leaderboard.
+  // Set AUTO_NEXT_SECONDS=15 (any number of seconds) and it moves on by itself after that long (Next still goes sooner).
+  AUTO_NEXT_MS: (() => { const s = Number(process.env.AUTO_NEXT_SECONDS ?? 0); return (Number.isFinite(s) && s >= 0 ? s : 0) * 1000; })(),
 
   // ----- Players -----
   MAX_PLAYERS: 300,

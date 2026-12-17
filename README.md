@@ -83,12 +83,12 @@ On Render, add `AUTO_SKIP_SECONDS` under the service's Environment settings. If 
 ends when its timer runs out.
 
 ## Auto next
-After a round's results (the reveal) and again after the leaderboard, the game moves on **by itself after 15 seconds**
-(reveal → leaderboard → next question; after the last leaderboard, the final podium). The host sees "Next in 15…" and can
-still press **Next** to go sooner or **End game** to stop. Change the length with `AUTO_NEXT_SECONDS` (default `15`;
-`0` = wait for the host's Next button):
+**Off by default.** After a round's results (the reveal) and again after the leaderboard, the game waits for the host to
+press **Next** (reveal → leaderboard → next question; after the last leaderboard, the final podium), or **End game** to stop.
+To make it move on by itself, set `AUTO_NEXT_SECONDS` to a number of seconds (`0` or unset = off). The host then sees
+"Next in 15…" and can still press **Next** to go sooner:
 ```bash
-AUTO_NEXT_SECONDS=10 npm start
+AUTO_NEXT_SECONDS=15 npm start
 ```
 On Render, add it under the service's Environment settings. Phones are not affected: they simply follow the host screen.
 
@@ -97,8 +97,8 @@ After every question the host's reveal screen shows a column chart of how the pl
 choice (the count and share of the players on top, the answer tile with a ✔ or ✖ underneath, the right one highlighted),
 plus a grey column for anyone who did not answer. Typed-answer questions chart Correct / Wrong / No answer, and Guess the
 Price charts how close the guesses were (within 10%, 10–25%, 25–50%, 50%+ off, no guess) beside the closest guesses.
-The "Next in 15" / "Everyone answered! Results in 5" countdown sits at the right-middle of the screen and is a button:
-click it to go to the next step right away.
+The "Everyone answered! Results in 5" countdown (and "Next in 15" when auto next is turned on) sits at the right-middle of
+the screen and is a button: click it to go to the next step right away.
 
 ## Leaderboard
 After every question or round the host screen shows **all players** with their total score and the points they just

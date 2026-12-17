@@ -17,10 +17,10 @@
 - ถ้าทุกคนตอบครบก่อนหมดเวลา หน้าจอโฮสต์จะนับถอยหลัง 5 วินาที
   แล้วเฉลยเองอัตโนมัติ (โฮสต์กด "Skip" เพื่อข้ามให้เร็วขึ้นได้)
   ถ้ายังมีคนไม่ตอบ รอบนั้นจะจบเมื่อหมดเวลา
-- หลังเฉลย และหลังตารางคะแนน เกมจะไปหน้าถัดไปเองใน 15 วินาที
+- หลังเฉลย และหลังตารางคะแนน เกมจะรอโฮสต์กด "Next" (ปิดการไปต่อเองไว้)
   (เฉลย -> ตารางคะแนน -> ข้อต่อไป และหลังตารางคะแนนสุดท้ายจะขึ้นโพเดียม)
-  หน้าจอโฮสต์แสดงตัวนับถอยหลัง "Next in" โฮสต์กด "Next" เพื่อไปเร็วขึ้น
-  หรือกด "End game" เพื่อจบเกมได้ทุกเมื่อ
+  โฮสต์กด "End game" เพื่อจบเกมได้ทุกเมื่อ
+  ถ้าอยากให้ไปต่อเอง ตั้ง AUTO_NEXT_SECONDS (เช่น 15) แล้วหน้าจอโฮสต์จะแสดง "Next in" นับถอยหลัง
 - เมื่อจบทุกรอบ จะแสดงโพเดียมของผู้ชนะ
 
 
@@ -123,10 +123,11 @@ How a game works
 - When everybody has answered, the host screen counts down 5 seconds and shows
   the results by itself (the host can press "Skip" to go sooner). If somebody
   has not answered, the round ends when the timer runs out.
-- After the results and again after the leaderboard, the game moves on by itself
-  after 15 seconds (results -> leaderboard -> next question; after the last
-  leaderboard, the final podium). The host sees a "Next in" countdown and can press
-  "Next" to go sooner or "End game" to stop at any time.
+- After the results and again after the leaderboard, the game waits for the host to
+  press "Next" (results -> leaderboard -> next question; after the last leaderboard,
+  the final podium). Automatic moving on is off; the host can press "End game" to
+  stop at any time. To make it move on by itself, set AUTO_NEXT_SECONDS (for example 15)
+  and the host sees a "Next in" countdown.
 - After the last round a podium is shown.
 
 Christmas Quiz (multiple choice)
@@ -206,8 +207,8 @@ Notes
   4. แต่ละรอบ: เตรียมตัว 4 วินาที -> ตอบ -> เฉลยพร้อมกราฟแท่ง
      -> ตารางคะแนนทุกคน -> ข้อต่อไป
   5. ถ้าทุกคนตอบครบ จะนับถอยหลัง 5 วินาทีแล้วเฉลยเอง
-     หลังเฉลยและหลังตารางคะแนน จะไปต่อเองใน 15 วินาที
-     (กดปุ่มนับถอยหลังกลางขวาของจอ หรือปุ่ม "Next" เพื่อไปต่อทันที)
+     หลังเฉลยและหลังตารางคะแนน เกมรอโฮสต์กดปุ่ม "Next" (ไม่ไปต่อเอง)
+     (ถ้าตั้ง AUTO_NEXT_SECONDS จะมีปุ่มนับถอยหลังกลางขวาของจอ กดเพื่อไปต่อทันทีได้)
   6. กด "End game" (มีข้อความยืนยัน) เพื่อจบเกมได้ทุกเมื่อ
   7. จบเกม: โพเดียมอันดับ 1-3 และรายชื่ออันดับ 4-10 บนจอโฮสต์
      ส่วนมือถือแต่ละคนจะเห็นอันดับและคะแนนรวมของตัวเอง
@@ -232,7 +233,7 @@ Notes
   ตัวแปรสภาพแวดล้อม (ตั้งใน Render > Environment)
     HOST_PASSWORD        รหัสผ่านโฮสต์ (ควรตั้งเสมอเมื่อใช้งานออนไลน์)
     AUTO_SKIP_SECONDS    นับถอยหลังเมื่อทุกคนตอบครบ  (ค่าเริ่มต้น 5, 0 = เฉลยทันที)
-    AUTO_NEXT_SECONDS    ไปหน้าถัดไปเอง             (ค่าเริ่มต้น 15, 0 = ปิด)
+    AUTO_NEXT_SECONDS    ไปหน้าถัดไปเอง             (ค่าเริ่มต้น 0 = ปิด, เช่น 15 = เปิด)
   ไฟล์ในโปรเจกต์
     questions.json       คำถามของ Christmas Quiz (ปรนัย หรือ "type": "text")
     prices.json          สินค้าของ Guess the Price (name, imageUrl, actualPrice)
@@ -304,8 +305,9 @@ Notes
   4. Each round: 4-second get-ready -> answer -> reveal with a column chart
      -> leaderboard of all players -> next question.
   5. When everyone has answered, a 5-second countdown reveals the results by itself.
-     After the reveal and after the leaderboard the game moves on by itself in 15 seconds
-     (click the countdown button at the right-middle of the screen, or "Next", to go now).
+     After the reveal and after the leaderboard the game waits for the host to press "Next"
+     (automatic moving on is off; with AUTO_NEXT_SECONDS set, click the countdown button at
+     the right-middle of the screen, or "Next", to go now).
   6. "End game" (with a confirmation) stops the game at any time.
   7. At the end: a podium for places 1-3 and a list for places 4-10 on the host screen;
      each phone shows its own rank and total score.
@@ -328,7 +330,7 @@ Notes
   Environment variables (Render > Environment)
     HOST_PASSWORD        host password (always set it online)
     AUTO_SKIP_SECONDS    countdown when everyone answered (default 5, 0 = reveal at once)
-    AUTO_NEXT_SECONDS    automatic next step (default 15, 0 = off)
+    AUTO_NEXT_SECONDS    automatic next step (default 0 = off, for example 15 = on)
   Project files
     questions.json       Christmas Quiz questions (multiple choice, or "type": "text")
     prices.json          Guess the Price items (name, imageUrl, actualPrice)
