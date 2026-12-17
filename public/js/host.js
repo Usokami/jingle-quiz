@@ -24,8 +24,8 @@ const REVEAL_BAR_MIN_PERCENT = 4;
 
 // ===== State =====
 const timers = createTimerController();
-const autoSkipTimers = createTimerController();            // the "everyone answered" countdown banner
-const KEEP_AUTO_SKIP_BANNER = new Set(['autoSkip', 'answerCount', 'lobby']);   // any other message means the screen moved on
+const countdownTimers = createTimerController();            // the countdown banner (everyone answered / next in ...)
+const KEEP_COUNTDOWN_BANNER = new Set(['autoSkip', 'autoNext', 'answerCount', 'lobby']);   // any other message means the screen moved on
 
 // ===== Network =====
 let passwordRequired = false;       // the server has HOST_PASSWORD set
@@ -165,16 +165,17 @@ document.addEventListener('fullscreenchange', () => {          // leaving browse
   else if (qrIsBrowserFullscreen) closeQrFullscreen();
 });
 
-// ===== "Everyone answered" countdown =====
-function showAutoSkip(ms) {
-  autoSkipTimers.stop();
-  $('#autoSkip').hidden = false;
-  autoSkipTimers.run(null, $('#autoSkipNum'), ms);
+// ===== Countdown banner: "Everyone answered" (auto skip) and "Next in …" (auto next) =====
+function showCountdown(text, ms) {
+  countdownTimers.stop();
+  $('#countdownText').textContent = text;
+  $('#countdownBanner').hidden = false;
+  countdownTimers.run(null, $('#countdownNum'), ms);
 }
 
-function hideAutoSkip() {
-  autoSkipTimers.stop();
-  $('#autoSkip').hidden = true;
+function hideCountdown() {
+  countdownTimers.stop();
+  $('#countdownBanner').hidden = true;
 }
 
 // ===== Rendering helpers =====
@@ -282,9 +283,11 @@ const messageHandlers = {
 
   answerCount(m) { $('#qAnswers').textContent = `${m.n}/${m.total}`; },
 
-  autoSkip(m) { showAutoSkip(m.ms); },
+  autoSkip(m) { showCountdown('✅ Everyone answered! Results in', m.ms); },
 
-  autoSkipCancel() { hideAutoSkip(); },
+  autoNext(m) { showCountdown('⏭ Next in', m.ms); },
+
+  autoSkipCancel() { hideCountdown(); },
 
   reveal(m) {
     timers.stop();
@@ -349,7 +352,7 @@ const messageHandlers = {
 
 // ===== Message routing =====
 function onMessage(m) {
-  if (!KEEP_AUTO_SKIP_BANNER.has(m.t)) hideAutoSkip();
+  if (!KEEP_COUNTDOWN_BANNER.has(m.t)) hideCountdown();
   if (dispatchGame(m)) return;            // a game module may consume it (price_*)
   const handler = messageHandlers[m.t];
   if (handler) handler(m);

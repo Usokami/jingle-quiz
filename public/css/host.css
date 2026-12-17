@@ -53,9 +53,9 @@ textarea { width: 100%; min-height: 160px; border-radius: 12px; padding: 12px; f
 .opts { display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .opts label { display: flex; gap: 8px; align-items: center; font-weight: 700; cursor: pointer; }
 
-/* "Everyone answered" countdown: floats over whichever question screen is showing */
-.autoskip { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 50; background: #fff; color: #1a1a1a; border-radius: 99px; padding: 14px 32px; font-size: clamp(1.1rem, 2.6vw, 1.8rem); font-weight: 800; box-shadow: 0 8px 0 rgba(0,0,0,.25); white-space: nowrap; animation: pop .35s cubic-bezier(.2,1.4,.5,1); }
-.autoskip b { display: inline-block; min-width: 1.2em; text-align: center; color: var(--green); font-size: 1.5em; }
+/* Countdown banner ("Everyone answered! Results in 5", "Next in 15"): floats over whichever screen is showing */
+.countdown-banner { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 50; background: #fff; color: #1a1a1a; border-radius: 99px; padding: 14px 32px; font-size: clamp(1.1rem, 2.6vw, 1.8rem); font-weight: 800; box-shadow: 0 8px 0 rgba(0,0,0,.25); white-space: nowrap; animation: pop .35s cubic-bezier(.2,1.4,.5,1); }
+.countdown-banner b { display: inline-block; min-width: 1.2em; text-align: center; color: var(--green); font-size: 1.5em; }
 
 /* Typed-answer questions on the host screen */
 .type-hint { grid-column: 1 / -1; text-align: center; padding: 28px 20px; border-radius: 18px; background: rgba(255,255,255,.1); border: 2px dashed var(--line); font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 800; }

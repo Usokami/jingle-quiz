@@ -17,6 +17,10 @@
 - ถ้าทุกคนตอบครบก่อนหมดเวลา หน้าจอโฮสต์จะนับถอยหลัง 5 วินาที
   แล้วเฉลยเองอัตโนมัติ (โฮสต์กด "Skip" เพื่อข้ามให้เร็วขึ้นได้)
   ถ้ายังมีคนไม่ตอบ รอบนั้นจะจบเมื่อหมดเวลา
+- หลังเฉลย และหลังตารางคะแนน เกมจะไปหน้าถัดไปเองใน 15 วินาที
+  (เฉลย -> ตารางคะแนน -> ข้อต่อไป และหลังตารางคะแนนสุดท้ายจะขึ้นโพเดียม)
+  หน้าจอโฮสต์แสดงตัวนับถอยหลัง "Next in" โฮสต์กด "Next" เพื่อไปเร็วขึ้น
+  หรือกด "End game" เพื่อจบเกมได้ทุกเมื่อ
 - เมื่อจบทุกรอบ จะแสดงโพเดียมของผู้ชนะ
 
 
@@ -119,6 +123,10 @@ How a game works
 - When everybody has answered, the host screen counts down 5 seconds and shows
   the results by itself (the host can press "Skip" to go sooner). If somebody
   has not answered, the round ends when the timer runs out.
+- After the results and again after the leaderboard, the game moves on by itself
+  after 15 seconds (results -> leaderboard -> next question; after the last
+  leaderboard, the final podium). The host sees a "Next in" countdown and can press
+  "Next" to go sooner or "End game" to stop at any time.
 - After the last round a podium is shown.
 
 Christmas Quiz (multiple choice)

@@ -114,8 +114,8 @@
   <button class="btn gold" id="newBtn">New game</button>
 </section>
 
-<!-- Shown on any question screen once every player has answered -->
-<div class="autoskip" id="autoSkip" hidden role="status" aria-live="polite">✅ Everyone answered! Results in <b id="autoSkipNum"></b></div>
+<!-- Countdown banner: "Everyone answered! Results in 5" and "Next in 15" -->
+<div class="countdown-banner" id="countdownBanner" hidden role="status" aria-live="polite"><span id="countdownText"></span> <b id="countdownNum"></b></div>
 
 <!-- Full-screen QR code (opened from the lobby) -->
 <div class="qr-overlay" id="qrOverlay" hidden role="dialog" aria-modal="true" aria-label="Scan to join">

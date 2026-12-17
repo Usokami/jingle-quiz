@@ -82,6 +82,16 @@ AUTO_SKIP_SECONDS=3 npm start
 On Render, add `AUTO_SKIP_SECONDS` under the service's Environment settings. If not everybody answers, the round still
 ends when its timer runs out.
 
+## Auto next
+After a round's results (the reveal) and again after the leaderboard, the game moves on **by itself after 15 seconds**
+(reveal → leaderboard → next question; after the last leaderboard, the final podium). The host sees "⏭ Next in 15…" and can
+still press **Next** to go sooner or **End game** to stop. Change the length with `AUTO_NEXT_SECONDS` (default `15`;
+`0` = wait for the host's Next button):
+```bash
+AUTO_NEXT_SECONDS=10 npm start
+```
+On Render, add it under the service's Environment settings. Phones are not affected: they simply follow the host screen.
+
 ## Leaderboard
 After every question or round the host screen shows **all players** with their total score and the points they just
 earned (🔥 marks an answer streak). With more than 8 players the rows switch to a compact multi-column layout that

@@ -15,7 +15,7 @@
 //   handlePlayerMessage() calls submit(player, value) for the game's own message type
 const { Room } = require('./room');
 const { send } = require('./messaging');
-const { AUTO_SKIP_MS } = require('./config');
+const { AUTO_SKIP_MS, AUTO_NEXT_MS } = require('./config');
 
 const ROUND_READY_MS = 4000;          // "get ready" pause before responses open
 const LATE_RESPONSE_GRACE_MS = 250;   // network slack after the clock hits zero
@@ -27,6 +27,8 @@ class RoundGame extends Room {
     this.roundIndex = -1;
     this.autoSkipTimer = null;          // counts down after everyone has answered
     this.autoSkipEndsAt = 0;
+    this.autoNextTimer = null;          // moves reveal -> leaderboard -> next round by itself
+    this.autoNextEndsAt = 0;
   }
 
   get round() { return this.rounds[this.roundIndex]; }
@@ -92,10 +94,21 @@ class RoundGame extends Room {
     this.toHost({ t: 'autoSkipCancel' });
   }
 
+  // ----- Auto next: reveal -> leaderboard -> next round move on by themselves after AUTO_NEXT_MS -----
+  scheduleAutoNext() {
+    if (!AUTO_NEXT_MS) return;
+    const state = this.state;
+    this.autoNextEndsAt = Date.now() + AUTO_NEXT_MS;
+    this.toHost({ t: 'autoNext', ms: AUTO_NEXT_MS });
+    this.autoNextTimer = setTimeout(() => { if (this.state === state) this.next(); }, AUTO_NEXT_MS);
+  }
+
   clearTimers() {
     super.clearTimers();
     clearTimeout(this.autoSkipTimer);
     this.autoSkipTimer = null;
+    clearTimeout(this.autoNextTimer);
+    this.autoNextTimer = null;
   }
 
   // Phones drop briefly (screen lock), so a disconnect only updates the count; the timer ends the round.
@@ -116,9 +129,11 @@ class RoundGame extends Room {
     this.sendResults();
     this.hostView = this.revealMsg(summary);
     this.toHost(this.hostView);
+    this.scheduleAutoNext();
   }
 
   scoreboard() {
+    this.clearTimers();
     this.state = 'scoreboard';
     this.hostView = {
       t: 'scoreboard', last: this.roundIndex === this.totalRounds - 1,
@@ -126,6 +141,7 @@ class RoundGame extends Room {
       top: this.ranked().map(p => ({ name: p.name, score: p.score, points: p.lastPoints, streak: p.streak })),
     };
     this.toHost(this.hostView);
+    this.scheduleAutoNext();
   }
 
   // ----- Messages -----
@@ -152,7 +168,10 @@ class RoundGame extends Room {
       this.toHost(this.roundMsg());
       this.toHost(this.answerCountMsg());
       if (this.autoSkipTimer) this.toHost({ t: 'autoSkip', ms: Math.max(0, this.autoSkipEndsAt - Date.now()) });
-    } else if (this.state !== 'lobby') this.toHost(this.hostView);
+    } else if (this.state !== 'lobby') {
+      this.toHost(this.hostView);
+      if (this.autoNextTimer) this.toHost({ t: 'autoNext', ms: Math.max(0, this.autoNextEndsAt - Date.now()) });
+    }
   }
 
   sendPlayerState(player) {
