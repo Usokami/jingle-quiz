@@ -114,7 +114,7 @@ class QuizGame extends RoundGame {
     const base = { t: 'reveal', index: this.roundIndex, total: this.totalRounds, text: question.q, image: question.image };
     return isTypedQuestion(question)
       ? { ...base, type: 'text', answers: question.answers, stats: summary }
-      : { ...base, choices: question.choices, answer: question.answer, counts: summary };
+      : { ...base, choices: question.choices, answer: question.answer, counts: summary, players: this.players.size };
   }
 }
 

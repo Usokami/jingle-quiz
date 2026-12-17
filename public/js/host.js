@@ -20,8 +20,6 @@ const ROW_STAGGER_S = .08;
 const ROW_STAGGER_MAX_S = 1;                              // long lists must not take ages to appear
 const SCOREBOARD_COMPACT_ABOVE = 8;                       // more players than this: smaller rows in columns
 const PODIUM_LIST_START_DELAY_S = 1.6;
-const REVEAL_BAR_MAX_PERCENT = 75;
-const REVEAL_BAR_MIN_PERCENT = 4;
 
 // ===== State =====
 const timers = createTimerController();
@@ -162,13 +160,25 @@ function hideCountdown() {
   $('#countdownBanner').hidden = true;
 }
 
+// The countdown banner is also a button: clicking it goes to the next step right away.
+$('#countdownBanner').onclick = () => sendToServer({ t: 'next' });
+
 // ===== Rendering helpers =====
-function choiceTiles(choices, correctIndex) {
-  const revealing = correctIndex != null;
-  return choices.map((text, i) => el('div', {
-    class: 'choice c' + i + (!revealing ? '' : i === correctIndex ? ' right' : ' dim'),
-  }, el('span', { class: 'sym' }, SYMBOLS[i]), el('span', {}, text),
-     correctIndex === i ? el('span', { class: 'tick' }, '✔') : null));
+function choiceTiles(choices) {
+  return choices.map((text, i) => el('div', { class: 'choice c' + i },
+    el('span', { class: 'sym' }, SYMBOLS[i]), el('span', {}, text)));
+}
+
+// Multiple choice: one bar per choice (the right one highlighted), plus the players who did not answer.
+function renderChoiceReveal(m) {
+  const silent = Math.max(0, m.players - m.counts.reduce((sum, count) => sum + count, 0));
+  const rows = m.choices.map((text, i) => ({
+    symbol: SYMBOLS[i], label: text, count: m.counts[i], className: 'c' + i,
+    highlight: i === m.answer, dim: i !== m.answer,
+  }));
+  if (silent) rows.push({ label: '⌛ No answer · ไม่ได้ตอบ', count: silent, className: 'none', dim: true });
+  renderChart($('#rChart'), rows, { total: m.players });
+  $('#rAnswer').replaceChildren();
 }
 
 // Typed questions have no buttons on the host screen: just tell the room where to answer.
@@ -178,13 +188,13 @@ function typeHint() {
 
 // Reveal for a typed question: how many were right / wrong / silent, then the correct answer.
 function renderTypedReveal(m) {
-  const stat = (value, label, kind) => el('div', { class: 'typed-stat ' + kind }, el('b', {}, String(value)), label);
-  $('#rBars').replaceChildren(el('div', { class: 'typed-stats' },
-    stat(m.stats.correct, '✔ Correct · ตอบถูก', 'ok'),
-    stat(m.stats.wrong, '✖ Wrong · ตอบผิด', 'bad'),
-    stat(m.stats.none, '⌛ No answer · ไม่ได้ตอบ', 'none')));
+  renderChart($('#rChart'), [
+    { label: '✔ Correct · ตอบถูก', count: m.stats.correct, className: 'ok', highlight: true },
+    { label: '✖ Wrong · ตอบผิด', count: m.stats.wrong, className: 'bad' },
+    { label: '⌛ No answer · ไม่ได้ตอบ', count: m.stats.none, className: 'none', dim: true },
+  ]);
   const alsoAccepted = m.answers.slice(1);
-  $('#rChoices').replaceChildren(el('div', { class: 'typed-answer pop' },
+  $('#rAnswer').replaceChildren(el('div', { class: 'typed-answer pop' },
     el('small', {}, 'Correct answer · คำตอบที่ถูกต้อง'),
     el('strong', {}, m.answers[0]),
     alsoAccepted.length ? el('span', {}, 'Also accepted · ยอมรับด้วย: ' + alsoAccepted.join(' / ')) : null));
@@ -279,25 +289,9 @@ const messageHandlers = {
     $('#rText').textContent = m.text;
     setPicture($('#rImage'), m.image);
 
-    if (m.type === 'text') {                           // typed question: show the answer, not bars
-      renderTypedReveal(m);
-      return show('reveal');
-    }
-
-    const tallest = Math.max(1, ...m.counts);
-    const columns = m.counts.map((count, i) => el('div', { class: 'barcol' + (i === m.answer ? '' : ' dim') },
-      el('span', {}, (i === m.answer ? '✔ ' : '') + count),
-      el('div', { class: 'c' + i, style: 'height:0' }),
-      el('span', { class: 'sym' }, SYMBOLS[i])));
-    $('#rBars').replaceChildren(...columns);
-    $('#rChoices').replaceChildren(...choiceTiles(m.choices, m.answer));
+    if (m.type === 'text') renderTypedReveal(m);         // typed question: right / wrong / silent + the answer
+    else renderChoiceReveal(m);
     show('reveal');
-
-    // Two frames later so the bars animate up from zero.
-    requestAnimationFrame(() => requestAnimationFrame(() => columns.forEach((column, i) => {
-      const bar = column.children[1];
-      bar.style.height = (m.counts[i] / tallest * REVEAL_BAR_MAX_PERCENT + REVEAL_BAR_MIN_PERCENT) + '%';
-    })));
   },
 
   scoreboard(m) {

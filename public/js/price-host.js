@@ -19,6 +19,8 @@
     .price-actual { font-size: clamp(3rem, 11vw, 7.5rem); font-weight: 900; color: var(--gold); line-height: 1; }
     .price-closest-title { margin: 0; font-weight: 800; font-size: 1.4rem; color: var(--muted); }
     .price-closest .row { animation-delay: 0s; }
+    .price-below { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 1000px) { .price-below { grid-template-columns: 1fr; } }
   `));
 
   document.querySelector('.games').insertAdjacentHTML('beforeend', `
@@ -58,8 +60,16 @@
           <small id="priceGuessedCount"></small>
         </div>
       </div>
-      <p class="price-closest-title" id="priceClosestTitle">Closest guesses</p>
-      <div class="rows wide price-closest" id="priceClosest" style="width:min(800px,100%);gap:8px"></div>
+      <div class="price-below wide">
+        <div>
+          <p class="price-closest-title">How close were the guesses?</p>
+          <div class="chart" id="priceChart"></div>
+        </div>
+        <div>
+          <p class="price-closest-title" id="priceClosestTitle">Closest guesses</p>
+          <div class="rows price-closest" id="priceClosest" style="width:100%;gap:8px"></div>
+        </div>
+      </div>
     </section>`);
 
   // ----- Choosing the game creates it straight away (rounds come from price.json) -----
@@ -95,6 +105,12 @@
     $('#priceActual').textContent = formatPrice(m.currency, m.actualPrice);
     $('#priceGuessedCount').textContent = `${m.guessed} of ${m.players} guessed`;
     $('#priceClosestTitle').hidden = m.closest.length === 0;
+    const bandLabels = ['Within 10% · ใกล้มาก', '10–25% off · คลาด 10–25%', '25–50% off · คลาด 25–50%', '50%+ off · คลาดเกิน 50%'];
+    const bandClasses = ['ok', 'near', 'far', 'bad'];
+    renderChart($('#priceChart'), [
+      ...m.bands.map((count, i) => ({ label: bandLabels[i], count, className: bandClasses[i], highlight: i === 0 })),
+      { label: 'No guess · ไม่ได้ทาย', count: m.players - m.guessed, className: 'none', dim: true },
+    ], { total: m.players });
     $('#priceClosest').replaceChildren(...m.closest.map((guess, i) => el('div', { class: 'row' },
       el('span', {}, `${i + 1}. ${guess.name}`),
       el('span', {}, formatPrice(m.currency, guess.guess), el('span', { class: 'pts' }, '+' + guess.points)))));

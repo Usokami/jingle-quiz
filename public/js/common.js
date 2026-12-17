@@ -42,6 +42,24 @@ function setPicture(img, url) {
   if (url) img.src = url; else img.removeAttribute('src');
 }
 
+// ===== Charts =====
+// Horizontal bar chart. rows: [{ label, count, symbol?, className?, highlight?, dim? }]. Each bar shows its share of
+// `total` (default: the sum of the counts); the bars grow from zero when the chart appears.
+function renderChart(container, rows, { total } = {}) {
+  const whole = Math.max(1, total ?? rows.reduce((sum, row) => sum + row.count, 0));
+  const parts = rows.map(row => {
+    const share = row.count / whole * 100;
+    const fill = el('div', { class: 'chart-fill ' + (row.className || ''), style: 'width:0' });
+    const element = el('div', { class: 'chart-row' + (row.highlight ? ' correct' : '') + (row.dim ? ' dim' : '') },
+      el('div', { class: 'chart-label' }, row.symbol ? el('span', { class: 'sym' }, row.symbol) : null, el('span', {}, row.label)),
+      el('div', { class: 'chart-track' }, fill),
+      el('div', { class: 'chart-value' }, el('b', {}, String(row.count)), el('small', {}, Math.round(share) + '%')));
+    return { element, fill, width: row.count > 0 ? Math.max(share, 1.5) : 0 };
+  });
+  container.replaceChildren(...parts.map(part => part.element));
+  requestAnimationFrame(() => requestAnimationFrame(() => parts.forEach(part => { part.fill.style.width = part.width + '%'; })));
+}
+
 // ===== Network =====
 const RECONNECT_DELAY_MS = 1000;
 

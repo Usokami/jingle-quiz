@@ -14,6 +14,7 @@ const { loadPriceItems } = require('../src/price-data');
 const MAX_POINTS = 1000;
 const MAX_GUESS = 1e9;
 const CLOSEST_GUESSES_SHOWN = 5;
+const ERROR_BAND_LIMITS = [0.10, 0.25, 0.50];   // chart bands by relative error: <=10%, <=25%, <=50%, more
 
 const DEFAULT_CONFIG = {
   title: 'Guess the Price',
@@ -94,8 +95,14 @@ class PriceGame extends RoundGame {
       p.score += p.lastPoints;
     }
     const byCloseness = (a, b) => Math.abs(a.answer - item.actualPrice) - Math.abs(b.answer - item.actualPrice);
+    const bands = [0, 0, 0, 0];                    // how many guesses fell within 10%, 10-25%, 25-50%, and 50%+ off
+    for (const p of guessers) {
+      const error = Math.abs(p.answer - item.actualPrice) / item.actualPrice;
+      const band = ERROR_BAND_LIMITS.findIndex(limit => error <= limit);
+      bands[band === -1 ? ERROR_BAND_LIMITS.length : band]++;
+    }
     return {
-      guessed: guessers.length,
+      guessed: guessers.length, bands,
       closest: guessers.sort(byCloseness).slice(0, CLOSEST_GUESSES_SHOWN)
         .map(p => ({ name: p.name, guess: p.answer, points: p.lastPoints })),
     };

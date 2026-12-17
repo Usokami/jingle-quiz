@@ -73,8 +73,8 @@
   </div>
   <p class="qtext wide" id="rText"></p>
   <img class="q-image" id="rImage" alt="" hidden>
-  <div class="bars wide" id="rBars"></div>
-  <div class="choices wide" id="rChoices"></div>
+  <div class="chart wide" id="rChart"></div>
+  <div class="wide" id="rAnswer"></div>
 </section>
 
 <!-- Scoreboard -->
@@ -95,7 +95,7 @@
 </section>
 
 <!-- Countdown banner: "Everyone answered! Results in 5" and "Next in 15" -->
-<div class="countdown-banner" id="countdownBanner" hidden role="status" aria-live="polite"><span id="countdownText"></span> <b id="countdownNum"></b></div>
+<button class="countdown-banner" id="countdownBanner" type="button" hidden aria-live="polite" title="Click to go now"><span id="countdownText"></span><b id="countdownNum"></b></button>
 
 <!-- Full-screen QR code (opened from the lobby) -->
 <div class="qr-overlay" id="qrOverlay" hidden role="dialog" aria-modal="true" aria-label="Scan to join">

@@ -28,10 +28,6 @@
 .circle { width: 130px; height: 130px; border-radius: 50%; background: var(--red); display: grid; place-items: center; font-size: 3.4rem; font-weight: 900; box-shadow: 0 6px 0 rgba(0,0,0,.3); }
 .count { text-align: center; font-weight: 800; font-size: 1.2rem; }
 .count b { display: block; font-size: 3.4rem; }
-.bars { display: flex; align-items: flex-end; justify-content: center; gap: 22px; height: 220px; flex: 1; }
-.barcol { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; width: 110px; height: 100%; font-weight: 900; font-size: 1.4rem; }
-.barcol > div { width: 100%; border-radius: 8px 8px 0 0; min-height: 8px; transition: height .6s cubic-bezier(.2,1,.4,1); }
-.barcol.dim { opacity: .3; }
 .rows { display: flex; flex-direction: column; gap: 10px; width: min(800px, 100%); }
 /* Many players: smaller rows in columns; the list scrolls inside the screen so the Next button stays visible */
 .rows.compact { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-content: start; gap: 8px; width: min(1300px, 100%); max-height: calc(100vh - 170px); overflow-y: auto; padding-right: 6px; }
@@ -53,18 +49,32 @@ textarea { width: 100%; min-height: 160px; border-radius: 12px; padding: 12px; f
 .opts { display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .opts label { display: flex; gap: 8px; align-items: center; font-weight: 700; cursor: pointer; }
 
-/* Countdown banner ("Everyone answered! Results in 5", "Next in 15"): floats over whichever screen is showing */
-.countdown-banner { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 50; background: #fff; color: #1a1a1a; border-radius: 99px; padding: 14px 32px; font-size: clamp(1.1rem, 2.6vw, 1.8rem); font-weight: 800; box-shadow: 0 8px 0 rgba(0,0,0,.25); white-space: nowrap; animation: pop .35s cubic-bezier(.2,1.4,.5,1); }
-.countdown-banner b { display: inline-block; min-width: 1.2em; text-align: center; color: var(--green); font-size: 1.5em; }
+/* Countdown banner ("Everyone answered! Results in 5", "Next in 15"): a button at the right-middle of the screen; click = go now */
+.countdown-banner { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 50; width: clamp(120px, 11vw, 170px); display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; color: #1a1a1a; border: 0; border-radius: 22px; padding: 14px 12px; font: inherit; font-size: clamp(.95rem, 1.4vw, 1.2rem); font-weight: 800; line-height: 1.25; text-align: center; cursor: pointer; box-shadow: 0 8px 0 rgba(0,0,0,.25); animation: pop .35s cubic-bezier(.2,1.4,.5,1); }
+.countdown-banner:hover { background: #f4fff6; }
+.countdown-banner:active { box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.countdown-banner b { color: var(--green); font-size: 2.6em; line-height: 1; min-width: 1.2em; }
 
 /* Typed-answer questions on the host screen */
 .type-hint { grid-column: 1 / -1; text-align: center; padding: 28px 20px; border-radius: 18px; background: rgba(255,255,255,.1); border: 2px dashed var(--line); font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 800; }
 .type-hint small { display: block; margin-top: 6px; color: var(--muted); font-size: .7em; font-weight: 700; }
-.typed-stats { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 4vw, 56px); width: 100%; }
-.typed-stat { text-align: center; font-weight: 800; font-size: 1.2rem; }
-.typed-stat b { display: block; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; }
-.typed-stat.ok b { color: #7be29a; } .typed-stat.bad b { color: #ff8f8f; } .typed-stat.none b { color: var(--muted); }
 .typed-answer { grid-column: 1 / -1; text-align: center; background: #fff; color: #1a1a1a; border-radius: 18px; padding: 18px 24px; display: flex; flex-direction: column; gap: 4px; }
 .typed-answer small { font-weight: 700; color: #555; font-size: 1.1rem; }
 .typed-answer strong { font-size: clamp(2rem, 6vw, 4rem); color: var(--green); line-height: 1.1; word-break: break-word; }
 .typed-answer span { color: #555; font-weight: 700; }
+
+/* Answer chart (after every question): one labelled bar per answer, with its count and share of the players */
+.chart { display: flex; flex-direction: column; gap: 10px; width: min(1000px, 100%); margin: 0 auto; }
+.chart-row { display: grid; grid-template-columns: minmax(140px, 34%) 1fr 96px; align-items: center; gap: 14px; transition: opacity .3s; }
+.chart-row.dim { opacity: .5; }
+.chart-row.correct { opacity: 1; }
+.chart-label { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: clamp(1rem, 2.2vw, 1.6rem); text-align: left; line-height: 1.2; }
+.chart-row.correct .chart-label { color: #7be29a; }
+.chart-row.correct .chart-label::after { content: '✔'; margin-left: 4px; }
+.chart-track { height: clamp(30px, 4.6vh, 46px); background: rgba(255,255,255,.12); border-radius: 12px; overflow: hidden; }
+.chart-row.correct .chart-track { outline: 3px solid #fff; }
+.chart-fill { height: 100%; width: 0; border-radius: 12px; transition: width .7s cubic-bezier(.2,1,.4,1); }
+.chart-fill.ok { background: #2ea36b; } .chart-fill.bad { background: #d94a5a; } .chart-fill.near { background: var(--gold); } .chart-fill.far { background: #e8833a; } .chart-fill.none { background: #8a96a8; }
+.chart-value { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; font-weight: 800; }
+.chart-value b { font-size: clamp(1.3rem, 2.6vw, 2rem); }
+.chart-value small { color: var(--muted); font-size: clamp(.9rem, 1.6vw, 1.2rem); min-width: 3em; text-align: right; }
