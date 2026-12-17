@@ -1,0 +1,167 @@
+============================================================
+ Jingle Quiz — สรุปวิธีเล่น วิธีชนะ และการดูผู้ชนะ 3 อันดับแรก
+ (ภาษาไทย — คำแปลภาษาอังกฤษอยู่ด้านล่างของไฟล์)
+============================================================
+
+1) ภาพรวมการเล่น
+------------------------------------------------------------
+- ผู้จัดเกม (โฮสต์) เปิดหน้า /host บนคอมพิวเตอร์หรือโปรเจกเตอร์
+  ใส่รหัสผ่านโฮสต์ แล้วเลือกเกม
+- หน้าจอจะแสดงรหัส PIN 6 หลัก และ QR code
+  ผู้เล่นสแกน QR code ด้วยกล้องมือถือ (จะเข้าหน้าเล่นพร้อมใส่ PIN ให้เลย)
+  หรือเปิดเว็บไซต์แล้วพิมพ์ PIN เอง จากนั้นตั้งชื่อเล่น
+- เมื่อผู้เล่นเข้าครบแล้ว โฮสต์กดปุ่ม "Start" เพื่อเริ่มเกม
+- แต่ละรอบเล่นตามลำดับนี้:
+    เตรียมตัว 4 วินาที -> ตอบภายในเวลาที่กำหนด -> เฉลย
+    -> ตารางคะแนน (แสดงผู้เล่นทุกคน) -> รอบถัดไป
+- ถ้าทุกคนตอบครบก่อนหมดเวลา หน้าจอโฮสต์จะนับถอยหลัง 5 วินาที
+  แล้วเฉลยเองอัตโนมัติ (โฮสต์กด "Skip" เพื่อข้ามให้เร็วขึ้นได้)
+  ถ้ายังมีคนไม่ตอบ รอบนั้นจะจบเมื่อหมดเวลา
+- เมื่อจบทุกรอบ จะแสดงโพเดียมของผู้ชนะ
+
+
+2) เกม Christmas Quiz (ตอบคำถามปรนัย)
+------------------------------------------------------------
+- แต่ละข้อมี 2-4 ตัวเลือก (ปุ่มสีพร้อมสัญลักษณ์) กดเลือกได้คำตอบเดียว
+  เมื่อกดแล้วเปลี่ยนคำตอบไม่ได้
+- ตอบถูกได้ 500-1,000 คะแนน ยิ่งตอบเร็วยิ่งได้มาก
+    ตอบทันที                       ประมาณ 1,000 คะแนน
+    ตอบตอนเหลือเวลาครึ่งหนึ่ง       ประมาณ   750 คะแนน
+    ตอบในวินาทีสุดท้าย              ประมาณ   500 คะแนน
+- โบนัสตอบถูกติดต่อกัน:
+    ถูกข้อที่ 2 ติดกัน +100, ข้อที่ 3 +200, ข้อที่ 4 +300, ข้อที่ 5 +400,
+    ข้อที่ 6 เป็นต้นไป +500 (สูงสุด)
+- ตอบผิดหรือไม่ตอบ ได้ 0 คะแนน และโบนัสต่อเนื่องจะเริ่มนับใหม่
+- คะแนนสูงสุดต่อข้อ = 1,500 (1,000 + โบนัส 500)
+
+
+3) เกม Guess the Price (ทายราคา)
+------------------------------------------------------------
+- ดูรูปและชื่อสินค้าบนหน้าจอ แล้วพิมพ์ราคาที่คิดว่าใช่ในช่องตัวเลข
+  กดปุ่ม "Lock in my guess" ส่งได้ครั้งเดียว (นับเฉพาะครั้งแรก)
+- คะแนนขึ้นอยู่กับว่าทายใกล้ราคาจริงแค่ไหน:
+    คะแนน = 1,000 x (1 - ส่วนต่างจากราคาจริง / ราคาจริง)  ต่ำสุดคือ 0
+    ทายตรงเป๊ะ              = 1,000 คะแนน
+    คลาดเคลื่อน 10%          =   900 คะแนน
+    คลาดเคลื่อน 20%          =   800 คะแนน
+    คลาดเคลื่อน 50%          =   500 คะแนน
+    คลาดเคลื่อน 100% ขึ้นไป  =     0 คะแนน
+  (ทายสูงกว่าหรือต่ำกว่าราคาจริง คิดเท่ากัน)
+- โบนัสความเร็ว: ถ้าทายคลาดเคลื่อนไม่เกิน 10% จะได้เพิ่มสูงสุด +100
+  ยิ่งตอบเร็วยิ่งได้มาก (คะแนนสูงสุดต่อรอบ = 1,100)
+- ไม่ทาย หรือทายไม่ทันเวลา ได้ 0 คะแนน
+- หลังเฉลย หน้าจอโฮสต์แสดงราคาจริงและผู้ที่ทายใกล้เคียงที่สุด 5 อันดับ
+  ส่วนมือถือของแต่ละคนจะเห็นราคาจริงเทียบกับราคาที่ตัวเองทาย
+  และบอกว่าสูงหรือต่ำกว่ากี่เปอร์เซ็นต์
+
+
+4) วิธีชนะ
+------------------------------------------------------------
+- ผู้ชนะคือผู้ที่มี "คะแนนรวมสูงสุด" เมื่อจบทุกรอบ
+  (นำคะแนนของทุกรอบมารวมกัน)
+- เคล็ดลับ Christmas Quiz:
+    ตอบให้ถูกก่อน แล้วค่อยเร็ว และพยายามตอบถูกติดต่อกัน
+    เพราะโบนัสจะเพิ่มขึ้นเรื่อย ๆ
+- เคล็ดลับ Guess the Price:
+    ความแม่นยำสำคัญกว่าความเร็ว (โบนัสความเร็วมีแค่ +100)
+    คิดราคาให้ใกล้ที่สุด ถ้าไม่แน่ใจ ทายค่ากลาง ๆ ดีกว่าทายสุดโต่ง
+
+
+5) จะรู้ได้อย่างไรว่าใครชนะ / ใครได้ 3 อันดับแรก
+------------------------------------------------------------
+ระหว่างเล่น
+- หลังจบแต่ละรอบ หน้าจอโฮสต์แสดงตารางคะแนนของผู้เล่นทุกคน
+  เรียงจากคะแนนรวมมากไปน้อย (อันดับ 1 อยู่บนสุด)
+  พร้อมคะแนนที่ได้ในรอบนั้น (+คะแนน)
+  และมีสัญลักษณ์ไฟ เมื่อตอบถูกติดกันตั้งแต่ 2 ข้อ (เกม Quiz)
+- บนมือถือ ผู้เล่นแต่ละคนจะเห็นผลของตัวเองหลังเฉลย
+  พร้อมอันดับปัจจุบัน เช่น "You're #2 of 10"
+
+เมื่อจบเกม
+- หน้าจอโฮสต์แสดง "โพเดียม":
+    อันดับ 1 (เหรียญทอง)    อยู่ตรงกลาง และสูงที่สุด
+    อันดับ 2 (เหรียญเงิน)    อยู่ทางซ้าย
+    อันดับ 3 (เหรียญทองแดง)  อยู่ทางขวา
+  พร้อมชื่อและคะแนนรวม ส่วนอันดับ 4-10 แสดงเป็นรายการด้านล่าง
+- บนมือถือ:
+    อันดับ 1 เห็นถ้วยรางวัล และข้อความ "You placed #1!"
+    อันดับ 2 เห็นเหรียญเงิน   และข้อความ "You placed #2!"
+    อันดับ 3 เห็นเหรียญทองแดง และข้อความ "You placed #3!"
+    อันดับอื่น เห็นกล่องของขวัญ และข้อความ "You finished #N of M"
+    (N = อันดับของตัวเอง, M = จำนวนผู้เล่นทั้งหมด) พร้อมคะแนนรวม
+
+
+6) หมายเหตุ
+------------------------------------------------------------
+- คะแนนเท่ากัน: ไม่มีกติกาตัดสินพิเศษ ผู้เล่นที่คะแนนเท่ากันจะเรียงตาม
+  ลำดับที่เข้าเกมก่อน ถ้าต้องการตัดสินให้ชัดเจน ผู้จัดอาจกำหนดกติกาเพิ่มเอง
+  เช่น ดูว่าใครตอบเร็วกว่า
+- ถ้าอินเทอร์เน็ตหลุด สามารถเปิดหน้าเดิมแล้วกลับเข้าเกมได้
+  (ใช้เครื่องและเบราว์เซอร์เดิม)
+- ผู้ที่เข้าเกมกลางคันจะเล่นได้ตั้งแต่รอบที่กำลังดำเนินอยู่หรือรอบถัดไป
+  และไม่ได้คะแนนของรอบก่อนหน้า
+
+
+
+============================================================
+ ENGLISH VERSION
+============================================================
+
+How a game works
+- The host opens /host, enters the host password and picks a game. The screen
+  shows a 6-digit PIN and a QR code. Players scan the QR code (the PIN is filled
+  in for them) or type the PIN on the website, then choose a nickname.
+- The host presses "Start". Each round: 4-second get-ready pause -> answer
+  before the timer ends -> reveal -> leaderboard of all players -> next round.
+- When everybody has answered, the host screen counts down 5 seconds and shows
+  the results by itself (the host can press "Skip" to go sooner). If somebody
+  has not answered, the round ends when the timer runs out.
+- After the last round a podium is shown.
+
+Christmas Quiz (multiple choice)
+- Pick one of 2-4 answers; it cannot be changed.
+- A correct answer scores 500-1,000 points: about 1,000 if instant, about 750
+  at half time, about 500 in the last second.
+- Streak bonus for correct answers in a row: 2nd +100, 3rd +200, 4th +300,
+  5th +400, 6th and later +500 (maximum).
+- Wrong or no answer = 0 points and the streak starts over.
+- Maximum per question = 1,500.
+
+Guess the Price
+- Look at the product picture and name, type a price and press "Lock in my
+  guess". Only the first guess counts.
+- Points = 1,000 x (1 - difference / actual price), never below 0:
+  exact = 1,000; 10% off = 900; 20% off = 800; 50% off = 500; 100%+ off = 0.
+  Too high and too low count the same.
+- Speed bonus: guesses within 10% earn up to +100 more for answering quickly
+  (maximum per round = 1,100).
+- No guess = 0 points.
+- After the reveal the host sees the actual price and the 5 closest guesses;
+  each phone shows the actual price next to the player's own guess.
+
+How to win
+- The winner is the player with the highest TOTAL score after the last round.
+- Quiz tip: be right first, then fast, and keep your streak going.
+- Price tip: accuracy matters more than speed (the speed bonus is only +100);
+  when unsure, guess a middle value rather than an extreme one.
+
+How to see who won / the top three
+- During the game: after every round the host screen lists ALL players,
+  best total score first, with the points just earned (+points) and a flame
+  for 2+ correct answers in a row (Quiz). On a phone, each player sees their own
+  result and current rank, for example "You're #2 of 10".
+- At the end: the host screen shows the podium. 1st place (gold) stands in the
+  middle on the tallest step, 2nd place (silver) on the left, 3rd place (bronze)
+  on the right, each with name and total score. Places 4-10 are listed below.
+- On phones: 1st sees a trophy and "You placed #1!", 2nd sees a silver medal
+  and "You placed #2!", 3rd sees a bronze medal and "You placed #3!". Everyone
+  else sees a gift box and "You finished #N of M" with their total score.
+
+Notes
+- Ties: there is no special tie-break; players with equal scores are listed in
+  the order they joined. Hosts can add their own tie-break rule (for example,
+  who answered faster).
+- If a connection drops, reopen the same page on the same device and browser to
+  rejoin.
+- Players who join mid-game can play the current or next round, but do not
+  receive points for earlier rounds.
