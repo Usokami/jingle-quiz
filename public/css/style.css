@@ -61,3 +61,6 @@ a { color: var(--gold); }
 
 /* Optional picture shown with a quiz question */
 .q-image { display: block; max-width: min(520px, 90vw); max-height: 28vh; object-fit: contain; background: #fff; border-radius: 14px; padding: 6px; margin: 0 auto; }
+
+/* Destructive action (End game): outlined in red so it is not pressed by accident */
+.btn.danger { background: transparent; border: 2px solid #ff9a9a; color: #ffb3b3; box-shadow: none; }

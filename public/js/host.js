@@ -33,7 +33,7 @@ let hostUnlocked = false;           // the server accepted the password (or none
 let socketOpen = false;
 
 const connection = connect(onSocketOpen, onMessage);
-initGames({ send: sendToServer });
+initGames({ send: sendToServer, endGame: confirmAndEndGame });
 
 // Every "create" request carries the host password (when one was typed); games don't need to know about it.
 function sendToServer(message) {
@@ -118,6 +118,12 @@ $('#createBtn').addEventListener('click', () => {
   }
   sendToServer({ t: 'create', quiz });
 });
+
+// "End game": asks first (it cannot be undone), then everybody jumps to the final results.
+function confirmAndEndGame() {
+  if (confirm('End the game now and show the final results?\nจบเกมตอนนี้และแสดงผลสุดท้ายหรือไม่?')) sendToServer({ t: 'end' });
+}
+$('#qEnd').onclick = $('#rEnd').onclick = confirmAndEndGame;
 
 // Every "next" style button advances the game by one step.
 $('#startBtn').onclick = $('#skipBtn').onclick = $('#rNext').onclick = $('#sNext').onclick = () => sendToServer({ t: 'next' });
@@ -209,8 +215,6 @@ function rankRow({ position, name, score, streak, points, delaySeconds }) {
 // The link inside the QR code: opens the join form with the game PIN already filled in.
 const joinLink = (address, pin) => `${location.protocol}//${address}/play?pin=${pin}`;
 
-const questionLabel = m => `Question ${m.index + 1} of ${m.total}`;
-
 // Phones can't reach "localhost", so when the host page was opened that way, show the LAN address.
 function joinAddress(created) {
   const openedLocally = LOCAL_HOSTNAMES.includes(location.hostname);
@@ -260,7 +264,6 @@ const messageHandlers = {
 
   question(m) {
     timers.stop();
-    $('#qNum').textContent = questionLabel(m);
     $('#qText').textContent = m.text;
     setPicture($('#qImage'), m.image);
     $('#qChoices').replaceChildren();
@@ -285,7 +288,6 @@ const messageHandlers = {
 
   reveal(m) {
     timers.stop();
-    $('#rNum').textContent = questionLabel(m);
     $('#rText').textContent = m.text;
     setPicture($('#rImage'), m.image);
 

@@ -6,6 +6,7 @@
 (() => {
   const timers = createTimerController();
   let sendToServer = () => {};
+  let endGame = () => {};
 
   // ----- Markup and styles -----
   document.head.append(el('style', {}, `
@@ -40,7 +41,7 @@
 
     <section class="screen" id="priceRound" hidden>
       <div class="top wide">
-        <span class="pill" id="priceNum"></span>
+        <button class="btn danger" id="priceEnd">⏹ End game</button>
         <span class="pill">PIN <span id="pricePin"></span></span>
         <button class="btn ghost" id="priceSkip">Skip ⏭</button>
       </div>
@@ -57,7 +58,7 @@
 
     <section class="screen" id="priceReveal" hidden>
       <div class="top wide">
-        <span class="pill" id="priceRevealNum"></span>
+        <button class="btn danger" id="priceRevealEnd">⏹ End game</button>
         <button class="btn green" id="priceRevealNext">Next ▶</button>
       </div>
       <div class="price-stage wide">
@@ -82,15 +83,14 @@
   $('#pickPrice').onclick = () => show('setupPrice');
   $('#createPrice').onclick = () => sendToServer({ t: 'create', game: 'price', rounds: Number($('#priceRounds').value) });
   $('#priceSkip').onclick = $('#priceRevealNext').onclick = () => sendToServer({ t: 'next' });
+  $('#priceEnd').onclick = $('#priceRevealEnd').onclick = () => endGame();
 
   // ----- Helpers -----
   const formatPrice = (currency, amount) => currency + amount.toLocaleString('en-US', { maximumFractionDigits: 2 });
-  const roundLabel = m => `Round ${m.index + 1} of ${m.total}`;
 
   // ----- Live screens -----
   function showRound(m) {
     timers.stop();
-    $('#priceNum').textContent = roundLabel(m);
     $('#priceName').textContent = m.name;
     setPicture($('#priceImg'), m.imageUrl);
     $('#priceAnswers').textContent = '0';
@@ -108,7 +108,6 @@
 
   function showReveal(m) {
     timers.stop();
-    $('#priceRevealNum').textContent = roundLabel(m);
     $('#priceRevealName').textContent = m.name;
     setPicture($('#priceRevealImg'), m.imageUrl);
     $('#priceActual').textContent = formatPrice(m.currency, m.actualPrice);
@@ -135,7 +134,7 @@
   };
 
   registerGame({
-    init(context) { sendToServer = context.send; },
+    init(context) { sendToServer = context.send; endGame = context.endGame; },
     onMsg(m) {
       if (Object.hasOwn(consumingHandlers, m.t)) { consumingHandlers[m.t](m); return true; }
       if (Object.hasOwn(observingHandlers, m.t)) observingHandlers[m.t](m);

@@ -50,7 +50,7 @@ function handleHostMessage(game, message) {
   switch (message.t) {
     case 'next': return game.next();
     case 'kick': return game.kick(message.id);
-    case 'end': return game.podium();
+    case 'end': if (game.state !== 'podium') game.podium(); return;
     case 'cancel': if (game.cancel()) removeGame(game.pin); return;
   }
 }
