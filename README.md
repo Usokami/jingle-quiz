@@ -19,7 +19,7 @@ the game (players are told) and returns to the game picker — it only works bef
 the server, so it works on a LAN with no internet.
 
 ## Host password
-Set `HOST_PASSWORD` and the host page at `/host` shows only a password box with an **Unlock** button. The game choices (Christmas Quiz, Guess the Price) appear only after the server accepts the password, and creating a game checks it again on the server. Players never need it:
+Set `HOST_PASSWORD` and the host page at `/host` shows only a password box with an **Unlock** button. The game choices (Quizmas, กาดม่วนก๊วนCS) appear only after the server accepts the password, and creating a game checks it again on the server. Players never need it:
 ```bash
 HOST_PASSWORD=choose-something npm start
 ```
@@ -48,13 +48,13 @@ src/                 shared infrastructure
   messaging.js, network.js
 games/               one file per game
   index.js             the list of games
-  quiz.js              Christmas Quiz
-  price.js             Guess the Price (settings in price.json, items in prices.json)
+  quiz.js              Quizmas
+  price.js             กาดม่วนก๊วนCS (settings in price.json, items in prices.json)
 public/              browser side
   index.html, host.html, play.html
   css/                 style.css (shared), host.css, play.css
   js/                  common.js (shared helpers), host.js, play.js,
-                       price-host.js, price-player.js (Guess the Price's screens, self-contained)
+                       price-host.js, price-player.js (กาดม่วนก๊วนCS's screens, self-contained)
   img/price/           sample product pictures (original SVG drawings)
 ```
 To add a game: write `games/<name>.js`, register it in `games/index.js`, and add a `<name>-host.js` / `<name>-player.js`
@@ -62,8 +62,8 @@ pair that calls `registerGame()` (copy the price ones), then load them from `hos
 
 ## Games
 The host home screen offers two games. Choosing one creates the game and opens its lobby at once (same PIN, lobby and podium):
-- **Christmas Quiz** – multiple-choice questions (details below).
-- **Guess the Price** – a product picture and name appear; everyone types a price guess before the timer runs out.
+- **Quizmas** – multiple-choice questions (details below).
+- **กาดม่วนก๊วนCS** – a product picture and name appear; everyone types a price guess before the timer runs out.
   After each round the host screen shows the actual price and the closest guesses, each phone shows the actual price
   next to the player's own guess, and a leaderboard follows. Points per round:
   `round(1000 * max(0, 1 - |guess - actual| / actual))` — exact = 1000, off by 50% or more = 0. Guesses within 10%
@@ -114,7 +114,7 @@ Scoring: correct answers earn 500–1000 points depending on speed, plus +100 pe
 Players and the host can refresh or reconnect without losing progress.
 
 ## Your own questions
-Edit `questions.json` (the host page has no setup screen: choosing **Christmas Quiz** creates the game straight away with these questions):
+Edit `questions.json` (the host page has no setup screen: choosing **Quizmas** creates the game straight away with these questions):
 ```json
 { "title": "My quiz",
   "questions": [ { "q": "Question?", "choices": ["A", "B", "C", "D"], "answer": 0, "time": 20 } ] }

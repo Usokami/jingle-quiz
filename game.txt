@@ -24,7 +24,7 @@
 - เมื่อจบทุกรอบ จะแสดงโพเดียมของผู้ชนะ
 
 
-2) เกม Christmas Quiz (ตอบคำถามปรนัย)
+2) เกม Quizmas (ตอบคำถามปรนัย)
 ------------------------------------------------------------
 - แต่ละข้อมี 2-4 ตัวเลือก (ปุ่มสีพร้อมรูปทรง ▲ ◆ ● ■) กดเลือกได้คำตอบเดียว
   เมื่อกดแล้วเปลี่ยนคำตอบไม่ได้
@@ -42,7 +42,7 @@
 - คะแนนสูงสุดต่อข้อ = 1,500 (1,000 + โบนัส 500)
 
 
-3) เกม Guess the Price (ทายราคา)
+3) เกม กาดม่วนก๊วนCS (ทายราคา)
 ------------------------------------------------------------
 - ดูรูปและชื่อสินค้าบนหน้าจอ แล้วพิมพ์ราคาที่คิดว่าใช่ในช่องตัวเลข
   กดปุ่ม "Lock in my guess" ส่งได้ครั้งเดียว (นับเฉพาะครั้งแรก)
@@ -66,10 +66,10 @@
 ------------------------------------------------------------
 - ผู้ชนะคือผู้ที่มี "คะแนนรวมสูงสุด" เมื่อจบทุกรอบ
   (นำคะแนนของทุกรอบมารวมกัน)
-- เคล็ดลับ Christmas Quiz:
+- เคล็ดลับ Quizmas:
     ตอบให้ถูกก่อน แล้วค่อยเร็ว และพยายามตอบถูกติดต่อกัน
     เพราะโบนัสจะเพิ่มขึ้นเรื่อย ๆ
-- เคล็ดลับ Guess the Price:
+- เคล็ดลับ กาดม่วนก๊วนCS:
     ความแม่นยำสำคัญกว่าความเร็ว (โบนัสความเร็วมีแค่ +100)
     คิดราคาให้ใกล้ที่สุด ถ้าไม่แน่ใจ ทายค่ากลาง ๆ ดีกว่าทายสุดโต่ง
 
@@ -130,7 +130,7 @@ How a game works
   and the host sees a "Next in" countdown.
 - After the last round a podium is shown.
 
-Christmas Quiz (multiple choice)
+Quizmas (multiple choice)
 - Pick one of 2-4 answers; it cannot be changed.
 - A correct answer scores 500-1,000 points: about 1,000 if instant, about 750
   at half time, about 500 in the last second.
@@ -142,7 +142,7 @@ Christmas Quiz (multiple choice)
   punctuation are ignored, so "น้อง แมว" matches "น้องแมว". One answer only; same scoring.
 - Maximum per question = 1,500.
 
-Guess the Price
+กาดม่วนก๊วนCS
 - Look at the product picture and name, type a price and press "Lock in my
   guess". Only the first guess counts.
 - Points = 1,000 x (1 - difference / actual price), never below 0:
@@ -191,10 +191,10 @@ Notes
 ------------------------------------------------------------
 - ชื่อระบบ: Jingle Quiz (เว็บเกมตอบคำถามสดผ่านมือถือ ไม่ต้องติดตั้งแอป)
 - เกมที่มี 2 เกม:
-    Christmas Quiz   20 ข้อ
+    Quizmas   20 ข้อ
         ข้อ 1-10   ปรนัย 4 ตัวเลือก โจทย์ตรรกะ/ปริศนาภาษาไทยแบบยาก (30 วินาที/ข้อ)
         ข้อ 11-20  "ภาพนี้คืออะไร" ตอบด้วยการพิมพ์ (30 วินาที/ข้อ)
-    Guess the Price  5 รอบ (สุ่มจากสินค้า 8 ชิ้น) ทายราคาเป็นบาท (20 วินาที/รอบ)
+    กาดม่วนก๊วนCS  5 รอบ (สุ่มจากสินค้า 8 ชิ้น) ทายราคาเป็นบาท (20 วินาที/รอบ)
 - ผู้เล่นได้สูงสุด 300 คนต่อเกม และมีคำถามได้สูงสุด 100 ข้อต่อควิซ
 - ผู้เล่นเข้าด้วยรหัส PIN 6 หลัก หรือสแกน QR code แล้วตั้งชื่อเล่น (ไม่เกิน 20 ตัวอักษร)
 
@@ -217,7 +217,7 @@ Notes
 ------------------------------------------------------------
 - Quiz: ตอบถูก 500-1,000 คะแนน (ยิ่งเร็วยิ่งได้มาก) + โบนัสตอบถูกติดกัน
   สูงสุด +500  ตอบผิด/ไม่ตอบ = 0
-- Guess the Price: คะแนน = 1,000 x (1 - ส่วนต่าง/ราคาจริง) ต่ำสุด 0
+- กาดม่วนก๊วนCS: คะแนน = 1,000 x (1 - ส่วนต่าง/ราคาจริง) ต่ำสุด 0
   + โบนัสความเร็วสูงสุด +100 เมื่อทายคลาดไม่เกิน 10%
 - ผู้ชนะ = คะแนนรวมสูงสุดเมื่อจบทุกรอบ  คะแนนเท่ากันเรียงตามลำดับที่เข้าเกมก่อน
 
@@ -226,7 +226,7 @@ Notes
 - Quiz ปรนัย: แท่งสีต่อหนึ่งตัวเลือก มีจำนวนคนและเปอร์เซ็นต์ด้านบน
   ป้ายคำตอบด้านล่าง มี ✔ ที่ข้อถูก และ ✖ ที่ข้อผิด + แท่งสีเทาสำหรับคนที่ไม่ตอบ
 - Quiz พิมพ์ตอบ: 3 แท่ง ตอบถูก / ตอบผิด / ไม่ได้ตอบ พร้อมคำตอบที่ถูกต้อง
-- Guess the Price: 5 แท่ง ทายคลาดไม่เกิน 10% / 10-25% / 25-50% / เกิน 50% / ไม่ได้ทาย
+- กาดม่วนก๊วนCS: 5 แท่ง ทายคลาดไม่เกิน 10% / 10-25% / 25-50% / เกิน 50% / ไม่ได้ทาย
 
 5) ค่าที่ตั้งได้ และไฟล์ที่ต้องแก้
 ------------------------------------------------------------
@@ -235,8 +235,8 @@ Notes
     AUTO_SKIP_SECONDS    นับถอยหลังเมื่อทุกคนตอบครบ  (ค่าเริ่มต้น 5, 0 = เฉลยทันที)
     AUTO_NEXT_SECONDS    ไปหน้าถัดไปเอง             (ค่าเริ่มต้น 0 = ปิด, เช่น 15 = เปิด)
   ไฟล์ในโปรเจกต์
-    questions.json       คำถามของ Christmas Quiz (ปรนัย หรือ "type": "text")
-    prices.json          สินค้าของ Guess the Price (name, imageUrl, actualPrice)
+    questions.json       คำถามของ Quizmas (ปรนัย หรือ "type": "text")
+    prices.json          สินค้าของ กาดม่วนก๊วนCS (name, imageUrl, actualPrice)
     price.json           ชื่อเกม สกุลเงิน จำนวนรอบ เวลา และโบนัสความเร็ว
     public/img/quiz/     รูปสำหรับข้อ "ภาพนี้คืออะไร"
     public/img/price/    รูปสินค้า (ชื่อไฟล์ใช้ได้เฉพาะ a-z 0-9 - _ .)
@@ -275,8 +275,6 @@ Notes
 
 9) ข้อจำกัดที่ควรรู้
 ------------------------------------------------------------
-- ชื่อเกมบนจอยังเป็น "Christmas Quiz / Christmas Trivia" ทั้งที่เนื้อหาไม่ใช่คริสต์มาส
-  (เปลี่ยนชื่อได้ใน questions.json และบนการ์ดเกม)
 - กราฟแสดงเฉพาะบนจอโฮสต์ มือถือของผู้เล่นไม่มีกราฟ
 - ผู้เล่นตอบได้ครั้งเดียวต่อข้อ และแก้คำตอบไม่ได้
 - ระบบไม่มีฐานข้อมูล จึงไม่เก็บประวัติเกมหรือคะแนนหลังเกมจบ
@@ -290,10 +288,10 @@ Notes
 1) Game summary
 - System: Jingle Quiz, a live quiz played on phones in the browser (no app to install).
 - Two games:
-    Christmas Quiz   20 questions
+    Quizmas   20 questions
         1-10    multiple choice, hard Thai logic puzzles / riddles (30 s each)
         11-20   "What is this picture?" answered by typing (30 s each)
-    Guess the Price  5 rounds (drawn from 8 sample products), prices in baht (20 s each)
+    กาดม่วนก๊วนCS  5 rounds (drawn from 8 sample products), prices in baht (20 s each)
 - Up to 300 players per game and up to 100 questions per quiz.
 - Players join with a 6-digit PIN or by scanning the QR code, then pick a nickname (max 20 characters).
 
@@ -315,7 +313,7 @@ Notes
 3) Scoring and winner
 - Quiz: correct = 500-1,000 points (faster = more) + a streak bonus up to +500;
   wrong or no answer = 0.
-- Guess the Price: points = 1,000 x (1 - difference / actual price), never below 0,
+- กาดม่วนก๊วนCS: points = 1,000 x (1 - difference / actual price), never below 0,
   + a speed bonus up to +100 when within 10%.
 - The winner has the highest total after the last round; ties are listed in join order.
 
@@ -324,7 +322,7 @@ Notes
   an answer tile underneath (tick on the right one, cross on the others) and a grey
   column for players who did not answer.
 - Typed answers: three columns - correct / wrong / no answer - plus the correct answer.
-- Guess the Price: five columns - within 10% / 10-25% / 25-50% / 50%+ off / no guess.
+- กาดม่วนก๊วนCS: five columns - within 10% / 10-25% / 25-50% / 50%+ off / no guess.
 
 5) Settings and files
   Environment variables (Render > Environment)
@@ -332,8 +330,8 @@ Notes
     AUTO_SKIP_SECONDS    countdown when everyone answered (default 5, 0 = reveal at once)
     AUTO_NEXT_SECONDS    automatic next step (default 0 = off, for example 15 = on)
   Project files
-    questions.json       Christmas Quiz questions (multiple choice, or "type": "text")
-    prices.json          Guess the Price items (name, imageUrl, actualPrice)
+    questions.json       Quizmas questions (multiple choice, or "type": "text")
+    prices.json          กาดม่วนก๊วนCS items (name, imageUrl, actualPrice)
     price.json           title, currency, rounds, time and speed bonus
     public/img/quiz/     pictures for the "What is this?" questions
     public/img/price/    product pictures (file names: a-z 0-9 - _ . only)
@@ -367,8 +365,6 @@ Notes
   [ ] Decide your own tie-break rule (the system has none).
 
 9) Things to know
-- The on-screen names still say "Christmas Quiz / Christmas Trivia" although the content
-  is not about Christmas (rename in questions.json and on the game card).
 - Charts appear on the host screen only; phones do not show a chart.
 - Each player answers once per question and cannot change the answer.
 - There is no database, so no game history or scores are kept after a game ends.

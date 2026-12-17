@@ -32,7 +32,7 @@
 
   document.querySelector('.games').insertAdjacentHTML('beforeend', `
     <button class="gamecard" id="pickPrice">
-      <h2>Guess the Price</h2>
+      <h2>กาดม่วนก๊วนCS</h2>
       <p>A product appears — type your price guess. The closest guess scores the most.</p>
     </button>`);
 

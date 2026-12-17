@@ -17,7 +17,7 @@ const CLOSEST_GUESSES_SHOWN = 5;
 const ERROR_BAND_LIMITS = [0.10, 0.25, 0.50];   // chart bands by relative error: <=10%, <=25%, <=50%, more
 
 const DEFAULT_CONFIG = {
-  title: 'Guess the Price',
+  title: 'กาดม่วนก๊วนCS',
   currency: '฿',
   defaultRounds: 5,
   defaultSeconds: 20,
@@ -150,7 +150,7 @@ function createPriceGame(request) {
   const items = loadPriceItems(config.defaultSeconds);
   const wanted = Number.isFinite(Number(request.rounds)) && Number(request.rounds) > 0 ? Math.floor(Number(request.rounds)) : config.defaultRounds;
   const game = new PriceGame(shuffled(items).slice(0, Math.min(wanted, items.length)));
-  console.log(`Game ${game.pin} created: Guess the Price (${game.totalRounds} rounds)`);
+  console.log(`Game ${game.pin} created: กาดม่วนก๊วนCS (${game.totalRounds} rounds)`);
   return game;
 }
 
