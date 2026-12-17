@@ -18,7 +18,7 @@ const PODIUM_STEPS = [                                    // indexed by place (0
 const PODIUM_STEP_DELAYS_S = [.6, 1.2, 0];                // reveal order: 3rd, then 2nd, then winner
 const ROW_STAGGER_S = .08;
 const ROW_STAGGER_MAX_S = 1;                              // long lists must not take ages to appear
-const SCOREBOARD_COMPACT_ABOVE = 8;                       // more players than this: smaller rows in columns
+const SCOREBOARD_COMPACT_ABOVE = 8;                       // more players than this: smaller rows (still one player per row)
 const PODIUM_LIST_START_DELAY_S = 1.6;
 
 // ===== State =====

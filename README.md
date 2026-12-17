@@ -102,7 +102,7 @@ the screen and is a button: click it to go to the next step right away.
 
 ## Leaderboard
 After every question or round the host screen shows **all players** with their total score and the points they just
-earned (🔥 marks an answer streak). With more than 8 players the rows switch to a compact multi-column layout that
+earned (🔥 marks an answer streak), one player per row. With more than 8 players the rows get smaller and the list
 scrolls inside the screen, so the Next button stays visible even with 300 players. The final podium still shows the top 10.
 
 ## How the quiz works
