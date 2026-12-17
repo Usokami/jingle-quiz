@@ -106,3 +106,13 @@ Edit `questions.json`, or choose "My own quiz (JSON)" on the host screen:
 A question can also show a picture ("What is this?"): add `"image": "/img/quiz/dog.jpg"`, where the file is in
 `public/img/quiz/` (or use an `https://...` address). File names may use only English letters, numbers, `-`, `_` and `.`.
 The picture appears on the host screen, on phones, and again at the reveal. Questions without `image` look as before.
+
+**Typed answers** (for "What is this?" style questions): instead of `choices` and `answer`, give `"type": "text"` and the list of
+spellings that count as correct:
+```json
+{ "q": "ภาพนี้คืออะไร", "type": "text", "image": "/img/quiz/cat.jpg", "answers": ["แมว", "น้องแมว"], "time": 30 }
+```
+Players type the answer on their phone. Capitals, spaces, punctuation and Thai-vs-Arabic digits are ignored (`น้อง แมว` matches
+`น้องแมว`, `๓` matches `3`), so list only real alternatives (up to 10, each up to 60 characters). Scoring is the same as for
+multiple choice. The host screen shows a "type on your phone" hint, then the correct answer and how many were right, wrong or silent;
+the accepted answers are never sent to anyone before the reveal. You can mix both kinds in one quiz.

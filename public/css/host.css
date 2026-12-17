@@ -56,3 +56,15 @@ textarea { width: 100%; min-height: 160px; border-radius: 12px; padding: 12px; f
 /* "Everyone answered" countdown: floats over whichever question screen is showing */
 .autoskip { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 50; background: #fff; color: #1a1a1a; border-radius: 99px; padding: 14px 32px; font-size: clamp(1.1rem, 2.6vw, 1.8rem); font-weight: 800; box-shadow: 0 8px 0 rgba(0,0,0,.25); white-space: nowrap; animation: pop .35s cubic-bezier(.2,1.4,.5,1); }
 .autoskip b { display: inline-block; min-width: 1.2em; text-align: center; color: var(--green); font-size: 1.5em; }
+
+/* Typed-answer questions on the host screen */
+.type-hint { grid-column: 1 / -1; text-align: center; padding: 28px 20px; border-radius: 18px; background: rgba(255,255,255,.1); border: 2px dashed var(--line); font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 800; }
+.type-hint small { display: block; margin-top: 6px; color: var(--muted); font-size: .7em; font-weight: 700; }
+.typed-stats { display: flex; justify-content: center; align-items: center; gap: clamp(16px, 4vw, 56px); width: 100%; }
+.typed-stat { text-align: center; font-weight: 800; font-size: 1.2rem; }
+.typed-stat b { display: block; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1; }
+.typed-stat.ok b { color: #7be29a; } .typed-stat.bad b { color: #ff8f8f; } .typed-stat.none b { color: var(--muted); }
+.typed-answer { grid-column: 1 / -1; text-align: center; background: #fff; color: #1a1a1a; border-radius: 18px; padding: 18px 24px; display: flex; flex-direction: column; gap: 4px; }
+.typed-answer small { font-weight: 700; color: #555; font-size: 1.1rem; }
+.typed-answer strong { font-size: clamp(2rem, 6vw, 4rem); color: var(--green); line-height: 1.1; word-break: break-word; }
+.typed-answer span { color: #555; font-weight: 700; }

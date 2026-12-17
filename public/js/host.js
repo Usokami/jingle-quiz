@@ -180,6 +180,25 @@ function choiceTiles(choices, correctIndex) {
      correctIndex === i ? el('span', { class: 'tick' }, '✔') : null));
 }
 
+// Typed questions have no buttons on the host screen: just tell the room where to answer.
+function typeHint() {
+  return el('div', { class: 'type-hint' }, '✍️ Type your answer on your phone', el('small', {}, 'พิมพ์คำตอบบนมือถือของคุณ'));
+}
+
+// Reveal for a typed question: how many were right / wrong / silent, then the correct answer.
+function renderTypedReveal(m) {
+  const stat = (value, label, kind) => el('div', { class: 'typed-stat ' + kind }, el('b', {}, String(value)), label);
+  $('#rBars').replaceChildren(el('div', { class: 'typed-stats' },
+    stat(m.stats.correct, '✔ Correct · ตอบถูก', 'ok'),
+    stat(m.stats.wrong, '✖ Wrong · ตอบผิด', 'bad'),
+    stat(m.stats.none, '⌛ No answer · ไม่ได้ตอบ', 'none')));
+  const alsoAccepted = m.answers.slice(1);
+  $('#rChoices').replaceChildren(el('div', { class: 'typed-answer pop' },
+    el('small', {}, 'Correct answer · คำตอบที่ถูกต้อง'),
+    el('strong', {}, m.answers[0]),
+    alsoAccepted.length ? el('span', {}, 'Also accepted · ยอมรับด้วย: ' + alsoAccepted.join(' / ')) : null));
+}
+
 // One row of the scoreboard / podium list. streak and points are optional.
 function rankRow({ position, name, score, streak, points, delaySeconds }) {
   return el('div', { class: 'row', style: `animation-delay:${delaySeconds}s` },
@@ -253,7 +272,7 @@ const messageHandlers = {
     timers.afterReady(m.readyMs, $('#qReady'), () => {
       $('#qReady').hidden = true;
       $('#qTime').hidden = false;
-      $('#qChoices').replaceChildren(...choiceTiles(m.choices));
+      $('#qChoices').replaceChildren(...(m.type === 'text' ? [typeHint()] : choiceTiles(m.choices)));
       timers.run($('#qBar'), $('#qTime'), m.timeMs, m.fullMs);
     });
   },
@@ -269,6 +288,11 @@ const messageHandlers = {
     $('#rNum').textContent = questionLabel(m);
     $('#rText').textContent = m.text;
     setPicture($('#rImage'), m.image);
+
+    if (m.type === 'text') {                           // typed question: show the answer, not bars
+      renderTypedReveal(m);
+      return show('reveal');
+    }
 
     const tallest = Math.max(1, ...m.counts);
     const columns = m.counts.map((count, i) => el('div', { class: 'barcol' + (i === m.answer ? '' : ' dim') },

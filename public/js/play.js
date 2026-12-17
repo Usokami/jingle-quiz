@@ -66,7 +66,10 @@ const messageHandlers = {
 
   answered(m) {
     timers.stop();
-    $('#answeredSym').textContent = SYMBOLS[m.choice];
+    const typed = m.text !== undefined;               // a typed answer shows what was typed
+    $('#answeredSym').textContent = typed ? '🔒' : SYMBOLS[m.choice];
+    $('#answeredText').hidden = !typed;
+    $('#answeredText').textContent = typed ? m.text : '';
     show('answered');
   },
 
@@ -114,6 +117,15 @@ function onMessage(m) {
   if (handler) handler(m);
 }
 
+// ===== Typed answers =====
+$('#ansTextForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const text = $('#ansTextInput').value.trim();
+  if (!text) { $('#ansTextError').textContent = 'Type your answer first · พิมพ์คำตอบก่อน'; return; }
+  $('#ansTextError').textContent = '';
+  sendToServer({ t: 'answer', text });
+});
+
 // ===== Question screens =====
 function showQuestion(m) {
   timers.stop();
@@ -123,12 +135,21 @@ function showQuestion(m) {
     $('#ansNum').textContent = label;
     $('#ansText').textContent = m.text;
     setPicture($('#ansImage'), m.image);
-    const buttons = $('#ansChoices');
-    buttons.replaceChildren(...m.choices.map((text, i) =>
-      el('button', { class: 'choice c' + i, onclick: () => sendToServer({ t: 'answer', choice: i }) },
-        el('span', { class: 'sym' }, SYMBOLS[i]), el('span', {}, text))));
-    buttons.style.gridTemplateRows = m.choices.length > 2 ? '1fr 1fr' : '1fr';
+    const typed = m.type === 'text';                  // typed question: a text box instead of buttons
+    $('#ansChoices').hidden = typed;
+    $('#ansTextForm').hidden = !typed;
+    if (typed) {
+      $('#ansTextInput').value = '';
+      $('#ansTextError').textContent = '';
+    } else {
+      const buttons = $('#ansChoices');
+      buttons.replaceChildren(...m.choices.map((text, i) =>
+        el('button', { class: 'choice c' + i, onclick: () => sendToServer({ t: 'answer', choice: i }) },
+          el('span', { class: 'sym' }, SYMBOLS[i]), el('span', {}, text))));
+      buttons.style.gridTemplateRows = m.choices.length > 2 ? '1fr 1fr' : '1fr';
+    }
     show('answer');
+    if (typed) $('#ansTextInput').focus();
     timers.run($('#ansBar'), $('#ansTime'), m.timeMs, m.fullMs);
   };
 

@@ -1,5 +1,5 @@
 'use strict';
-// Game 1: Christmas Quiz — multiple-choice questions, faster correct answers score more.
+// Game 1: Christmas Quiz — each question is multiple choice or a typed answer; faster correct answers score more.
 // The round loop (lobby -> question -> reveal -> scoreboard -> podium) lives in src/round-game.js.
 const { RoundGame } = require('../src/round-game');
 const { validateQuiz, loadDefaultQuiz } = require('../src/quiz-data');
@@ -8,12 +8,31 @@ const { validateQuiz, loadDefaultQuiz } = require('../src/quiz-data');
 const MAX_POINTS = 1000;
 const STREAK_BONUS = 100;
 const MAX_STREAK_BONUS_STEPS = 5;
+const MAX_TYPED_ANSWER_LENGTH = 100;
 
 function pointsForCorrectAnswer(answerDelayMs, timeLimitMs, streak) {
   const speedFraction = Math.min(1, answerDelayMs / timeLimitMs);
   const speedPoints = Math.round(MAX_POINTS * (1 - speedFraction / 2));
   return speedPoints + Math.min(streak - 1, MAX_STREAK_BONUS_STEPS) * STREAK_BONUS;
 }
+
+// ----- Typed answers: forgiving comparison -----
+// Capitals, spaces, punctuation and Thai-vs-Arabic digits do not matter: "น้อง แมว" matches "น้องแมว", "CAT" matches "cat".
+const THAI_DIGITS = '๐๑๒๓๔๕๖๗๘๙';
+const IGNORED_CHARACTERS = /[\s​-‍﻿.,!?'"“”‘’`´()[\]{}\-_/\\:;]+/g;
+
+function normalizeTypedAnswer(text) {
+  return String(text).normalize('NFC').toLowerCase()
+    .replace(/[๐-๙]/g, digit => THAI_DIGITS.indexOf(digit))
+    .replace(IGNORED_CHARACTERS, '');
+}
+
+function isCorrectTypedAnswer(typed, acceptedAnswers) {
+  const normalized = normalizeTypedAnswer(typed);
+  return normalized !== '' && acceptedAnswers.some(answer => normalizeTypedAnswer(answer) === normalized);
+}
+
+const isTypedQuestion = question => !!question && question.type === 'text';
 
 class QuizGame extends RoundGame {
   constructor(quiz) {
@@ -22,24 +41,36 @@ class QuizGame extends RoundGame {
     this.quiz = quiz;
   }
 
-  // ----- Player input: an answer is the index of the chosen choice -----
+  // ----- Player input: the index of the chosen choice, or (typed questions) the typed text -----
   handlePlayerMessage(player, message) {
-    if (message.t === 'answer') this.submit(player, message.choice);
+    if (message.t !== 'answer') return;
+    this.submit(player, isTypedQuestion(this.round) ? message.text : message.choice);
   }
 
-  parseResponse(choice) {
-    return Number.isInteger(choice) && choice >= 0 && choice < this.round.choices.length ? choice : undefined;
+  parseResponse(raw) {
+    if (isTypedQuestion(this.round)) {
+      if (typeof raw !== 'string') return undefined;
+      return raw.trim().slice(0, MAX_TYPED_ANSWER_LENGTH) || undefined;
+    }
+    return Number.isInteger(raw) && raw >= 0 && raw < this.round.choices.length ? raw : undefined;
   }
 
   // ----- Scoring -----
-  // Updates every player's streak/score for this question; returns how many picked each choice.
+  // Updates every player's streak/score for this question. Returns what the host's reveal screen needs:
+  // how many picked each choice, or (typed questions) how many were right, wrong or silent.
   scoreRound() {
     const question = this.round;
+    const typed = isTypedQuestion(question);
     const timeLimitMs = question.time * 1000;
-    const answerCounts = question.choices.map(() => 0);
+    const answerCounts = typed ? null : question.choices.map(() => 0);
+    const tally = { correct: 0, wrong: 0, none: 0 };
+
     for (const p of this.players.values()) {
-      if (p.answer !== null) answerCounts[p.answer]++;
-      p.lastCorrect = p.answer === question.answer;
+      if (!typed && p.answer !== null) answerCounts[p.answer]++;
+      p.lastCorrect = p.answer !== null
+        && (typed ? isCorrectTypedAnswer(p.answer, question.answers) : p.answer === question.answer);
+      tally[p.answer === null ? 'none' : p.lastCorrect ? 'correct' : 'wrong']++;
+
       if (p.lastCorrect) {
         p.streak++;
         p.lastPoints = pointsForCorrectAnswer(p.answerDelayMs, timeLimitMs, p.streak);
@@ -49,36 +80,41 @@ class QuizGame extends RoundGame {
       }
       p.score += p.lastPoints;
     }
-    return answerCounts;
+    return typed ? tally : answerCounts;
   }
 
   sendResults() {
     const question = this.round;
+    const correctText = isTypedQuestion(question) ? question.answers[0] : question.choices[question.answer];
     this.ranked().forEach((p, i) => {
       p.lastResult = {
         t: 'result', correct: p.lastCorrect, answered: p.answer !== null, points: p.lastPoints,
-        score: p.score, streak: p.streak, rank: i + 1, of: this.players.size, correctText: question.choices[question.answer],
+        score: p.score, streak: p.streak, rank: i + 1, of: this.players.size, correctText,
       };
       this.toPlayer(p, p.lastResult);
     });
   }
 
-  // ----- Messages -----
+  // ----- Messages (accepted answers are only ever sent in the reveal) -----
   roundMsg() {
+    const question = this.round;
     return {
-      t: 'question', index: this.roundIndex, total: this.totalRounds,
-      text: this.round.q, choices: this.round.choices, image: this.round.image, ...this.timingFields(),
+      t: 'question', index: this.roundIndex, total: this.totalRounds, text: question.q,
+      ...(isTypedQuestion(question) ? { type: 'text' } : { choices: question.choices }),
+      image: question.image, ...this.timingFields(),
     };
   }
 
-  acceptedMsg(player) { return { t: 'answered', choice: player.answer }; }
+  acceptedMsg(player) {
+    return isTypedQuestion(this.round) ? { t: 'answered', text: player.answer } : { t: 'answered', choice: player.answer };
+  }
 
-  revealMsg(answerCounts) {
+  revealMsg(summary) {
     const question = this.round;
-    return {
-      t: 'reveal', index: this.roundIndex, total: this.totalRounds, text: question.q,
-      choices: question.choices, answer: question.answer, counts: answerCounts, image: question.image,
-    };
+    const base = { t: 'reveal', index: this.roundIndex, total: this.totalRounds, text: question.q, image: question.image };
+    return isTypedQuestion(question)
+      ? { ...base, type: 'text', answers: question.answers, stats: summary }
+      : { ...base, choices: question.choices, answer: question.answer, counts: summary };
   }
 }
 
@@ -90,4 +126,4 @@ function createQuizGame(request) {
   return game;
 }
 
-module.exports = { QuizGame, createQuizGame };
+module.exports = { QuizGame, createQuizGame, normalizeTypedAnswer, isCorrectTypedAnswer };

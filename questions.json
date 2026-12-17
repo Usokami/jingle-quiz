@@ -113,123 +113,93 @@
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     },
     {
       "q": "ภาพนี้คืออะไร",
+      "type": "text",
       "image": "/img/quiz/placeholder.svg",
-      "choices": [
-        "คำตอบ ก",
-        "คำตอบ ข",
-        "คำตอบ ค",
-        "คำตอบ ง"
+      "answers": [
+        "คำตอบที่ถูกต้อง"
       ],
-      "answer": 0,
-      "time": 20
+      "time": 30
     }
   ]
 }

@@ -32,6 +32,9 @@
     ถูกข้อที่ 2 ติดกัน +100, ข้อที่ 3 +200, ข้อที่ 4 +300, ข้อที่ 5 +400,
     ข้อที่ 6 เป็นต้นไป +500 (สูงสุด)
 - ตอบผิดหรือไม่ตอบ ได้ 0 คะแนน และโบนัสต่อเนื่องจะเริ่มนับใหม่
+- บางข้อเป็นแบบ "พิมพ์คำตอบ" (เช่น "ภาพนี้คืออะไร"): จะมีรูปภาพและช่องให้พิมพ์คำตอบบนมือถือ
+  แทนปุ่มตัวเลือก ระบบไม่สนตัวพิมพ์เล็ก/ใหญ่ ช่องว่าง และเครื่องหมายวรรคตอน
+  เช่น "น้อง แมว" ถือว่าตรงกับ "น้องแมว" ส่งได้ครั้งเดียว และให้คะแนนเหมือนข้อปรนัย
 - คะแนนสูงสุดต่อข้อ = 1,500 (1,000 + โบนัส 500)
 
 
@@ -125,6 +128,9 @@ Christmas Quiz (multiple choice)
 - Streak bonus for correct answers in a row: 2nd +100, 3rd +200, 4th +300,
   5th +400, 6th and later +500 (maximum).
 - Wrong or no answer = 0 points and the streak starts over.
+- Some questions are "type your answer" questions (for example "What is this picture?"):
+  a picture and a text box on the phone instead of answer buttons. Capitals, spaces and
+  punctuation are ignored, so "น้อง แมว" matches "น้องแมว". One answer only; same scoring.
 - Maximum per question = 1,500.
 
 Guess the Price

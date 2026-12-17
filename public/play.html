@@ -38,10 +38,17 @@
   <p id="ansText" style="margin:4px 0;font-weight:700"></p>
   <img class="q-image" id="ansImage" alt="" hidden>
   <div class="choices" id="ansChoices"></div>
+  <form class="text-answer" id="ansTextForm" hidden>
+    <input class="field" id="ansTextInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100"
+           placeholder="Type your answer · พิมพ์คำตอบ" aria-label="Your answer">
+    <button class="btn" id="ansTextSend">Send answer · ส่งคำตอบ</button>
+    <p class="err" id="ansTextError"></p>
+  </form>
 </section>
 
 <section class="screen" id="answered" hidden>
   <div class="mark pop" id="answeredSym"></div>
+  <p class="big" id="answeredText" style="font-size:2rem;word-break:break-word" hidden></p>
   <h2 style="margin:0">Answer locked in!</h2>
   <p class="sub">Were you fast enough?</p>
 </section>
