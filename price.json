@@ -1,7 +1,7 @@
 {
   "title": "กาดม่วนก๊วนCS",
   "currency": "฿",
-  "defaultRounds": 5,
+  "defaultRounds": 25,
   "defaultSeconds": 20,
   "speedBonusMax": 100,
   "bonusMinAccuracy": 0.9

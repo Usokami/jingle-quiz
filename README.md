@@ -55,7 +55,7 @@ public/              browser side
   css/                 style.css (shared), host.css, play.css
   js/                  common.js (shared helpers), host.js, play.js,
                        price-host.js, price-player.js (กาดม่วนก๊วนCS's screens, self-contained)
-  img/price/           sample product pictures (original SVG drawings)
+  img/price/           กาดม่วนก๊วนCS pictures (1-25.jpg, used by prices.json) and the old sample SVG drawings (unused)
 ```
 To add a game: write `games/<name>.js`, register it in `games/index.js`, and add a `<name>-host.js` / `<name>-player.js`
 pair that calls `registerGame()` (copy the price ones), then load them from `host.html` / `play.html`.
