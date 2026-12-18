@@ -209,11 +209,11 @@ html[data-theme="christmas"] body::after {
 
 /* ============ Host home: each game card previews its own theme ============ */
 .gamecard.theme-card-school {
+  padding-top: 52px;                    /* 52 + 6px border = the market card's 56 + 2px border, so both titles line up */
   background: linear-gradient(#1d4a3d, #12302a);
   border: 6px solid #9a6a35; border-radius: 10px;
   box-shadow: inset 0 0 24px rgba(0, 0, 0, .45), 0 6px 0 rgba(0, 0, 0, .3);
 }
-.gamecard.theme-card-school::before { content: "✏️ 🎄 📚"; font-size: 1.8rem; letter-spacing: .3em; }
 
 .gamecard.theme-card-market {
   position: relative; overflow: hidden; padding-top: 56px;
