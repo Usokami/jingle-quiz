@@ -18,18 +18,52 @@ function pointsForCorrectAnswer(answerDelayMs, timeLimitMs, streak) {
 
 // ----- Typed answers: forgiving comparison -----
 // Capitals, spaces, punctuation and Thai-vs-Arabic digits do not matter: "น้อง แมว" matches "น้องแมว", "CAT" matches "cat".
+// Small spelling slips earn the points too:
+//  - Thai tone marks (่ ้ ๊ ๋) and the silencer ์ are ignored, "เเ" counts as "แ" and "ํา" as "ำ";
+//  - typos are forgiven (a wrong, missing, extra or swapped letter), scaled to the length of the accepted answer:
+//    under 4 characters must be exact, 4-7 may have one typo, 8 or more may have two.
+// Answers that contain digits (years, quantities...) are always compared exactly.
 const THAI_DIGITS = '๐๑๒๓๔๕๖๗๘๙';
-const IGNORED_CHARACTERS = /[\s​-‍﻿.,!?'"“”‘’`´()[\]{}\-_/\\:;]+/g;
+const IGNORED_CHARACTERS = /[\s\u200b-\u200d\ufeff.,!?'"“”‘’`´()[\]{}\-_/\\:;]+/g;
+const TONE_AND_SILENCER_MARKS = /[\u0e48-\u0e4c]/g;
 
 function normalizeTypedAnswer(text) {
   return String(text).normalize('NFC').toLowerCase()
     .replace(/[๐-๙]/g, digit => THAI_DIGITS.indexOf(digit))
-    .replace(IGNORED_CHARACTERS, '');
+    .replace(IGNORED_CHARACTERS, '')
+    .replace(TONE_AND_SILENCER_MARKS, '')
+    .replace(/เเ/g, 'แ')
+    .replace(/\u0e4d\u0e32/g, '\u0e33');
+}
+
+const allowedTypos = length => (length >= 8 ? 2 : length >= 4 ? 1 : 0);
+
+// True when `a` can become `b` with at most `limit` edits (insert, delete, replace, or swap two neighbours).
+function withinTypos(a, b, limit) {
+  const x = Array.from(a), y = Array.from(b);
+  if (Math.abs(x.length - y.length) > limit) return false;
+  let beforePrevious = null;
+  let previous = Array.from({ length: y.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= x.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= y.length; j++) {
+      row[j] = Math.min(previous[j] + 1, row[j - 1] + 1, previous[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) row[j] = Math.min(row[j], beforePrevious[j - 2] + 1);
+    }
+    beforePrevious = previous;
+    previous = row;
+  }
+  return previous[y.length] <= limit;
 }
 
 function isCorrectTypedAnswer(typed, acceptedAnswers) {
   const normalized = normalizeTypedAnswer(typed);
-  return normalized !== '' && acceptedAnswers.some(answer => normalizeTypedAnswer(answer) === normalized);
+  if (normalized === '') return false;
+  return acceptedAnswers.some(answer => {
+    const accepted = normalizeTypedAnswer(answer);
+    if (accepted === normalized) return true;
+    return !/\d/.test(accepted) && withinTypos(normalized, accepted, allowedTypos(Array.from(accepted).length));
+  });
 }
 
 const isTypedQuestion = question => !!question && question.type === 'text';

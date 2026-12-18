@@ -134,6 +134,9 @@ spellings that count as correct:
 { "q": "ภาพนี้คืออะไร", "type": "text", "image": "/img/quiz/cat.jpg", "answers": ["แมว", "น้องแมว"], "time": 30 }
 ```
 Players type the answer on their phone. Capitals, spaces, punctuation and Thai-vs-Arabic digits are ignored (`น้อง แมว` matches
-`น้องแมว`, `๓` matches `3`), so list only real alternatives (up to 10, each up to 60 characters). Scoring is the same as for
+`น้องแมว`, `๓` matches `3`), and so are Thai tone marks and `์` (`หน้ามืด` = `หนามืด`; `เเ` counts as `แ`).
+Small typos are forgiven too: one wrong, missing, extra or swapped letter in an accepted answer of 4–7 characters (counted without
+tone marks), two in one of 8 or more; answers under 4 characters, and any answer containing a digit, must be exact.
+List only real alternatives (up to 10, each up to 60 characters). Scoring is the same as for
 multiple choice. The host screen shows a "type on your phone" hint, then the correct answer and how many were right, wrong or silent;
 the accepted answers are never sent to anyone before the reveal. You can mix both kinds in one quiz.
