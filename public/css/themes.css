@@ -63,13 +63,11 @@ html[data-theme="market"]::before {
   animation: twinkle 2.4s ease-in-out infinite alternate;
 }
 
-/* wooden stall counter along the bottom, with goods on it */
+/* wooden stall counter along the bottom */
 html[data-theme="market"] body::after {
-  left: 0; right: 0; bottom: 0; height: 28px; overflow: hidden; white-space: nowrap;
-  font-size: 1.15rem; line-height: 26px; letter-spacing: .8em; padding-left: .4em;
+  left: 0; right: 0; bottom: 0; height: 28px;
   border-top: 2px solid #9a5a30;
   background: repeating-linear-gradient(90deg, #6b3a1e 0 90px, #4f2a14 90px 92px);
-  content: "🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️";
 }
 
 /* the player's name/score bar is a plank of the counter */
@@ -117,11 +115,6 @@ html[data-theme="school"]::before {
   box-shadow: inset 0 0 0 3px rgba(60, 35, 12, .8), inset 0 0 28px rgba(0, 0, 0, .55);
 }
 
-/* room for the chalk tray row at the bottom (the market counter fits in the padding the host screens already have) */
-html[data-theme="school"] { --deco-bottom: 46px; }
-html[data-theme="school"] .screen,
-html[data-theme="school"] #answer.screen,
-html[data-theme="school"] #question.pic:not([hidden]) { padding-bottom: var(--deco-bottom); }
 /* the player's name/score bar sits inside the frame, above it */
 html[data-theme="school"] .me { left: 10px; right: 10px; bottom: 18px; z-index: 4; border-radius: 10px 10px 0 0; background: #0d2520; }
 
@@ -135,13 +128,6 @@ html[data-theme="school"] body::before {
     conic-gradient(from -34deg at 100px 100%, #2f9e62 0 68deg, transparent 68deg) 0 0 / 160px 20px repeat-x,
     conic-gradient(from -34deg at 140px 100%, #e8a91f 0 68deg, transparent 68deg) 0 0 / 160px 20px repeat-x;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4));
-}
-
-/* school things on the chalk tray */
-html[data-theme="school"] body::after {
-  left: 18px; right: 18px; bottom: 18px; height: 24px; overflow: hidden; white-space: nowrap;
-  font-size: 1.05rem; line-height: 24px; letter-spacing: .9em; opacity: .9;
-  content: "✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅";
 }
 
 /* the question is written on notebook paper: ruled lines and a red margin */
@@ -164,7 +150,7 @@ html[data-theme="school"] .circle {
 }
 
 
-/* ============ Choose a game (host home) — Christmas: a pine garland with lights, a snow bank, trees and presents ============ */
+/* ============ Choose a game (host home) — Christmas: a pine garland with lights and a snow bank ============ */
 html[data-theme="christmas"] {
   --bg1: #0a2418; --bg2: #14502f;
   --ink: #fffaf0; --muted: #d5ead9;
@@ -213,20 +199,11 @@ html[data-theme="christmas"] body::after {
   filter: drop-shadow(0 -3px 6px rgba(0, 0, 0, .25));
 }
 
-/* a tree with presents on the left, a snowman and a tree on the right (only when there is room beside the cards) */
-html[data-theme="christmas"] body::before { content: "🎄🎁"; left: 3vw; bottom: 22px; font-size: 5.5rem; line-height: 1; }
-html[data-theme="christmas"]::after { content: "⛄🎄"; right: 3vw; bottom: 22px; font-size: 5.5rem; line-height: 1; }
-@media (max-width: 1100px) {
-  html[data-theme="christmas"] body::before, html[data-theme="christmas"]::after { display: none; }
-}
 
-
-/* Short screens (a 720p laptop, a small phone): the content comes first, so the decoration takes less room and the bottom row goes away */
+/* Short screens (a 720p laptop, a small phone): the content comes first, so the decoration takes less room */
 @media (max-height: 760px) {
   html[data-theme] .screen { padding-top: calc(var(--deco-top) + 2px); }
   html[data-theme] #answer.screen, html[data-theme] #priceGuess.screen, html[data-theme] #question.pic:not([hidden]) { padding-top: var(--deco-top); }
-  html[data-theme="school"] { --deco-bottom: 28px; }
-  html[data-theme="school"] body::after { display: none; }
 }
 
 

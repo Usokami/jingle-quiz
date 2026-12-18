@@ -74,14 +74,13 @@ The host home screen offers two games. Choosing one creates the game and opens i
 
 ## Themes
 Each screen family has its own look, switched on by the game the server reports (`setTheme()` in `public/js/common.js`, styles in `public/css/themes.css`):
-- **Choose a game** (the host home, also the password screen) – *Christmas*: a pine garland with twinkling coloured lights across the top, a snow bank along the bottom with trees, presents and a snowman beside the cards, and red and gold glows on deep green.
+- **Choose a game** (the host home, also the password screen) – *Christmas*: a pine garland with twinkling coloured lights across the top, a snow bank along the bottom, and red and gold glows on deep green.
 - **Quizmas** – *Christmas school*: a chalkboard in a wooden frame with a chalk tray, paper bunting, notebook-paper questions and a classroom wall clock for the timer.
 - **กาดม่วนก๊วนCS** – *Christmas market*: a warm night market with a striped stall awning and twinkling string lights, a wooden counter along the bottom and a Christmas-bauble timer.
 
 The host screen switches as soon as a game is created, and a phone as soon as it joins (so the phone's join form stays plain, because the
 PIN does not say which game it is). Choosing **← Back** in the lobby returns the host to the Christmas picker, where each card previews its game's theme.
-The themes are pure CSS (no extra image files, so they work offline); on short screens (under 760 px tall) the decoration takes less room (Quizmas drops its
-bottom row of school supplies) so the content keeps its space, the picker's side trees hide on screens under 1100 px wide, and `prefers-reduced-motion` stops the twinkling lights.
+The themes are pure CSS (no extra image files, so they work offline); on short screens (under 760 px tall) the decoration takes less room so the content keeps its space, and `prefers-reduced-motion` stops the twinkling lights.
 
 ## Auto skip
 When **every** player has answered, the host screen shows "Everyone answered! Results in 5…" and the results appear
