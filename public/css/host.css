@@ -19,6 +19,10 @@
 .qr-hint { margin: 0; font-size: .9rem; color: #777; }
 .qr-close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #ccc; background: #fff; color: #1a1a1a; font-size: 1.4rem; font-weight: 800; cursor: pointer; }
 .lobby-left { display: flex; align-items: center; gap: 12px; }
+/* Lobby: the game name sits in the middle of the screen (not just between the two buttons) and is twice the default heading size */
+#lobby .top { display: grid; grid-template-columns: 1fr auto 1fr; }
+#lobby .top > :last-child { justify-self: end; }
+#lobbyTitle { font-size: 3rem; line-height: 1.1; text-align: center; }
 .players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 1100px; }
 .player { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 1.2rem; cursor: pointer; }
 .player:hover { text-decoration: line-through; background: rgba(200,40,58,.4); }
