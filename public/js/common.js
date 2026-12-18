@@ -125,8 +125,8 @@ function createTimerController() {
 
 // ===== Themes =====
 // Each game has its own look (public/css/themes.css), picked from the game kind the server reports.
-// setTheme() with no argument (or an unknown game) goes back to the default look.
-const GAME_THEMES = { quiz: 'school', price: 'market' };
+// 'home' is the host's "choose a game" screen. setTheme() with no argument (or an unknown game) gives the plain default look.
+const GAME_THEMES = { quiz: 'school', price: 'market', home: 'christmas' };
 function setTheme(game) {
   const theme = GAME_THEMES[game];
   if (theme) document.documentElement.dataset.theme = theme;

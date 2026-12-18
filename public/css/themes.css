@@ -164,6 +164,63 @@ html[data-theme="school"] .circle {
 }
 
 
+/* ============ Choose a game (host home) — Christmas: a pine garland with lights, a snow bank, trees and presents ============ */
+html[data-theme="christmas"] {
+  --bg1: #0a2418; --bg2: #14502f;
+  --ink: #fffaf0; --muted: #d5ead9;
+  --red: #d7263d; --green: #1f8a4c; --gold: #f2b632; --blue: #2b78c9;
+  --card: rgba(255, 255, 255, .09); --line: rgba(255, 255, 255, .22);
+  --deco-top: 44px;
+}
+
+/* deep pine green with red and gold glows */
+html[data-theme="christmas"] body {
+  background:
+    radial-gradient(circle 140px at 6% 40%, rgba(215, 38, 61, .22), transparent 100%),
+    radial-gradient(circle 160px at 94% 30%, rgba(242, 182, 50, .18), transparent 100%),
+    radial-gradient(circle 110px at 20% 85%, rgba(242, 182, 50, .15), transparent 100%),
+    radial-gradient(circle 120px at 82% 80%, rgba(215, 38, 61, .18), transparent 100%),
+    radial-gradient(ellipse at top, var(--bg2), var(--bg1) 72%);
+  background-attachment: fixed;
+}
+html[data-theme="christmas"] .logo { text-shadow: 0 0 28px rgba(255, 190, 80, .35), 0 5px 0 rgba(0, 0, 0, .28); }
+
+/* pine garland along the top: bumpy green rope, red berries and coloured lights that twinkle */
+html[data-theme="christmas"]::before {
+  top: 0; left: 0; right: 0; height: 44px; z-index: 1;
+  background:
+    radial-gradient(circle at 14px 38px, #ffd45a 0 3px, rgba(255, 212, 90, .5) 4px, transparent 9px) 0 0 / 112px 44px repeat-x,
+    radial-gradient(circle at 42px 38px, #ff6b6b 0 3px, rgba(255, 107, 107, .5) 4px, transparent 9px) 0 0 / 112px 44px repeat-x,
+    radial-gradient(circle at 70px 38px, #8ad4ff 0 3px, rgba(138, 212, 255, .5) 4px, transparent 9px) 0 0 / 112px 44px repeat-x,
+    radial-gradient(circle at 98px 38px, #5ee08a 0 3px, rgba(94, 224, 138, .5) 4px, transparent 9px) 0 0 / 112px 44px repeat-x,
+    radial-gradient(circle at 20px 22px, #e5384a 0 3.5px, transparent 4px) 0 0 / 56px 44px repeat-x,
+    radial-gradient(circle at 46px 14px, #e5384a 0 3.5px, transparent 4px) 0 0 / 56px 44px repeat-x,
+    radial-gradient(circle at 14px 16px, #2a8a4a 0 14px, transparent 15px) 0 0 / 56px 44px repeat-x,
+    radial-gradient(circle at 42px 22px, #1d6b3a 0 13px, transparent 14px) 0 0 / 56px 44px repeat-x,
+    radial-gradient(circle at 28px 10px, #247a42 0 12px, transparent 13px) 0 0 / 56px 44px repeat-x,
+    linear-gradient(#1a5c33, #1a5c33) 0 0 / 100% 12px no-repeat;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .4));
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+
+/* snow bank along the bottom */
+html[data-theme="christmas"] body::after {
+  left: 0; right: 0; bottom: 0; height: 38px;
+  background:
+    radial-gradient(ellipse 40px 24px at 40px 100%, #fff 0 98%, transparent 100%) 0 0 / 120px 100% repeat-x,
+    radial-gradient(ellipse 25px 30px at 95px 100%, #eaf3ff 0 98%, transparent 100%) 0 0 / 120px 100% repeat-x,
+    linear-gradient(#fff, #fff) 0 100% / 100% 14px no-repeat;
+  filter: drop-shadow(0 -3px 6px rgba(0, 0, 0, .25));
+}
+
+/* a tree with presents on the left, a snowman and a tree on the right (only when there is room beside the cards) */
+html[data-theme="christmas"] body::before { content: "🎄🎁"; left: 3vw; bottom: 22px; font-size: 5.5rem; line-height: 1; }
+html[data-theme="christmas"]::after { content: "⛄🎄"; right: 3vw; bottom: 22px; font-size: 5.5rem; line-height: 1; }
+@media (max-width: 1100px) {
+  html[data-theme="christmas"] body::before, html[data-theme="christmas"]::after { display: none; }
+}
+
+
 /* Short screens (a 720p laptop, a small phone): the content comes first, so the decoration takes less room and the bottom row goes away */
 @media (max-height: 760px) {
   html[data-theme] .screen { padding-top: calc(var(--deco-top) + 2px); }
