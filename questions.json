@@ -116,7 +116,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-1.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "แม่มด"
       ],
       "time": 60
     },
@@ -125,7 +125,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-2.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "หน้ามืดตามัว"
       ],
       "time": 60
     },
@@ -170,7 +170,8 @@
       "type": "text",
       "image": "/img/quiz/davinci-7.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "ไข่เยี่ยวม้า",
+        "เยี่ยวม้า"
       ],
       "time": 60
     },
@@ -197,7 +198,10 @@
       "type": "text",
       "image": "/img/quiz/davinci-10.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "กาชาปอง",
+        "เกมกาชาปอง",
+        "เกมกาชา",
+        "กาชา"
       ],
       "time": 60
     }
