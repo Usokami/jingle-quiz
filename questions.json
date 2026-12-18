@@ -134,7 +134,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-3.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "วิ่งผลัด"
       ],
       "time": 60
     },
@@ -143,7 +143,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-4.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "เป็นเเฟนกัน"
       ],
       "time": 60
     },
@@ -152,7 +152,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-5.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "มึนงง"
       ],
       "time": 60
     },
@@ -161,7 +161,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-6.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "ยกย่อง"
       ],
       "time": 60
     },
@@ -170,8 +170,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-7.jpg",
       "answers": [
-        "ไข่เยี่ยวม้า",
-        "เยี่ยวม้า"
+        "ไข่เยี่ยวม้า"
       ],
       "time": 60
     },
@@ -180,7 +179,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-8.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "ออกพรรษา"
       ],
       "time": 60
     },
@@ -189,7 +188,7 @@
       "type": "text",
       "image": "/img/quiz/davinci-9.jpg",
       "answers": [
-        "คำตอบที่ถูกต้อง"
+        "ตอยตอย","ตอยๆ"
       ],
       "time": 60
     },
