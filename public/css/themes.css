@@ -1,0 +1,192 @@
+/* Per-game themes. common.js (setTheme) puts data-theme="market" | "school" on <html> once the server says which game is
+   running (quiz -> school, price -> market). Without it the pages keep the default look from style.css.
+
+   A theme = colour variables + a few decorations drawn with CSS only (no image files, so it works offline on a LAN):
+     html::before / html::after / body::before / body::after   fixed decorations that never take clicks
+   Everything stays out of the way of the content: screens get a little extra top padding (--deco-top). */
+
+:root {
+  /* Market stall awning: red and cream stripes with a scalloped edge (tile = 48px; used by the page and the host game card) */
+  --awning:
+    radial-gradient(circle at 12px 0, #d7263d 11.5px, transparent 12px) 0 17px / 48px 13px repeat-x,
+    radial-gradient(circle at 36px 0, #fff4de 11.5px, transparent 12px) 0 17px / 48px 13px repeat-x,
+    repeating-linear-gradient(90deg, #d7263d 0 24px, #fff4de 24px 48px) 0 0 / 100% 17px no-repeat;
+}
+
+html[data-theme]::before, html[data-theme]::after,
+html[data-theme] body::before, html[data-theme] body::after {
+  content: ""; position: fixed; pointer-events: none; z-index: 0;
+}
+html[data-theme] { --deco-top: 30px; }
+html[data-theme] .screen { padding-top: calc(var(--deco-top) + 10px); }
+/* screens that already use tighter padding of their own */
+html[data-theme] #answer.screen, html[data-theme] #priceGuess.screen { padding-top: calc(var(--deco-top) + 6px); }
+html[data-theme] #question.pic:not([hidden]) { padding-top: calc(var(--deco-top) + 4px); }
+
+@keyframes twinkle { from { opacity: 1; } to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { html[data-theme]::before { animation: none !important; } }
+
+
+/* ============ กาดม่วนก๊วนCS — Christmas market (a warm night market) ============ */
+html[data-theme="market"] {
+  --bg1: #1c0b1d; --bg2: #4a1830;
+  --ink: #fff4de; --muted: #f3d6b0;
+  --red: #d7263d; --green: #2f8f5b; --gold: #f2a20f; --blue: #3a7cc4;
+  --card: rgba(255, 226, 170, .10); --line: rgba(255, 214, 150, .32);
+}
+
+/* night sky with the glow of lanterns and stalls */
+html[data-theme="market"] body {
+  background:
+    radial-gradient(circle 90px at 8% 82%, rgba(255, 178, 64, .20), transparent 100%),
+    radial-gradient(circle 120px at 90% 70%, rgba(255, 120, 80, .16), transparent 100%),
+    radial-gradient(circle 70px at 70% 92%, rgba(255, 200, 90, .18), transparent 100%),
+    radial-gradient(circle 60px at 28% 60%, rgba(255, 200, 120, .10), transparent 100%),
+    radial-gradient(ellipse 120% 60% at 50% 110%, rgba(255, 150, 50, .30), transparent 70%),
+    radial-gradient(ellipse at top, var(--bg2), var(--bg1) 72%);
+  background-attachment: fixed;
+}
+
+/* stall awning along the top, with string lights hanging from its scalloped edge */
+html[data-theme="market"] body::before {
+  top: 0; left: 0; right: 0; height: 30px;
+  background: var(--awning);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .4));
+}
+html[data-theme="market"]::before {
+  top: 20px; left: 0; right: 0; height: 18px; z-index: 1;
+  background:
+    radial-gradient(circle at 12px 9px, #ffd45a 0 3px, rgba(255, 212, 90, .5) 4px, transparent 9px) 0 0 / 96px 18px repeat-x,
+    radial-gradient(circle at 36px 9px, #5ee08a 0 3px, rgba(94, 224, 138, .5) 4px, transparent 9px) 0 0 / 96px 18px repeat-x,
+    radial-gradient(circle at 60px 9px, #ff8a8a 0 3px, rgba(255, 138, 138, .5) 4px, transparent 9px) 0 0 / 96px 18px repeat-x,
+    radial-gradient(circle at 84px 9px, #8ad4ff 0 3px, rgba(138, 212, 255, .5) 4px, transparent 9px) 0 0 / 96px 18px repeat-x;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+
+/* wooden stall counter along the bottom, with goods on it */
+html[data-theme="market"] body::after {
+  left: 0; right: 0; bottom: 0; height: 28px; overflow: hidden; white-space: nowrap;
+  font-size: 1.15rem; line-height: 26px; letter-spacing: .8em; padding-left: .4em;
+  border-top: 2px solid #9a5a30;
+  background: repeating-linear-gradient(90deg, #6b3a1e 0 90px, #4f2a14 90px 92px);
+  content: "🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️ 🎄 🍪 ☕ 🧣 🎁 🏮 🍲 🕯️";
+}
+
+/* the player's name/score bar is a plank of the counter */
+html[data-theme="market"] .me { background: #4f2a14; border-top: 2px solid #9a5a30; }
+
+/* cream paper cards, like price labels; the question-style panels get a dashed coupon edge */
+html[data-theme="market"] :is(.row, .countdown-banner) { background: #fff6e4; }
+html[data-theme="market"] :is(.join-banner, .typed-answer) { background: #fff6e4; border: 3px dashed rgba(215, 38, 61, .55); }
+html[data-theme="market"] .price-item { border: 5px solid var(--red); }
+html[data-theme="market"] .price-actual { color: #ffc247; text-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+
+/* the countdown circle becomes a Christmas bauble */
+html[data-theme="market"] .circle {
+  position: relative;
+  background: radial-gradient(circle at 35% 30%, #ff7a8a, #d7263d 55%, #8f1226);
+}
+html[data-theme="market"] .circle::before {
+  content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 11px; border-radius: 3px 3px 0 0; background: #e0b04a;
+}
+
+
+/* ============ Quizmas — Christmas school (a chalkboard classroom) ============ */
+html[data-theme="school"] {
+  --bg1: #12302a; --bg2: #1d4a3d;
+  --ink: #f7f3e8; --muted: #cfe0d2;
+  --red: #d9473f; --green: #2f9e62; --gold: #e8a91f; --blue: #3d82d6;
+  --card: rgba(255, 255, 255, .07); --line: rgba(247, 243, 232, .28);
+}
+
+/* the chalkboard, with a few chalk smudges */
+html[data-theme="school"] body {
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 15%, rgba(255, 255, 255, .07), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 80% 70%, rgba(255, 255, 255, .05), transparent 70%),
+    radial-gradient(ellipse at top, var(--bg2), var(--bg1) 75%);
+  background-attachment: fixed;
+}
+
+/* wooden blackboard frame; the thick bottom edge is the chalk tray */
+html[data-theme="school"]::before {
+  inset: 0; z-index: 3;
+  border: 10px solid; border-bottom-width: 18px;
+  border-image: linear-gradient(180deg, #b27c40, #7a4d22) 1;
+  box-shadow: inset 0 0 0 3px rgba(60, 35, 12, .8), inset 0 0 28px rgba(0, 0, 0, .55);
+}
+
+/* room for the chalk tray row at the bottom (the market counter fits in the padding the host screens already have) */
+html[data-theme="school"] { --deco-bottom: 46px; }
+html[data-theme="school"] .screen,
+html[data-theme="school"] #answer.screen,
+html[data-theme="school"] #question.pic:not([hidden]) { padding-bottom: var(--deco-bottom); }
+/* the player's name/score bar sits inside the frame, above it */
+html[data-theme="school"] .me { left: 10px; right: 10px; bottom: 18px; z-index: 4; border-radius: 10px 10px 0 0; background: #0d2520; }
+
+/* paper bunting across the top */
+html[data-theme="school"] body::before {
+  top: 10px; left: 10px; right: 10px; height: 20px;
+  background:
+    linear-gradient(#cdbf9d, #cdbf9d) 0 0 / 100% 2px no-repeat,
+    conic-gradient(from -34deg at 20px 100%, #d9473f 0 68deg, transparent 68deg) 0 0 / 160px 20px repeat-x,
+    conic-gradient(from -34deg at 60px 100%, #f7f3e8 0 68deg, transparent 68deg) 0 0 / 160px 20px repeat-x,
+    conic-gradient(from -34deg at 100px 100%, #2f9e62 0 68deg, transparent 68deg) 0 0 / 160px 20px repeat-x,
+    conic-gradient(from -34deg at 140px 100%, #e8a91f 0 68deg, transparent 68deg) 0 0 / 160px 20px repeat-x;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4));
+}
+
+/* school things on the chalk tray */
+html[data-theme="school"] body::after {
+  left: 18px; right: 18px; bottom: 18px; height: 24px; overflow: hidden; white-space: nowrap;
+  font-size: 1.05rem; line-height: 24px; letter-spacing: .9em; opacity: .9;
+  content: "✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅 ✏️ 📚 🍎 🔔 📏 🎄 🎒 ⭐ ✂️ 🎅";
+}
+
+/* the question is written on notebook paper: ruled lines and a red margin */
+html[data-theme="school"] .qtext {
+  background:
+    linear-gradient(90deg, transparent 46px, rgba(217, 71, 63, .55) 46px 48px, transparent 48px),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(61, 130, 214, .28) 31px 33px),
+    #fffdf2;
+  padding-left: 66px;
+  border-radius: 6px 16px 16px 6px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .25);
+}
+html[data-theme="school"] :is(.row, .join-banner, .typed-answer, .countdown-banner) { background: #fffdf2; }
+html[data-theme="school"] .row { border-left: 6px solid #d9473f; }
+
+/* the countdown circle becomes a classroom wall clock */
+html[data-theme="school"] .circle {
+  background: #fffdf2; color: #1d2b25; border: 6px solid #d9473f;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .3), inset 0 0 0 3px #e8dfc6;
+}
+
+
+/* Short screens (a 720p laptop, a small phone): the content comes first, so the decoration takes less room and the bottom row goes away */
+@media (max-height: 760px) {
+  html[data-theme] .screen { padding-top: calc(var(--deco-top) + 2px); }
+  html[data-theme] #answer.screen, html[data-theme] #priceGuess.screen, html[data-theme] #question.pic:not([hidden]) { padding-top: var(--deco-top); }
+  html[data-theme="school"] { --deco-bottom: 28px; }
+  html[data-theme="school"] body::after { display: none; }
+}
+
+
+/* ============ Host home: each game card previews its own theme ============ */
+.gamecard.theme-card-school {
+  background: linear-gradient(#1d4a3d, #12302a);
+  border: 6px solid #9a6a35; border-radius: 10px;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, .45), 0 6px 0 rgba(0, 0, 0, .3);
+}
+.gamecard.theme-card-school::before { content: "✏️ 🎄 📚"; font-size: 1.8rem; letter-spacing: .3em; }
+
+.gamecard.theme-card-market {
+  position: relative; overflow: hidden; padding-top: 56px;
+  background: linear-gradient(#4a1830, #2a0f22);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .3);
+}
+.gamecard.theme-card-market::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 30px; background: var(--awning);
+}
+.gamecard.theme-card-school:is(:hover, :focus-visible), .gamecard.theme-card-market:is(:hover, :focus-visible) { border-color: var(--gold); }

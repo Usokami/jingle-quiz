@@ -115,6 +115,7 @@ $('#lobbyBack').onclick = () => {
   if (waiting && !confirm(`Close this game? ${waiting} player${waiting === 1 ? '' : 's'} will be sent home.`)) return;
   sendToServer({ t: 'cancel' });
   sessionStorage.removeItem(HOST_SESSION_KEY);
+  setTheme();
   show('home');
 };
 $('#newBtn').onclick = () => { sessionStorage.removeItem(HOST_SESSION_KEY); location.reload(); };
@@ -223,9 +224,11 @@ const messageHandlers = {
       sessionStorage.removeItem(HOST_PASSWORD_KEY);
       $('#homeErr').textContent = m.msg;
       lockHome();
+      setTheme();
       return show('home');
     }
     $('#homeErr').textContent = m.msg;                // e.g. a mistake in questions.json
+    setTheme();
     show('home');
   },
 
@@ -234,7 +237,7 @@ const messageHandlers = {
     unlockHome();
   },
 
-  gone() { sessionStorage.removeItem(HOST_SESSION_KEY); show('home'); },
+  gone() { sessionStorage.removeItem(HOST_SESSION_KEY); setTheme(); show('home'); },
 
   created(m) {
     sessionStorage.setItem(HOST_SESSION_KEY, JSON.stringify({ pin: m.pin, key: m.key }));
@@ -245,6 +248,7 @@ const messageHandlers = {
     $('#pin').textContent = m.pin;
     $('#qPin').textContent = m.pin;
     $('#lobbyTitle').textContent = m.title;
+    setTheme(m.game);                                // each game has its own look (themes.css)
     show('lobby');
   },
 

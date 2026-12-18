@@ -52,13 +52,14 @@ games/               one file per game
   price.js             กาดม่วนก๊วนCS (settings in price.json, items in prices.json)
 public/              browser side
   index.html, host.html, play.html
-  css/                 style.css (shared), host.css, play.css
+  css/                 style.css (shared), host.css, play.css, themes.css (one look per game)
   js/                  common.js (shared helpers), host.js, play.js,
                        price-host.js, price-player.js (กาดม่วนก๊วนCS's screens, self-contained)
   img/price/           กาดม่วนก๊วนCS pictures (1-25.jpg, used by prices.json) and the old sample SVG drawings (unused)
 ```
 To add a game: write `games/<name>.js`, register it in `games/index.js`, and add a `<name>-host.js` / `<name>-player.js`
 pair that calls `registerGame()` (copy the price ones), then load them from `host.html` / `play.html`.
+Optionally give it a look: add its `kind` to `GAME_THEMES` in `public/js/common.js` and a `html[data-theme="…"]` block to `themes.css`.
 
 ## Games
 The host home screen offers two games. Choosing one creates the game and opens its lobby at once (same PIN, lobby and podium):
@@ -70,6 +71,16 @@ The host home screen offers two games. Choosing one creates the game and opens i
   also earn up to +100 for answering quickly. The actual price is never sent to phones before the reveal.
   Settings (title, currency, rounds, bonus) are in `price.json`; the items are in `prices.json`
   (`{ "name", "imageUrl", "actualPrice", "time"? }` — `imageUrl` is a `/img/...` file in `public/img/` or an https address).
+
+## Themes
+Each game has its own look, switched on by the game the server reports (`setTheme()` in `public/js/common.js`, styles in `public/css/themes.css`):
+- **Quizmas** – *Christmas school*: a chalkboard in a wooden frame with a chalk tray, paper bunting, notebook-paper questions and a classroom wall clock for the timer.
+- **กาดม่วนก๊วนCS** – *Christmas market*: a warm night market with a striped stall awning and twinkling string lights, a wooden counter along the bottom and a Christmas-bauble timer.
+
+The host screen switches as soon as a game is created, and a phone as soon as it joins (so the join form itself stays neutral, because the
+PIN does not say which game it is). Choosing **← Back** in the lobby returns the host to the neutral picker, where each card previews its theme.
+The themes are pure CSS (no extra image files, so they work offline); on short screens (under 760 px tall) the decoration takes less room (Quizmas drops its
+bottom row of school supplies) so the content keeps its space, and `prefers-reduced-motion` stops the twinkling lights.
 
 ## Auto skip
 When **every** player has answered, the host screen shows "Everyone answered! Results in 5…" and the results appear

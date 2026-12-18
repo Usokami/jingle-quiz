@@ -1,6 +1,6 @@
 // Shared client helpers for Jingle Quiz. Loaded first by every page.
 //
-// Sections: constants · game-module registry · DOM helpers · network · timers · snowfall
+// Sections: constants · game-module registry · DOM helpers · network · timers · themes · snowfall
 
 // ===== Constants =====
 const SYMBOLS = ['▲', '◆', '●', '■'];   // answer shapes, matching the colour classes .c0–.c3
@@ -121,6 +121,16 @@ function createTimerController() {
       } else onOpen();
     },
   };
+}
+
+// ===== Themes =====
+// Each game has its own look (public/css/themes.css), picked from the game kind the server reports.
+// setTheme() with no argument (or an unknown game) goes back to the default look.
+const GAME_THEMES = { quiz: 'school', price: 'market' };
+function setTheme(game) {
+  const theme = GAME_THEMES[game];
+  if (theme) document.documentElement.dataset.theme = theme;
+  else delete document.documentElement.dataset.theme;
 }
 
 // ===== Snowfall (decoration) =====

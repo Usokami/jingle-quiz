@@ -59,6 +59,7 @@ const messageHandlers = {
     history.replaceState(null, '', '/play?pin=' + m.pin);
     $('#me').hidden = false;
     $('#meName').textContent = m.name;
+    setTheme(m.game);                                // each game has its own look (themes.css)
     show('lobby');
   },
 
@@ -107,6 +108,7 @@ const messageHandlers = {
 function leaveGame(finalScreenId) {
   connection.stop();
   clearSession(pin);
+  setTheme();
   $('#me').hidden = true;
   show(finalScreenId);
 }
