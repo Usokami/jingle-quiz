@@ -27,6 +27,8 @@
 #question .top > :first-child, #reveal .top > :first-child, #priceRound .top > :first-child, #priceReveal .top > :first-child { justify-self: start; }
 #question .top > :last-child, #reveal .top > :last-child, #priceRound .top > :last-child, #priceReveal .top > :last-child { justify-self: end; }
 .top-info { display: flex; align-items: center; gap: 10px; }
+/* The question / round number: a big gold badge that reads from the back of the room */
+.round-badge { background: var(--gold); color: #3a2400; border-color: transparent; font-size: clamp(1.5rem, 3.6vh, 2.6rem); font-weight: 900; line-height: 1.2; padding: 4px 28px; box-shadow: 0 4px 0 rgba(0, 0, 0, .25); }
 #lobbyTitle { font-size: 3rem; line-height: 1.1; text-align: center; }
 .players { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 1100px; }
 .player { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 1.2rem; cursor: pointer; }

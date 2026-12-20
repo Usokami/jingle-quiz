@@ -21,11 +21,25 @@
     .price-closest .row { animation-delay: 0s; }
     .price-closest-box { min-width: min(340px, 100%); }
     #priceReveal .price-item { padding: 12px 18px 10px; }
-    #priceReveal .price-item img { width: min(30vh, 60vw); height: min(20vh, 40vw); }
+    #priceReveal .price-item img { width: var(--price-pic); height: var(--price-pic); }
     #priceReveal .price-item h2 { font-size: clamp(1.2rem, 2.4vw, 1.9rem); }
     #priceReveal .price-actual { font-size: clamp(2.6rem, 7vw, 5rem); }
     #priceReveal .chart-bar { height: clamp(50px, 12vh, 150px); }
     #priceReveal .chart-tile { min-height: 64px; }
+    /* Round and reveal share one layout so the picture stays put: picture in the middle of the screen,
+       timer / actual price on its left, guess count / closest guesses on its right. --price-pic is the picture's side. */
+    #priceRound, #priceReveal { --price-pic: clamp(240px, min(100vh - 340px, 44vw), 860px); }
+    #priceReveal { --price-pic: clamp(160px, min(100vh - 640px, 30vw), 520px); }
+    #priceRound .price-stage, #priceReveal .price-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px; align-items: center; width: min(1500px, 100%); }
+    #priceRound .price-item img { width: var(--price-pic); height: var(--price-pic); }
+    #priceRound .price-item h2 { font-size: clamp(1.6rem, 3.4vh, 2.8rem); }
+    #priceReveal .price-closest-box { min-width: 0; }
+    @media (max-width: 900px) {
+      #priceRound, #priceReveal { --price-pic: clamp(200px, 70vw, 420px); }
+      #priceRound .price-stage, #priceReveal .price-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+      #priceRound .price-item, #priceReveal .price-item { order: -1; }
+      #priceReveal .price-closest-box { min-width: min(340px, 100%); }
+    }
     .price-closest-box .row { padding: 8px 16px; font-size: 1.15rem; border-radius: 10px; }
     .price-closest-box .row .pts { font-size: .85rem; margin-left: 6px; }
   `));
@@ -40,15 +54,17 @@
     <section class="screen" id="priceRound" hidden>
       <div class="top wide">
         <button class="btn danger" id="priceEnd">End game</button>
-        <span class="top-info"><span class="pill">PIN <span id="pricePin"></span></span><span class="pill" id="priceNum"></span></span>
+        <span class="top-info"><span class="pill">PIN <span id="pricePin"></span></span><span class="pill round-badge" id="priceNum"></span></span>
         <button class="btn ghost" id="priceSkip">Skip</button>
       </div>
       <div class="timerbar wide"><div id="priceBar"></div></div>
       <div class="price-stage wide">
-        <div class="price-item pop"><img id="priceImg" alt=""><h2 id="priceName"></h2></div>
         <div class="price-side">
           <div class="big" id="priceReady" style="font-size:6rem"></div>
           <div class="circle" id="priceTime" hidden></div>
+        </div>
+        <div class="price-item pop"><img id="priceImg" alt=""><h2 id="priceName"></h2></div>
+        <div class="price-side">
           <div class="count"><b id="priceAnswers">0</b>guesses</div>
         </div>
       </div>
@@ -57,16 +73,16 @@
     <section class="screen" id="priceReveal" hidden>
       <div class="top wide">
         <button class="btn danger" id="priceRevealEnd">End game</button>
-        <span class="pill" id="priceRevealNum"></span>
+        <span class="pill round-badge" id="priceRevealNum"></span>
         <button class="btn green" id="priceRevealNext">Next</button>
       </div>
       <div class="price-stage wide">
-        <div class="price-item"><img id="priceRevealImg" alt=""><h2 id="priceRevealName"></h2></div>
         <div class="price-side">
           <small>Actual price</small>
           <div class="price-actual pop" id="priceActual"></div>
           <small id="priceGuessedCount"></small>
         </div>
+        <div class="price-item"><img id="priceRevealImg" alt=""><h2 id="priceRevealName"></h2></div>
         <div class="price-closest-box">
           <p class="price-closest-title" id="priceClosestTitle">Closest guesses</p>
           <div class="rows price-closest" id="priceClosest"></div>
