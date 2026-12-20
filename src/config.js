@@ -35,10 +35,28 @@ module.exports = {
   // ----- Players -----
   MAX_PLAYERS: 300,
   MAX_NICKNAME_LENGTH: 20,
+  // Cap on players one IP address may seat in a game (stops one person playing with several accounts). 0 = no cap.
+  // Off by default because a venue's Wi-Fi may put every phone behind ONE public address; on a LAN every phone has
+  // its own address, so e.g. MAX_PLAYERS_PER_IP=2 is safe there.
+  MAX_PLAYERS_PER_IP: Math.max(0, Math.floor(Number(process.env.MAX_PLAYERS_PER_IP)) || 0),
+
+  // ----- Abuse protection -----
+  SOCKET_MESSAGES_PER_SECOND: 40,    // sustained rate one connection may send; a phone sends a message or two per round
+  SOCKET_MESSAGE_BURST: 80,          // ... with this much headroom for short bursts. Beyond it the connection is dropped.
+  HEARTBEAT_INTERVAL_MS: 20e3,       // ping every client; one that never answers is dropped (a dead phone stops counting as "connected")
+  // Guessing PINs: an IP that tries this many DIFFERENT wrong PINs within the window is locked out for the rest of it.
+  // (Counting different PINs, not attempts, means 300 phones reconnecting to one finished game are not locked out.)
+  JOIN_MAX_DISTINCT_WRONG_PINS: 20,
+  JOIN_WINDOW_MS: 60e3,
+  MAX_GAMES: 200,                    // live games on the server
+  MAX_UNFINISHED_GAMES_PER_IP: 5,    // games one IP may have created and not yet finished
+  HOST_UPDATE_INTERVAL_MS: 120,      // live counters on the host screen (lobby list, "n/total answered") change at most this often
 
   // ----- Abandoned-game cleanup -----
   SWEEP_INTERVAL_MS: 60e3,
   HOSTLESS_GAME_TTL_MS: 30 * 60e3,   // no host connected for this long
+  EMPTY_LOBBY_TTL_MS: 2 * 60e3,      // host left a lobby nobody had joined
+  FINISHED_GAME_TTL_MS: 30 * 60e3,   // podium shown, then no activity for this long
   IDLE_GAME_TTL_MS: 6 * 3600e3,      // no activity at all for this long
 
   // ----- HTTP -----

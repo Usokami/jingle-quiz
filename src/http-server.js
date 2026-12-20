@@ -1,12 +1,11 @@
 'use strict';
 // HTTP layer: static files from /public, page shortcuts (/host, /play) and a few small API endpoints (JSON, plus the join QR code).
 const http = require('http');
-const fs = require('fs');
-const path = require('path');
-const { PORT, PUBLIC_DIR, PAGE_ROUTES, MIME_TYPES } = require('./config');
+const { PORT, PAGE_ROUTES, MIME_TYPES } = require('./config');
 const { lanAddresses } = require('./network');
 const { isPasswordRequired } = require('./host-auth');
 const { joinQrSvg } = require('./qr');
+const { serveStaticFile } = require('./static-files');
 
 const API_ROUTES = {
   '/api/info': () => ({ port: PORT, lan: lanAddresses() }),
@@ -30,26 +29,26 @@ function respondWithQr(res, query) {
   res.end(svg);
 }
 
-function serveStaticFile(res, urlPath) {
-  let file;
-  try { file = path.join(PUBLIC_DIR, path.normalize(decodeURIComponent(urlPath))); }
-  catch { return respondWithText(res, 400, 'Bad request'); }
-  if (!file.startsWith(PUBLIC_DIR + path.sep)) return respondWithText(res, 404, 'Not found');   // path traversal guard
-
-  fs.readFile(file, (err, data) => {
-    if (err) return respondWithText(res, 404, 'Not found');
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[path.extname(file)] || 'application/octet-stream' });
-    res.end(data);
-  });
+function handleRequest(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD' });
+    return res.end();
+  }
+  const [urlPath, query = ''] = req.url.split('?');
+  if (urlPath === '/api/qr') return respondWithQr(res, query);
+  const api = Object.hasOwn(API_ROUTES, urlPath) && API_ROUTES[urlPath];
+  if (api) return respondWithJson(res, api());
+  serveStaticFile(req, res, PAGE_ROUTES[urlPath] || urlPath);
 }
 
 function createHttpServer() {
   return http.createServer((req, res) => {
-    const [urlPath, query = ''] = req.url.split('?');
-    if (urlPath === '/api/qr') return respondWithQr(res, query);
-    const api = Object.hasOwn(API_ROUTES, urlPath) && API_ROUTES[urlPath];
-    if (api) return respondWithJson(res, api());
-    serveStaticFile(res, PAGE_ROUTES[urlPath] || urlPath);
+    try { handleRequest(req, res); }
+    catch (error) {                           // one bad request must never take down every live game
+      console.error('HTTP request failed:', req.method, req.url, error.message);
+      if (!res.headersSent) respondWithText(res, 500, 'Server error');
+      else res.end();
+    }
   });
 }
 

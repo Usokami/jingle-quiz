@@ -72,9 +72,9 @@ class RoundGame extends Room {
     player.answerDelayMs = now - this.answersOpenAt;
     this.toPlayer(player, this.acceptedMsg(player));
 
-    const count = this.answerCountMsg();
-    this.toHost(count);
-    if (count.n >= count.total) this.everyoneAnswered();
+    this.sendAnswerCount();
+    const { n, total } = this.answerCountMsg();
+    if (n >= total) this.everyoneAnswered();
   }
 
   // ----- Auto skip: everyone answered, so count down on the host screen and reveal by itself -----
@@ -115,9 +115,9 @@ class RoundGame extends Room {
   rosterChanged() {
     super.rosterChanged();
     if (this.state !== 'question') return;
-    const count = this.answerCountMsg();
-    this.toHost(count);
-    if (count.n < count.total) this.cancelAutoSkip();
+    this.sendAnswerCount();
+    const { n, total } = this.answerCountMsg();
+    if (n < total) this.cancelAutoSkip();
   }
 
   // ----- Reveal / scoreboard -----
@@ -155,10 +155,18 @@ class RoundGame extends Room {
     };
   }
 
+  // How many connected players have answered, counted in one pass (this runs for every answer: up to 300 a second).
   answerCountMsg() {
-    const connected = this.connected();
-    return { t: 'answerCount', n: connected.filter(p => p.answer !== null).length, total: connected.length };
+    let n = 0, total = 0;
+    for (const player of this.players.values()) {
+      if (!player.ws) continue;
+      total++;
+      if (player.answer !== null) n++;
+    }
+    return { t: 'answerCount', n, total };
   }
+
+  sendAnswerCount() { this.throttledToHost('answerCount', () => this.answerCountMsg()); }
 
   // ----- Reconnect state -----
   createdExtras() { return { total: this.totalRounds }; }

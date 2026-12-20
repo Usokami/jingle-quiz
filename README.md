@@ -40,8 +40,10 @@ keep it to a single instance.
 server.js            entry point (wires HTTP + WebSocket, starts listening)
 src/                 shared infrastructure
   config.js            every tunable constant (ports, limits, timeouts, MIME types)
-  http-server.js       static files, /host and /play shortcuts, /api/info, /api/price, /api/qr
-  connection.js        WebSocket message routing (host vs player)
+  http-server.js       /host and /play shortcuts, /api/info, /api/price, /api/qr; hands files to static-files.js
+  static-files.js      files from public/: in-memory cache, ETag/304, gzip, path-traversal guard
+  connection.js        WebSocket message routing (host vs player), flood limit, heartbeat
+  rate-limit.js        token bucket (message flood) and the wrong-PIN limiter
   room.js              base class: PIN, host, players, lobby, reconnect, podium
   registry.js          live games by PIN, PIN generation, cleanup of abandoned games
   quiz-data.js         loading + validating quizzes
@@ -71,6 +73,36 @@ The host home screen offers two games. Choosing one creates the game and opens i
   also earn up to +100 for answering quickly. The actual price is never sent to phones before the reveal.
   Settings (title, currency, rounds, bonus) are in `price.json`; the items are in `prices.json`
   (`{ "name", "imageUrl", "actualPrice", "time"? }` — `imageUrl` is a `/img/...` file in `public/img/` or an https address).
+
+## Fair play and protection
+What the server does so one person cannot spoil a game for everyone (all of it is automatic; nothing to set up):
+- **Answers stay on the server.** The correct choice, the accepted typed spellings and the real price are only sent at the
+  reveal. Every answer is timed by the server's clock, a player can answer once, and one before the question opens or after
+  the timer is refused, so a modified page or a script cannot gain anything.
+- **One seat per connection.** A phone that already has a seat cannot take another, and cannot create or resume a game.
+  A player who drops and reconnects gets the same seat back (same score, same answer).
+- **Nicknames** lose invisible and direction-changing characters (zero-width spaces, right-to-left overrides, control
+  codes), so `Bo<zero-width>b` counts as `Bob` and nobody can flip the text on the projector.
+- **Guessing PINs does not work.** An IP that tries 20 *different* wrong PINs within a minute is locked out for the rest of
+  the minute. (Many phones reconnecting to the same finished game count as one wrong PIN, so a venue is never locked out by that.)
+- **Floods are cut off.** A connection that sends more than ~40 messages a second (a phone sends one or two per round) is dropped,
+  and a malformed or oversized message can no longer crash the server.
+- **Limits on games.** At most 5 unfinished games per IP and 200 in all. Finished games are cleared 30 minutes after the podium,
+  and a lobby the host left with nobody in it after 2 minutes.
+- **Dead phones stop counting.** The server pings every connection every 20 seconds and drops one that never answers, so a
+  phone that lost signal no longer holds up "Everyone answered!" or shows as online.
+- **One player, one account (optional).** `MAX_PLAYERS_PER_IP=2 npm start` lets each IP address seat at most 2 players. It is off
+  by default because a venue's Wi-Fi can put every phone behind a single public address; on a LAN each phone has its own address,
+  so it is safe there.
+
+What no server can stop: a player googling the answer on another tab, or friends telling each other the answer. Short timers
+and questions a search engine cannot answer (a picture, a joke, something about the room) are the practical defences.
+
+## Speed
+Pages, scripts and styles are kept in memory, gzipped once, and sent with an ETag, so a phone that reloads or reconnects
+re-downloads nothing (a tiny "304 Not Modified"); pictures are cached for 10 minutes. Files are re-read when they change on disk,
+so editing a page and refreshing still works. The host screen's lobby list and "n/total answered" counter update at most about
+8 times a second however many phones join or answer at once (with 300 phones that is about 3 lobby updates instead of 300).
 
 ## Themes
 Each screen family has its own look, switched on by the game the server reports (`setTheme()` in `public/js/common.js`, styles in `public/css/themes.css`):
