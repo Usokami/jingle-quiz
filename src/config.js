@@ -60,6 +60,15 @@ module.exports = {
   IDLE_GAME_TTL_MS: 6 * 3600e3,      // no activity at all for this long
 
   // ----- HTTP -----
+  // A client that is slow to send its request (slowloris: hundreds of half-open connections held open on purpose) is cut off.
+  HTTP_HEADERS_TIMEOUT_MS: 15e3,     // time allowed to send the request headers
+  HTTP_REQUEST_TIMEOUT_MS: 30e3,     // time allowed to send the whole request
+  HTTP_CONNECTION_CHECK_MS: 5e3,     // how often the server looks for connections past those limits (Node's default is 30 s)
+  // The join QR code (/api/qr) is only ever requested by the host page, about once per game, so it can be limited hard
+  // without touching players: recently built QR codes are kept, and building new ones is limited per IP.
+  QR_CACHE_ENTRIES: 100,
+  QR_BURST: 10,
+  QR_BUILDS_PER_SECOND: 2,
   PAGE_ROUTES: { '/': '/index.html', '/host': '/host.html', '/play': '/play.html' },
   MIME_TYPES: {
     '.html': 'text/html; charset=utf-8',

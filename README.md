@@ -47,7 +47,9 @@ src/                 shared infrastructure
   room.js              base class: PIN, host, players, lobby, reconnect, podium
   registry.js          live games by PIN, PIN generation, cleanup of abandoned games
   quiz-data.js         loading + validating quizzes
+  qr.js                the join QR code (cached, limited per IP)
   messaging.js, network.js
+tests/               security + load tests (npm test, npm run test:flood, npm run test:load); see "Security tests"
 games/               one file per game
   index.js             the list of games
   quiz.js              Quizmas
@@ -87,6 +89,11 @@ What the server does so one person cannot spoil a game for everyone (all of it i
   the minute. (Many phones reconnecting to the same finished game count as one wrong PIN, so a venue is never locked out by that.)
 - **Floods are cut off.** A connection that sends more than ~40 messages a second (a phone sends one or two per round) is dropped,
   and a malformed or oversized message can no longer crash the server.
+- **Slow or oversized requests are cut off.** A client gets 15 seconds to send its request headers and 30 for the whole request
+  (slowloris: hundreds of half-open connections held open on purpose), oversized URLs / headers get a 431, and a request that
+  claims a huge body gets its connection closed.
+- **The QR code endpoint is protected.** Building a QR costs 1-3 ms of the one thread that runs every game, so recently built
+  codes are cached and each IP may build only a few new ones per second (only the host page ever asks, about once per game).
 - **Limits on games.** At most 5 unfinished games per IP and 200 in all. Finished games are cleared 30 minutes after the podium,
   and a lobby the host left with nobody in it after 2 minutes.
 - **Dead phones stop counting.** The server pings every connection every 20 seconds and drops one that never answers, so a
@@ -97,6 +104,31 @@ What the server does so one person cannot spoil a game for everyone (all of it i
 
 What no server can stop: a player googling the answer on another tab, or friends telling each other the answer. Short timers
 and questions a search engine cannot answer (a picture, a joke, something about the room) are the practical defences.
+
+Limits are per IP address. On a venue's shared Wi-Fi every phone can look like one address, so someone *on that network* can
+still use up that address's allowance (for example, trying 20 wrong PINs stops everyone behind the same address from joining for
+a minute). Players already seated are not affected, and the host can kick anyone from the lobby.
+
+## Security tests
+No extra packages: they use Node's built-in test runner. Every test starts its own server on `127.0.0.1` and attacks that one;
+there is deliberately no way to aim them at another address (do not point load tools at the deployed site).
+```bash
+npm test                 # ~45 s  brute force + abuse + "normal play still works" (32 tests)
+npm run test:flood       # ~20 s  "ยิงเว็บ": request floods, slowloris, oversize requests, 2000 idle sockets, 300 players under attack
+npm run test:load        # numbers only: 300 phones open the page, join and answer (CPU, memory, messages the host receives)
+FLOOD_SCALE=0.3 npm run test:flood    # lighter (3 = heavier); socket counts are also kept under `ulimit -n`
+```
+- **Brute force:** the host password locks an IP after 5 wrong tries a minute (even the right password is refused while locked,
+  and a forged `X-Forwarded-For` cannot dodge it); 20 different wrong PINs lock joining; random host keys never resume a game.
+- **Flooding:** 20,000 mixed requests at concurrency 200, 3,000 different QR texts, 1,500 half-open connections, a 64 KB URL,
+  10,000 headers, a "1 GB" POST, 2,000 idle WebSockets — the server must stay up, keep answering real requests quickly
+  (the tests print the measured latency, CPU and memory) and cut the abusers off.
+- **A test is only useful if it fails when it should.** `TEST_ROOT=<folder> npm test` runs the same tests against another copy of
+  the project (e.g. an older commit extracted with `git archive`); against the code from before this hardening 14 of the 32
+  security tests and 4 of the 7 flood tests fail.
+
+What these tests cannot cover: a flood big enough to fill the network link. No application can stop that; the proxy / CDN in front
+of the site (Render, Cloudflare) has to.
 
 ## Speed
 Pages, scripts and styles are kept in memory, gzipped once, and sent with an ETag, so a phone that reloads or reconnects

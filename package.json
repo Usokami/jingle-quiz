@@ -4,7 +4,10 @@
   "description": "Live multiplayer Christmas quiz game: host on a big screen, players join with a PIN on their phones.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test tests/security.test.js",
+    "test:flood": "node --test tests/flood.test.js",
+    "test:load": "node tests/load.js"
   },
   "dependencies": {
     "qrcode-generator": "^2.0.4",
