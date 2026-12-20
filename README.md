@@ -1,4 +1,4 @@
-# Jingle Quiz 🎄
+# computerScience-event 🎄
 
 A live multiplayer quiz for the Christmas event. Show the host screen on a projector; players join on their phones with a PIN.
 

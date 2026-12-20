@@ -1,4 +1,4 @@
-// Shared client helpers for Jingle Quiz. Loaded first by every page.
+// Shared client helpers for computerScience-event. Loaded first by every page.
 //
 // Sections: constants · game-module registry · DOM helpers · network · timers · themes · snowfall
 

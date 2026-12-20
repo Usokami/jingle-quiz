@@ -1,5 +1,5 @@
 'use strict';
-// Jingle Quiz — entry point. A live multiplayer game server: static pages + WebSocket game logic.
+// computerScience-event — entry point. A live multiplayer game server: static pages + WebSocket game logic.
 //
 //   src/       shared infrastructure (config, HTTP, WebSocket routing, rooms, registry)
 //   games/     the playable games (quiz, price) — one file each, listed in games/index.js
@@ -12,7 +12,7 @@ const { startSweeper } = require('./src/registry');
 const { isPasswordRequired } = require('./src/host-auth');
 
 function printStartupBanner() {
-  console.log(`\n🎄 Jingle Quiz running`);
+  console.log(`\n🎄 computerScience-event running`);
   console.log(`   Host:    http://localhost:${PORT}/host`);
   for (const ip of lanAddresses()) console.log(`   Players: http://${ip}:${PORT}`);
   console.log(isPasswordRequired()

@@ -1,5 +1,5 @@
 ============================================================
- Jingle Quiz — สรุปวิธีเล่น วิธีชนะ และการดูผู้ชนะ 3 อันดับแรก
+ computerScience-event — สรุปวิธีเล่น วิธีชนะ และการดูผู้ชนะ 3 อันดับแรก
  (ภาษาไทย — คำแปลภาษาอังกฤษอยู่ด้านล่างของไฟล์)
 ============================================================
 
@@ -189,7 +189,7 @@ Notes
 
 1) ข้อมูลสรุปของเกม
 ------------------------------------------------------------
-- ชื่อระบบ: Jingle Quiz (เว็บเกมตอบคำถามสดผ่านมือถือ ไม่ต้องติดตั้งแอป)
+- ชื่อระบบ: computerScience-event (เว็บเกมตอบคำถามสดผ่านมือถือ ไม่ต้องติดตั้งแอป)
 - เกมที่มี 2 เกม:
     Quizmas   20 ข้อ
         ข้อ 1-10   ปรนัย 4 ตัวเลือก โจทย์ตรรกะ/ปริศนาภาษาไทยแบบยาก (30 วินาที/ข้อ)
@@ -286,7 +286,7 @@ Notes
 ============================================================
 
 1) Game summary
-- System: Jingle Quiz, a live quiz played on phones in the browser (no app to install).
+- System: computerScience-event, a live quiz played on phones in the browser (no app to install).
 - Two games:
     Quizmas   20 questions
         1-10    multiple choice, hard Thai logic puzzles / riddles (30 s each)
