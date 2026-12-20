@@ -265,6 +265,7 @@ const messageHandlers = {
 
   question(m) {
     timers.stop();
+    $('#qNum').textContent = 'Question ' + (m.index + 1);
     $('#qText').textContent = m.text;
     setPicture($('#qImage'), m.image);
     $('#question').classList.toggle('pic', !!m.image);   // picture questions get the big-picture layout (host.css)
@@ -292,6 +293,7 @@ const messageHandlers = {
 
   reveal(m) {
     timers.stop();
+    $('#rNum').textContent = 'Question ' + (m.index + 1);
     $('#rText').textContent = m.text;
     setPicture($('#rImage'), m.image);
 

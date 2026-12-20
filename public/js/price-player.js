@@ -24,14 +24,13 @@
 
   document.body.insertAdjacentHTML('beforeend', `
     <section class="screen" id="priceReady" hidden>
-      <p class="sub" id="priceReadyNum"></p>
       <img class="price-photo" id="priceReadyImg" alt="">
       <h2 id="priceReadyName"></h2>
       <p class="big pop" id="priceCount"></p>
     </section>
 
     <section class="screen" id="priceGuess" hidden>
-      <div class="bar"><span id="priceGuessNum"></span><span class="pill" id="priceTimeLeft"></span></div>
+      <div class="bar"><span class="pill" id="priceTimeLeft"></span></div>
       <div class="timerbar"><div id="priceGuessBar"></div></div>
       <img class="price-photo" id="priceGuessImg" alt="">
       <h2 id="priceGuessName"></h2>
@@ -93,10 +92,8 @@
   // ----- Screens -----
   function showRound(m) {
     timers.stop();
-    const label = `${m.index + 1} / ${m.total}`;
 
     const openGuessing = () => {
-      $('#priceGuessNum').textContent = label;
       $('#priceGuessName').textContent = m.name;
       setPicture($('#priceGuessImg'), m.imageUrl);
       $('#priceCurrency').textContent = m.currency;
@@ -108,7 +105,6 @@
     };
 
     if (m.readyMs > 0) {
-      $('#priceReadyNum').textContent = 'Round ' + label;
       $('#priceReadyName').textContent = m.name;
       setPicture($('#priceReadyImg'), m.imageUrl);
       show('priceReady');

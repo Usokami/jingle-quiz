@@ -40,7 +40,7 @@
     <section class="screen" id="priceRound" hidden>
       <div class="top wide">
         <button class="btn danger" id="priceEnd">End game</button>
-        <span class="pill">PIN <span id="pricePin"></span></span>
+        <span class="top-info"><span class="pill">PIN <span id="pricePin"></span></span><span class="pill" id="priceNum"></span></span>
         <button class="btn ghost" id="priceSkip">Skip</button>
       </div>
       <div class="timerbar wide"><div id="priceBar"></div></div>
@@ -57,6 +57,7 @@
     <section class="screen" id="priceReveal" hidden>
       <div class="top wide">
         <button class="btn danger" id="priceRevealEnd">End game</button>
+        <span class="pill" id="priceRevealNum"></span>
         <button class="btn green" id="priceRevealNext">Next</button>
       </div>
       <div class="price-stage wide">
@@ -85,6 +86,7 @@
   // ----- Live screens -----
   function showRound(m) {
     timers.stop();
+    $('#priceNum').textContent = 'Round ' + (m.index + 1);
     $('#priceName').textContent = m.name;
     setPicture($('#priceImg'), m.imageUrl);
     $('#priceAnswers').textContent = '0';
@@ -102,6 +104,7 @@
 
   function showReveal(m) {
     timers.stop();
+    $('#priceRevealNum').textContent = 'Round ' + (m.index + 1);
     $('#priceRevealName').textContent = m.name;
     setPicture($('#priceRevealImg'), m.imageUrl);
     $('#priceActual').textContent = formatPrice(m.currency, m.actualPrice);

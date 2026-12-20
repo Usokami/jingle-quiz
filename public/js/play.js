@@ -131,10 +131,8 @@ $('#ansTextForm').addEventListener('submit', event => {
 // ===== Question screens =====
 function showQuestion(m) {
   timers.stop();
-  const label = `${m.index + 1} / ${m.total}`;
 
   const openAnswers = () => {
-    $('#ansNum').textContent = label;
     $('#ansText').textContent = m.text;
     setPicture($('#ansImage'), m.image);
     const typed = m.type === 'text';                  // typed question: a text box instead of buttons
@@ -156,7 +154,6 @@ function showQuestion(m) {
   };
 
   if (m.readyMs > 0) {
-    $('#readyNum').textContent = 'Question ' + label;
     $('#readyText').textContent = m.text;
     setPicture($('#readyImage'), m.image);
     show('ready');
