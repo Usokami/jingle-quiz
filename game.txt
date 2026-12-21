@@ -14,9 +14,8 @@
 - แต่ละรอบเล่นตามลำดับนี้:
     เตรียมตัว 4 วินาที -> ตอบภายในเวลาที่กำหนด -> เฉลย
     -> ตารางคะแนน (แสดงผู้เล่นทุกคน) -> รอบถัดไป
-- ถ้าทุกคนตอบครบก่อนหมดเวลา หน้าจอโฮสต์จะนับถอยหลัง 5 วินาที
-  แล้วเฉลยเองอัตโนมัติ (โฮสต์กด "Skip" เพื่อข้ามให้เร็วขึ้นได้)
-  ถ้ายังมีคนไม่ตอบ รอบนั้นจะจบเมื่อหมดเวลา
+- ไม่มีตัวนับเวลาบนหน้าจอ และไม่เฉลยเองเมื่อทุกคนตอบครบ: โฮสต์เห็นจำนวนคนที่ตอบแล้ว
+  แล้วกด "Skip" เมื่อพร้อม (ถ้าไม่กด รอบนั้นจะปิดเองเมื่อครบเวลาที่ตั้งไว้)
 - หลังเฉลย และหลังตารางคะแนน เกมจะรอโฮสต์กด "Next" (ปิดการไปต่อเองไว้)
   (เฉลย -> ตารางคะแนน -> ข้อต่อไป และหลังตารางคะแนนสุดท้ายจะขึ้นโพเดียม)
   ปุ่ม "End game" อยู่ที่หน้าตารางคะแนน (ไม่มีในหน้าคำถามและหน้าเฉลย)
@@ -119,10 +118,10 @@ How a game works
   shows a 6-digit PIN and a QR code. Players scan the QR code (the PIN is filled
   in for them) or type the PIN on the website, then choose a nickname.
 - The host presses "Start". Each round: 4-second get-ready pause -> answer
-  before the timer ends -> reveal -> leaderboard of all players -> next round.
-- When everybody has answered, the host screen counts down 5 seconds and shows
-  the results by itself (the host can press "Skip" to go sooner). If somebody
-  has not answered, the round ends when the timer runs out.
+  before time runs out -> reveal -> leaderboard of all players -> next round.
+- There is no on-screen timer and nothing reveals by itself when everybody has
+  answered: the host sees how many have answered and presses "Skip" when ready.
+  A round nobody skips still closes when its time runs out.
 - After the results and again after the leaderboard, the game waits for the host to
   press "Next" (results -> leaderboard -> next question; after the last leaderboard,
   the final podium). Automatic moving on is off; "End game" is on the leaderboard
@@ -206,7 +205,7 @@ Notes
   3. รอผู้เล่นเข้าครบ แล้วกด "Start"
   4. แต่ละรอบ: เตรียมตัว 4 วินาที -> ตอบ -> เฉลยพร้อมกราฟแท่ง
      -> ตารางคะแนนทุกคน -> ข้อต่อไป
-  5. ถ้าทุกคนตอบครบ จะนับถอยหลัง 5 วินาทีแล้วเฉลยเอง
+  5. ไม่มีตัวนับเวลาและไม่เฉลยเอง โฮสต์กด "Skip" เพื่อเฉลย
      หลังเฉลยและหลังตารางคะแนน เกมรอโฮสต์กดปุ่ม "Next" (ไม่ไปต่อเอง)
      (ถ้าตั้ง AUTO_NEXT_SECONDS จะมีปุ่มนับถอยหลังกลางขวาของจอ กดเพื่อไปต่อทันทีได้)
   6. กด "End game" (มีข้อความยืนยัน) ที่หน้าตารางคะแนนเพื่อจบเกม
@@ -232,7 +231,6 @@ Notes
 ------------------------------------------------------------
   ตัวแปรสภาพแวดล้อม (ตั้งใน Render > Environment)
     HOST_PASSWORD        รหัสผ่านโฮสต์ (ควรตั้งเสมอเมื่อใช้งานออนไลน์)
-    AUTO_SKIP_SECONDS    นับถอยหลังเมื่อทุกคนตอบครบ  (ค่าเริ่มต้น 5, 0 = เฉลยทันที)
     AUTO_NEXT_SECONDS    ไปหน้าถัดไปเอง             (ค่าเริ่มต้น 0 = ปิด, เช่น 15 = เปิด)
   ไฟล์ในโปรเจกต์
     questions.json       คำถามของ Quizmas (ปรนัย หรือ "type": "text")
@@ -302,7 +300,7 @@ Notes
   3. When everybody is in, press "Start".
   4. Each round: 4-second get-ready -> answer -> reveal with a column chart
      -> leaderboard of all players -> next question.
-  5. When everyone has answered, a 5-second countdown reveals the results by itself.
+  5. There is no timer on screen and no auto-reveal: the host presses "Skip" to show the results.
      After the reveal and after the leaderboard the game waits for the host to press "Next"
      (automatic moving on is off; with AUTO_NEXT_SECONDS set, click the countdown button at
      the right-middle of the screen, or "Next", to go now).
@@ -327,7 +325,6 @@ Notes
 5) Settings and files
   Environment variables (Render > Environment)
     HOST_PASSWORD        host password (always set it online)
-    AUTO_SKIP_SECONDS    countdown when everyone answered (default 5, 0 = reveal at once)
     AUTO_NEXT_SECONDS    automatic next step (default 0 = off, for example 15 = on)
   Project files
     questions.json       Quizmas questions (multiple choice, or "type": "text")

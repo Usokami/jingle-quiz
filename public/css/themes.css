@@ -79,15 +79,6 @@ html[data-theme="market"] :is(.join-banner, .typed-answer) { background: #fff6e4
 html[data-theme="market"] .price-item { border: 5px solid var(--red); }
 html[data-theme="market"] .price-actual { color: #ffc247; text-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
 
-/* the countdown circle becomes a Christmas bauble */
-html[data-theme="market"] .circle {
-  position: relative;
-  background: radial-gradient(circle at 35% 30%, #ff7a8a, #d7263d 55%, #8f1226);
-}
-html[data-theme="market"] .circle::before {
-  content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
-  width: 26px; height: 11px; border-radius: 3px 3px 0 0; background: #e0b04a;
-}
 
 
 /* ============ Quizmas — Christmas school (a chalkboard classroom) ============ */
@@ -143,11 +134,6 @@ html[data-theme="school"] .qtext {
 html[data-theme="school"] :is(.row, .join-banner, .typed-answer, .countdown-banner) { background: #fffdf2; }
 html[data-theme="school"] .row { border-left: 6px solid #d9473f; }
 
-/* the countdown circle becomes a classroom wall clock */
-html[data-theme="school"] .circle {
-  background: #fffdf2; color: #1d2b25; border: 6px solid #d9473f;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, .3), inset 0 0 0 3px #e8dfc6;
-}
 
 
 /* ============ Choose a game (host home) — Christmas: a pine garland with lights and a snow bank ============ */

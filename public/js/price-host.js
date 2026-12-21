@@ -2,7 +2,7 @@
 // Self-contained: injects its own game card, screens and styles, and plugs into host.js through
 // registerGame() (see common.js). The leaderboard between rounds and the final podium are host.js's
 // shared #scoreboard / #podium screens. Relies on the host page's shared classes (.screen, .top, .wide,
-// .circle, .count, .rows, .row, .gamecard) and on the server's price_* messages.
+// .count, .rows, .row, .gamecard) and on the server's price_* messages.
 (() => {
   const timers = createTimerController();
   let sendToServer = () => {};
@@ -55,11 +55,9 @@
         <span class="top-info"><span class="pill">PIN <span id="pricePin"></span></span><span class="pill round-badge" id="priceNum"></span></span>
         <button class="btn ghost" id="priceSkip">Skip</button>
       </div>
-      <div class="timerbar wide"><div id="priceBar"></div></div>
       <div class="price-stage wide">
         <div class="price-side">
           <div class="big" id="priceReady" style="font-size:6rem"></div>
-          <div class="circle" id="priceTime" hidden></div>
         </div>
         <div class="price-item pop"><img id="priceImg" alt=""><h2 id="priceName"></h2></div>
         <div class="price-side">
@@ -102,16 +100,10 @@
     $('#priceName').textContent = m.name;
     setPicture($('#priceImg'), m.imageUrl);
     $('#priceAnswers').textContent = '0';
-    $('#priceTime').hidden = true;
     $('#priceReady').hidden = false;
-    $('#priceBar').style.transform = 'scaleX(1)';
     show('priceRound');
 
-    timers.afterReady(m.readyMs, $('#priceReady'), () => {
-      $('#priceReady').hidden = true;
-      $('#priceTime').hidden = false;
-      timers.run($('#priceBar'), $('#priceTime'), m.timeMs, m.fullMs);
-    });
+    timers.afterReady(m.readyMs, $('#priceReady'), () => { $('#priceReady').hidden = true; });
   }
 
   function showReveal(m) {

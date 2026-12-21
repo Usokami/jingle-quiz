@@ -23,8 +23,8 @@ const PODIUM_LIST_START_DELAY_S = 1.6;
 
 // ===== State =====
 const timers = createTimerController();
-const countdownTimers = createTimerController();            // the countdown banner (everyone answered / next in ...)
-const KEEP_COUNTDOWN_BANNER = new Set(['autoSkip', 'autoNext', 'answerCount', 'lobby']);   // any other message means the screen moved on
+const countdownTimers = createTimerController();            // the countdown banner ("Next in ...")
+const KEEP_COUNTDOWN_BANNER = new Set(['autoNext', 'answerCount', 'lobby']);   // any other message means the screen moved on
 
 // ===== Network =====
 let passwordRequired = false;       // the server has HOST_PASSWORD set
@@ -149,7 +149,7 @@ document.addEventListener('fullscreenchange', () => {          // leaving browse
   else if (qrIsBrowserFullscreen) closeQrFullscreen();
 });
 
-// ===== Countdown banner: "Everyone answered" (auto skip) and "Next in …" (auto next) =====
+// ===== Countdown banner: "Next in …" (auto next, only when AUTO_NEXT_SECONDS is set) =====
 function showCountdown(text, ms) {
   countdownTimers.stop();
   $('#countdownText').textContent = text;
@@ -270,26 +270,18 @@ const messageHandlers = {
     setPicture($('#qImage'), m.image);
     $('#question').classList.toggle('pic', !!m.image);   // picture questions get the big-picture layout (host.css)
     $('#qChoices').replaceChildren();
-    $('#qTime').hidden = true;
     $('#qReady').hidden = false;
-    $('#qBar').style.transform = 'scaleX(1)';
     show('question');
 
     timers.afterReady(m.readyMs, $('#qReady'), () => {
       $('#qReady').hidden = true;
-      $('#qTime').hidden = false;
       $('#qChoices').replaceChildren(...(m.type === 'text' ? [typeHint()] : choiceTiles(m.choices)));
-      timers.run($('#qBar'), $('#qTime'), m.timeMs, m.fullMs);
     });
   },
 
   answerCount(m) { $('#qAnswers').textContent = `${m.n}/${m.total}`; },
 
-  autoSkip(m) { showCountdown('Everyone answered! Results in', m.ms); },
-
   autoNext(m) { showCountdown('Next in', m.ms); },
-
-  autoSkipCancel() { hideCountdown(); },
 
   reveal(m) {
     timers.stop();

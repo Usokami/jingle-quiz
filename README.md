@@ -68,7 +68,7 @@ Optionally give it a look: add its `kind` to `GAME_THEMES` in `public/js/common.
 ## Games
 The host home screen offers two games. Choosing one creates the game and opens its lobby at once (same PIN, lobby and podium):
 - **Quizmas** – multiple-choice questions (details below).
-- **กาดม่วนก๊วนCS** – a product picture and name appear; everyone types a price guess before the timer runs out.
+- **กาดม่วนก๊วนCS** – a product picture and name appear; everyone types a price guess before time runs out.
   After each round the host screen shows the actual price and the closest guesses, each phone shows the actual price
   next to the player's own guess, and a leaderboard follows. Points per round:
   `round(1000 * max(0, 1 - |guess - actual| / actual))` — exact = 1000, off by 50% or more = 0. Guesses within 10%
@@ -80,7 +80,7 @@ The host home screen offers two games. Choosing one creates the game and opens i
 What the server does so one person cannot spoil a game for everyone (all of it is automatic; nothing to set up):
 - **Answers stay on the server.** The correct choice, the accepted typed spellings and the real price are only sent at the
   reveal. Every answer is timed by the server's clock, a player can answer once, and one before the question opens or after
-  the timer is refused, so a modified page or a script cannot gain anything.
+  time is up is refused, so a modified page or a script cannot gain anything.
 - **One seat per connection.** A phone that already has a seat cannot take another, and cannot create or resume a game.
   A player who drops and reconnects gets the same seat back (same score, same answer).
 - **Nicknames** lose invisible and direction-changing characters (zero-width spaces, right-to-left overrides, control
@@ -97,12 +97,12 @@ What the server does so one person cannot spoil a game for everyone (all of it i
 - **Limits on games.** At most 5 unfinished games per IP and 200 in all. Finished games are cleared 30 minutes after the podium,
   and a lobby the host left with nobody in it after 2 minutes.
 - **Dead phones stop counting.** The server pings every connection every 20 seconds and drops one that never answers, so a
-  phone that lost signal no longer holds up "Everyone answered!" or shows as online.
+  phone that lost signal no longer inflates the answer count or shows as online.
 - **One player, one account (optional).** `MAX_PLAYERS_PER_IP=2 npm start` lets each IP address seat at most 2 players. It is off
   by default because a venue's Wi-Fi can put every phone behind a single public address; on a LAN each phone has its own address,
   so it is safe there.
 
-What no server can stop: a player googling the answer on another tab, or friends telling each other the answer. Short timers
+What no server can stop: a player googling the answer on another tab, or friends telling each other the answer. Short time limits
 and questions a search engine cannot answer (a picture, a joke, something about the room) are the practical defences.
 
 Limits are per IP address. On a venue's shared Wi-Fi every phone can look like one address, so someone *on that network* can
@@ -139,23 +139,17 @@ so editing a page and refreshing still works. The host screen's lobby list and "
 ## Themes
 Each screen family has its own look, switched on by the game the server reports (`setTheme()` in `public/js/common.js`, styles in `public/css/themes.css`):
 - **Choose a game** (the host home, also the password screen) – *Christmas*: a pine garland with twinkling coloured lights across the top, a snow bank along the bottom, and red and gold glows on deep green.
-- **Quizmas** – *Christmas school*: a chalkboard in a wooden frame with a chalk tray, paper bunting, notebook-paper questions and a classroom wall clock for the timer.
-- **กาดม่วนก๊วนCS** – *Christmas market*: a warm night market with a striped stall awning and twinkling string lights, a wooden counter along the bottom and a Christmas-bauble timer.
+- **Quizmas** – *Christmas school*: a chalkboard in a wooden frame with a chalk tray, paper bunting, notebook-paper questions and a classroom look.
+- **กาดม่วนก๊วนCS** – *Christmas market*: a warm night market with a striped stall awning and twinkling string lights, and a wooden counter along the bottom.
 
 The host screen switches as soon as a game is created, and a phone as soon as it joins (so the phone's join form stays plain, because the
 PIN does not say which game it is). Choosing **← Back** in the lobby returns the host to the Christmas picker, where each card previews its game's theme.
 The themes are pure CSS (no extra image files, so they work offline); on short screens (under 760 px tall) the decoration takes less room so the content keeps its space, and `prefers-reduced-motion` stops the twinkling lights.
 
-## Auto skip
-When **every** player has answered, the host screen shows "Everyone answered! Results in 5…" and the results appear
-by themselves when it reaches 0 (the host can still press **Skip** to go sooner). The countdown is cancelled if a new
-player joins before answering, and it is the same for both games. Change the length with the `AUTO_SKIP_SECONDS`
-environment variable (default `5`; `0` reveals immediately, as before):
-```bash
-AUTO_SKIP_SECONDS=3 npm start
-```
-On Render, add `AUTO_SKIP_SECONDS` under the service's Environment settings. If not everybody answers, the round still
-ends when its timer runs out.
+## Ending a round
+There is no on-screen timer and no automatic reveal when everyone has answered: the host sees "n/total" answers and presses
+**Skip** when ready. A round that nobody skips still closes by itself when its `time` (in `questions.json` / `price.json`) runs out
+(answers after that are refused, and a faster correct answer still scores more), so phones and host screen show no clock.
 
 ## Auto next
 **Off by default.** After a round's results (the reveal) and again after the leaderboard, the game waits for the host to
@@ -172,8 +166,8 @@ After every question the host's reveal screen shows a column chart of how the pl
 choice (the count and share of the players on top, the answer tile with a ✔ or ✖ underneath, the right one highlighted),
 plus a grey column for anyone who did not answer. Typed-answer questions chart Correct / Wrong / No answer, and Guess the
 Price charts how close the guesses were (within 10%, 10–25%, 25–50%, 50%+ off, no guess) beside the closest guesses.
-The "Everyone answered! Results in 5" countdown (and "Next in 15" when auto next is turned on) sits at the right-middle of
-the screen and is a button: click it to go to the next step right away.
+The "Next in 15" countdown (only when auto next is turned on) sits at the right-middle of the screen and is a button: click it
+to go to the next step right away.
 
 ## Leaderboard
 After every question or round the host screen shows **all players** with their total score and the points they just
@@ -181,9 +175,9 @@ earned (🔥 marks an answer streak), one player per row. With more than 8 playe
 scrolls inside the screen, so the Next button stays visible even with 300 players. The final podium still shows the top 10.
 
 ## How the quiz works
-Lobby → question (4 s "get ready", then a countdown) → answer reveal with a bar chart → scoreboard → … → podium.
+Lobby → question (4 s "get ready", then answers open) → answer reveal with a bar chart → scoreboard → … → podium.
 The host clicks one **Next** button to move through each step, and can click a player's name in the lobby to remove them.
-If every connected player answers, the question ends early.
+The host presses **Skip** to end a question early; otherwise it ends when its `time` runs out.
 
 Scoring: correct answers earn 500–1000 points depending on speed, plus +100 per streak (max +500).
 Players and the host can refresh or reconnect without losing progress.
@@ -199,7 +193,7 @@ Edit `questions.json` (the host page has no setup screen: choosing **Quizmas** c
 A question can also show a picture ("What is this?"): add `"image": "/img/quiz/dog.jpg"`, where the file is in
 `public/img/quiz/` (or use an `https://...` address). File names may use only English letters, numbers, `-`, `_` and `.`.
 The picture appears on the host screen, on phones, and again at the reveal. Questions without `image` look as before.
-On the host screen the picture is shown large: up to 2.5x a 420x180 picture (1050x450), with the timer and answer count beside it;
+On the host screen the picture is shown large: up to 2.5x a 420x180 picture (1050x450), with the answer count beside it;
 on a shorter screen it shrinks to fit rather than scrolling. A small file is enlarged and looks soft, so use a higher-resolution picture
 (about 1050x450 or more, same shape) for a sharp result on a projector.
 

@@ -56,9 +56,7 @@
   </div>
   <p class="qtext wide pop" id="qText"></p>
   <img class="q-image" id="qImage" alt="" hidden>
-  <div class="timerbar wide"><div id="qBar"></div></div>
   <div class="mid wide">
-    <div class="circle" id="qTime"></div>
     <div class="big" id="qReady" style="font-size:4rem"></div>
     <div class="count"><b id="qAnswers">0</b>answers</div>
   </div>
@@ -95,7 +93,7 @@
   <button class="btn gold" id="newBtn">New game</button>
 </section>
 
-<!-- Countdown banner: "Everyone answered! Results in 5" and "Next in 15" -->
+<!-- Countdown banner: "Next in 15" (only when AUTO_NEXT_SECONDS is set) -->
 <button class="countdown-banner" id="countdownBanner" type="button" hidden aria-live="polite" title="Click to go now"><span id="countdownText"></span><b id="countdownNum"></b></button>
 
 <!-- Full-screen QR code (opened from the lobby) -->

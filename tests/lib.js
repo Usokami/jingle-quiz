@@ -61,7 +61,7 @@ async function startServer(env = {}, overrides = null) {
   const args = overrides ? ['-r', PRELOAD, 'server.js'] : ['server.js'];
   // The developer's own shell must not leak into the test server (a stray HOST_PASSWORD or RENDER would change what is tested).
   const inherited = { ...process.env };
-  for (const name of ['HOST_PASSWORD', 'RENDER', 'TRUST_PROXY', 'MAX_PLAYERS_PER_IP', 'AUTO_SKIP_SECONDS', 'AUTO_NEXT_SECONDS']) delete inherited[name];
+  for (const name of ['HOST_PASSWORD', 'RENDER', 'TRUST_PROXY', 'MAX_PLAYERS_PER_IP', 'AUTO_NEXT_SECONDS']) delete inherited[name];
   const childEnv = { ...inherited, PORT: String(port), TEST_SERVER_ROOT: SERVER_ROOT, ...env };
   if (overrides) childEnv.CFG_OVERRIDES = JSON.stringify(overrides);
   const child = spawn('node', args, { cwd: SERVER_ROOT, env: childEnv, stdio: ['ignore', 'pipe', 'pipe'] });

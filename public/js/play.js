@@ -150,7 +150,6 @@ function showQuestion(m) {
     }
     show('answer');
     if (typed) $('#ansTextInput').focus();
-    timers.run($('#ansBar'), $('#ansTime'), m.timeMs, m.fullMs);
   };
 
   if (m.readyMs > 0) {

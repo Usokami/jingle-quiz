@@ -194,7 +194,7 @@ async function openIdleSockets(port, count) {
 }
 
 test('flood: thousands of idle WebSocket connections from one IP do not stop a real game', { timeout: 180000 }, async t => {
-  const s = await startServer({ AUTO_SKIP_SECONDS: '0' });
+  const s = await startServer();
   const wanted = scaled(2000, { sockets: true });
   const rssBefore = s.rssMb();
   const idle = await openIdleSockets(s.port, wanted);
@@ -209,6 +209,8 @@ test('flood: thousands of idle WebSocket connections from one IP do not stop a r
   await players[0].waitFor(m => m.t === 'question', 6000);
   await sleep(4300);
   players.forEach(p => p.send({ t: 'answer', choice: 0 }));
+  await host.waitFor(m => m.t === 'answerCount' && m.n === players.length, 6000);
+  host.send({ t: 'next' });                             // the host's Skip
   const reveal = await host.waitFor(m => m.t === 'reveal', 6000);
   const gotResults = players.filter(p => p.msgs.some(m => m.t === 'result')).length;
   idle.forEach(socket => socket.terminate());
@@ -220,7 +222,7 @@ test('flood: thousands of idle WebSocket connections from one IP do not stop a r
 
 // ----- Fairness under attack -----
 test('flood: 300 players finish a round normally while attackers hammer the server', { timeout: 240000 }, async t => {
-  const s = await startServer({ AUTO_SKIP_SECONDS: '0' });
+  const s = await startServer();
   const host = await makeHost(s.port);
   const players = [];
   for (let i = 0; i < 300; i += 25)
@@ -256,6 +258,8 @@ test('flood: 300 players finish a round normally while attackers hammer the serv
   await sleep(4100);
   const openAt = Date.now();
   await Promise.all(players.map(p => sleep(Math.random() * 800).then(() => p.send({ t: 'answer', choice: Math.floor(Math.random() * 4) }))));
+  await host.waitFor(m => m.t === 'answerCount' && m.n === players.length, 10000);
+  host.send({ t: 'next' });                             // the host's Skip
   const reveal = await host.waitFor(m => m.t === 'reveal', 10000);
   const toReveal = reveal ? reveal._at - openAt : null;
   await sleep(500);

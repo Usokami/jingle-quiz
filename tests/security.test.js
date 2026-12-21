@@ -309,23 +309,25 @@ attack('rules: guesses before the window opens / twice / invalid are rejected, o
 // Normal play must still work under all of the above
 // =====================================================================================================================
 
-attack('flow: a quiz round — host sees n/total, auto-skip fires, reveal and scoreboard follow', async () => {
-  const s = await startServer({ AUTO_SKIP_SECONDS: '1' });
+attack('flow: a quiz round — host sees n/total, nothing reveals by itself, Skip reveals, scoreboard follows', async () => {
+  const s = await startServer();
   const host = await makeHost(s.port);
   const ps = []; for (let i = 0; i < 3; i++) ps.push(await makePlayer(s.port, host.pin, 'p' + i));
   host.send({ t: 'next' });
   await ps[0].waitFor(m => m.t === 'question');
   await sleep(4300);
   ps.forEach((p, i) => p.send({ t: 'answer', choice: i }));
-  const skip = await host.waitFor(m => m.t === 'autoSkip', 3000);
-  await sleep(300);
+  await host.waitFor(m => m.t === 'answerCount' && m.n === 3, 3000);
+  await sleep(1500);                                    // everyone has answered: the round must keep waiting for the host
+  const revealedByItself = host.msgs.some(m => m.t === 'reveal' || m.t === 'autoSkip');
   const lastCount = host.last('answerCount');
-  const reveal = await host.waitFor(m => m.t === 'reveal', 4000);
+  host.send({ t: 'next' });                             // the host's Skip
+  const reveal = await host.waitFor(m => m.t === 'reveal', 3000);
   host.send({ t: 'next' });
   const board = await host.waitFor(m => m.t === 'scoreboard', 3000);
   const gotResult = ps.every(p => p.msgs.some(m => m.t === 'result'));
-  const ok = skip && lastCount.n === 3 && lastCount.total === 3 && reveal && board && board.top.length === 3 && gotResult;
-  return { pass: !!ok, detail: `autoSkip=${!!skip} lastCount=${lastCount && lastCount.n}/${lastCount && lastCount.total} reveal=${!!reveal} scoreboardRows=${board && board.top.length} everyoneGotResult=${gotResult}` };
+  const ok = !revealedByItself && lastCount.n === 3 && lastCount.total === 3 && reveal && board && board.top.length === 3 && gotResult;
+  return { pass: !!ok, detail: `revealedByItself=${revealedByItself} lastCount=${lastCount && lastCount.n}/${lastCount && lastCount.total} reveal=${!!reveal} scoreboardRows=${board && board.top.length} everyoneGotResult=${gotResult}` };
 });
 
 attack('flow: reconnecting with the saved id restores the player and replaces the old connection', async () => {

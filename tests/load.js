@@ -14,7 +14,7 @@ async function fetchAsset(port, assetPath, headers) {
 }
 
 (async () => {
-  const s = await startServer({ AUTO_SKIP_SECONDS: '0' });
+  const s = await startServer();
   const out = {};
 
   // ---- 1. player-page assets, all phones at once ----
@@ -46,6 +46,8 @@ async function fetchAsset(port, assetPath, headers) {
   await sleep(4100);
   const openAt = Date.now();
   await Promise.all(players.map(p => sleep(Math.random() * 800).then(() => p.send({ t: 'answer', choice: Math.floor(Math.random() * 4) }))));
+  await host.waitFor(m => m.t === 'answerCount' && m.n === players.length, 10000);
+  host.send({ t: 'next' });                             // the host's Skip
   const reveal = await host.waitFor(m => m.t === 'reveal', 10000);
   out.question = {
     msToReveal: reveal ? reveal._at - openAt : null, serverCpuS: +(s.cpuSeconds() - cpuQ0).toFixed(3),

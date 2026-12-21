@@ -40,8 +40,7 @@
 .player.off { opacity: .45; }
 .qtext { background: #fff; color: #1a1a1a; border-radius: 16px; padding: 22px 30px; font-size: clamp(1.4rem, 3.4vw, 2.6rem); font-weight: 800; width: 100%; margin: 0; }
 .mid { display: flex; justify-content: space-between; align-items: center; width: 100%; flex: 1; min-height: 160px; }
-.circle { width: 130px; height: 130px; border-radius: 50%; background: var(--red); display: grid; place-items: center; font-size: 3.4rem; font-weight: 900; box-shadow: 0 6px 0 rgba(0,0,0,.3); }
-.count { text-align: center; font-weight: 800; font-size: 1.2rem; }
+.count { text-align: center; font-weight: 800; font-size: 1.2rem; margin-left: auto; }
 .count b { display: block; font-size: 3.4rem; }
 .rows { display: flex; flex-direction: column; gap: 10px; width: min(800px, 100%); }
 /* Many players: smaller rows, still one player per row; the list scrolls inside the screen so the Next button stays visible */
@@ -63,7 +62,7 @@ textarea { width: 100%; min-height: 160px; border-radius: 12px; padding: 12px; f
 .opts { display: flex; flex-direction: column; gap: 8px; text-align: left; }
 .opts label { display: flex; gap: 8px; align-items: center; font-weight: 700; cursor: pointer; }
 
-/* Countdown banner ("Everyone answered! Results in 5", "Next in 15"): a button at the right-middle of the screen; click = go now */
+/* Countdown banner ("Next in 15", only when AUTO_NEXT_SECONDS is set): a button at the right-middle of the screen; click = go now */
 .countdown-banner { position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 50; width: clamp(120px, 11vw, 170px); display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; color: #1a1a1a; border: 0; border-radius: 22px; padding: 14px 12px; font: inherit; font-size: clamp(.95rem, 1.4vw, 1.2rem); font-weight: 800; line-height: 1.25; text-align: center; cursor: pointer; box-shadow: 0 8px 0 rgba(0,0,0,.25); animation: pop .35s cubic-bezier(.2,1.4,.5,1); }
 .countdown-banner:hover { background: #f4fff6; }
 .countdown-banner:active { box-shadow: 0 3px 0 rgba(0,0,0,.25); }
@@ -98,7 +97,7 @@ textarea { width: 100%; min-height: 160px; border-radius: 12px; padding: 12px; f
    To make room the timer and the answer count sit beside the picture instead of under it, and the picture shrinks to fit
    a shorter screen rather than the page scrolling. Questions without a picture keep the normal layout above. */
 #question.pic:not([hidden]) {
-  display: grid; grid-template-columns: 1fr minmax(0, 1062px) 1fr; grid-template-rows: auto auto minmax(120px, 1fr) auto auto;
+  display: grid; grid-template-columns: 1fr minmax(0, 1062px) 1fr; grid-template-rows: auto auto minmax(120px, 1fr) auto;
   gap: 10px 18px; height: 100vh; height: 100dvh; padding: 16px 40px;
 }
 #question.pic .wide { grid-column: 1 / -1; justify-self: center; width: min(1200px, 100%); }
@@ -106,12 +105,10 @@ textarea { width: 100%; min-height: 160px; border-radius: 12px; padding: 12px; f
 #question.pic .qtext { grid-row: 2; padding: 10px 30px; font-size: clamp(1.3rem, 2.6vw, 2rem); }
 #question.pic .q-image { grid-row: 3; grid-column: 2; justify-self: center; height: 100%; width: auto; min-height: 0; max-width: 100%; max-height: 462px; }
 #question.pic .mid { display: contents; }
-#question.pic #qTime, #question.pic #qReady { grid-row: 3; grid-column: 1; justify-self: center; }
+#question.pic #qReady { grid-row: 3; grid-column: 1; justify-self: center; }
 #question.pic .count { grid-row: 3; grid-column: 3; }
-#question.pic .circle { width: 84px; height: 84px; font-size: 2.4rem; }
 #question.pic .count b { font-size: 2.2rem; }
-#question.pic .timerbar { grid-row: 4; }
-#question.pic #qChoices { grid-row: 5; }
+#question.pic #qChoices { grid-row: 4; }
 #question.pic .type-hint { padding: 10px 20px; font-size: clamp(1.1rem, 2vw, 1.6rem); }
 
 /* Reveal screens must fit a 16:9 laptop or projector without scrolling: shrink pictures and bars when there is more to show */

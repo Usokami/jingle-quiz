@@ -1,6 +1,6 @@
 // Guess the Price — player (phone) side.
 // Self-contained: injects its own screens and styles, and plugs into play.js through registerGame()
-// (see common.js). Relies on the player page's shared classes (.screen, .bar, .pill, .mark) and on the
+// (see common.js). Relies on the player page's shared classes (.screen, .pill, .mark) and on the
 // server's price_* messages. The final podium is play.js's shared #podium screen.
 (() => {
   const timers = createTimerController();
@@ -30,8 +30,6 @@
     </section>
 
     <section class="screen" id="priceGuess" hidden>
-      <div class="bar"><span class="pill" id="priceTimeLeft"></span></div>
-      <div class="timerbar"><div id="priceGuessBar"></div></div>
       <img class="price-photo" id="priceGuessImg" alt="">
       <h2 id="priceGuessName"></h2>
       <form class="price-form" id="priceForm">
@@ -101,7 +99,6 @@
       $('#priceError').textContent = '';
       show('priceGuess');
       $('#priceInput').focus();
-      timers.run($('#priceGuessBar'), $('#priceTimeLeft'), m.timeMs, m.fullMs);
     };
 
     if (m.readyMs > 0) {
