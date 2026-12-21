@@ -22,10 +22,14 @@
 /* Lobby: the game name sits in the middle of the screen (not just between the two buttons) and is twice the default heading size */
 #lobby .top { display: grid; grid-template-columns: 1fr auto 1fr; }
 #lobby .top > :last-child { justify-self: end; }
-/* Question / reveal screens: End game on the left, PIN + question number centred, Skip / Next on the right. */
+/* Question / reveal screens: PIN + question number centred, Skip / Next on the right. (End game lives on the scoreboard.) */
 #question .top, #reveal .top, #priceRound .top, #priceReveal .top { display: grid; grid-template-columns: 1fr auto 1fr; }
-#question .top > :first-child, #reveal .top > :first-child, #priceRound .top > :first-child, #priceReveal .top > :first-child { justify-self: start; }
-#question .top > :last-child, #reveal .top > :last-child, #priceRound .top > :last-child, #priceReveal .top > :last-child { justify-self: end; }
+#question .top > :first-child, #reveal .top > :first-child, #priceRound .top > :first-child, #priceReveal .top > :first-child { grid-column: 2; }
+#question .top > :last-child, #reveal .top > :last-child, #priceRound .top > :last-child, #priceReveal .top > :last-child { grid-column: 3; justify-self: end; }
+/* Scoreboard: End game on the left, title centred, Next on the right. */
+#scoreboard .top { display: grid; grid-template-columns: 1fr auto 1fr; }
+#scoreboard .top > :first-child { justify-self: start; }
+#scoreboard .top > :last-child { justify-self: end; }
 .top-info { display: flex; align-items: center; gap: 10px; }
 /* The question / round number: a big gold badge that reads from the back of the room */
 .round-badge { background: var(--gold); color: #3a2400; border-color: transparent; font-size: clamp(1.5rem, 3.6vh, 2.6rem); font-weight: 900; line-height: 1.2; padding: 4px 28px; box-shadow: 0 4px 0 rgba(0, 0, 0, .25); }

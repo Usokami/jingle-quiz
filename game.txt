@@ -19,7 +19,7 @@
   ถ้ายังมีคนไม่ตอบ รอบนั้นจะจบเมื่อหมดเวลา
 - หลังเฉลย และหลังตารางคะแนน เกมจะรอโฮสต์กด "Next" (ปิดการไปต่อเองไว้)
   (เฉลย -> ตารางคะแนน -> ข้อต่อไป และหลังตารางคะแนนสุดท้ายจะขึ้นโพเดียม)
-  โฮสต์กด "End game" เพื่อจบเกมได้ทุกเมื่อ
+  ปุ่ม "End game" อยู่ที่หน้าตารางคะแนน (ไม่มีในหน้าคำถามและหน้าเฉลย)
   ถ้าอยากให้ไปต่อเอง ตั้ง AUTO_NEXT_SECONDS (เช่น 15) แล้วหน้าจอโฮสต์จะแสดง "Next in" นับถอยหลัง
 - เมื่อจบทุกรอบ จะแสดงโพเดียมของผู้ชนะ
 
@@ -125,8 +125,8 @@ How a game works
   has not answered, the round ends when the timer runs out.
 - After the results and again after the leaderboard, the game waits for the host to
   press "Next" (results -> leaderboard -> next question; after the last leaderboard,
-  the final podium). Automatic moving on is off; the host can press "End game" to
-  stop at any time. To make it move on by itself, set AUTO_NEXT_SECONDS (for example 15)
+  the final podium). Automatic moving on is off; "End game" is on the leaderboard
+  screen (not on the question or results screens). To make it move on by itself, set AUTO_NEXT_SECONDS (for example 15)
   and the host sees a "Next in" countdown.
 - After the last round a podium is shown.
 
@@ -209,7 +209,7 @@ Notes
   5. ถ้าทุกคนตอบครบ จะนับถอยหลัง 5 วินาทีแล้วเฉลยเอง
      หลังเฉลยและหลังตารางคะแนน เกมรอโฮสต์กดปุ่ม "Next" (ไม่ไปต่อเอง)
      (ถ้าตั้ง AUTO_NEXT_SECONDS จะมีปุ่มนับถอยหลังกลางขวาของจอ กดเพื่อไปต่อทันทีได้)
-  6. กด "End game" (มีข้อความยืนยัน) เพื่อจบเกมได้ทุกเมื่อ
+  6. กด "End game" (มีข้อความยืนยัน) ที่หน้าตารางคะแนนเพื่อจบเกม
   7. จบเกม: โพเดียมอันดับ 1-3 และรายชื่ออันดับ 4-10 บนจอโฮสต์
      ส่วนมือถือแต่ละคนจะเห็นอันดับและคะแนนรวมของตัวเอง
 
@@ -306,7 +306,7 @@ Notes
      After the reveal and after the leaderboard the game waits for the host to press "Next"
      (automatic moving on is off; with AUTO_NEXT_SECONDS set, click the countdown button at
      the right-middle of the screen, or "Next", to go now).
-  6. "End game" (with a confirmation) stops the game at any time.
+  6. "End game" (with a confirmation) is on the leaderboard screen and stops the game.
   7. At the end: a podium for places 1-3 and a list for places 4-10 on the host screen;
      each phone shows its own rank and total score.
 

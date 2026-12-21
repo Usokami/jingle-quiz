@@ -33,7 +33,7 @@ let socketOpen = false;
 
 setTheme('home');                  // the "choose a game" screen is the first thing shown
 const connection = connect(onSocketOpen, onMessage);
-initGames({ send: sendToServer, endGame: confirmAndEndGame });
+initGames({ send: sendToServer });
 
 // Every "create" request carries the host password (when one was typed); games don't need to know about it.
 let lastCreateAt = 0;
@@ -106,7 +106,7 @@ $('#pickQuiz').onclick = () => sendToServer({ t: 'create' });
 function confirmAndEndGame() {
   if (confirm('End the game now and show the final results?\nจบเกมตอนนี้และแสดงผลสุดท้ายหรือไม่?')) sendToServer({ t: 'end' });
 }
-$('#qEnd').onclick = $('#rEnd').onclick = confirmAndEndGame;
+$('#sEnd').onclick = confirmAndEndGame;
 
 // Every "next" style button advances the game by one step.
 $('#startBtn').onclick = $('#skipBtn').onclick = $('#rNext').onclick = $('#sNext').onclick = () => sendToServer({ t: 'next' });

@@ -6,7 +6,6 @@
 (() => {
   const timers = createTimerController();
   let sendToServer = () => {};
-  let endGame = () => {};
 
   // ----- Markup and styles -----
   document.head.append(el('style', {}, `
@@ -53,7 +52,6 @@
   document.body.insertAdjacentHTML('beforeend', `
     <section class="screen" id="priceRound" hidden>
       <div class="top wide">
-        <button class="btn danger" id="priceEnd">End game</button>
         <span class="top-info"><span class="pill">PIN <span id="pricePin"></span></span><span class="pill round-badge" id="priceNum"></span></span>
         <button class="btn ghost" id="priceSkip">Skip</button>
       </div>
@@ -72,7 +70,6 @@
 
     <section class="screen" id="priceReveal" hidden>
       <div class="top wide">
-        <button class="btn danger" id="priceRevealEnd">End game</button>
         <span class="pill round-badge" id="priceRevealNum"></span>
         <button class="btn green" id="priceRevealNext">Next</button>
       </div>
@@ -94,7 +91,6 @@
   // ----- Choosing the game creates it straight away (rounds come from price.json) -----
   $('#pickPrice').onclick = () => sendToServer({ t: 'create', game: 'price' });
   $('#priceSkip').onclick = $('#priceRevealNext').onclick = () => sendToServer({ t: 'next' });
-  $('#priceEnd').onclick = $('#priceRevealEnd').onclick = () => endGame();
 
   // ----- Helpers -----
   const formatPrice = (currency, amount) => currency + amount.toLocaleString('en-US', { maximumFractionDigits: 2 });
@@ -156,7 +152,7 @@
   };
 
   registerGame({
-    init(context) { sendToServer = context.send; endGame = context.endGame; },
+    init(context) { sendToServer = context.send; },
     onMsg(m) {
       if (Object.hasOwn(consumingHandlers, m.t)) { consumingHandlers[m.t](m); return true; }
       if (Object.hasOwn(observingHandlers, m.t)) observingHandlers[m.t](m);
