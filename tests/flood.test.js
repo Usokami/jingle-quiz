@@ -207,7 +207,6 @@ test('flood: thousands of idle WebSocket connections from one IP do not stop a r
   for (let i = 0; i < 20; i++) players.push(await makePlayer(s.port, host.pin, 'real' + i));
   host.send({ t: 'next' });
   await players[0].waitFor(m => m.t === 'question', 6000);
-  await sleep(4300);
   players.forEach(p => p.send({ t: 'answer', choice: 0 }));
   await host.waitFor(m => m.t === 'answerCount' && m.n === players.length, 6000);
   host.send({ t: 'next' });                             // the host's Skip
@@ -255,7 +254,6 @@ test('flood: 300 players finish a round normally while attackers hammer the serv
   await sleep(500);                                     // the attack is under way before the round starts
   host.send({ t: 'next' });
   await players[0].waitFor(m => m.t === 'question', 8000);
-  await sleep(4100);
   const openAt = Date.now();
   await Promise.all(players.map(p => sleep(Math.random() * 800).then(() => p.send({ t: 'answer', choice: Math.floor(Math.random() * 4) }))));
   await host.waitFor(m => m.t === 'answerCount' && m.n === players.length, 10000);

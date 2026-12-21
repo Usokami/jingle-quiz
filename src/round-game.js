@@ -1,12 +1,13 @@
 'use strict';
-// RoundGame: the shared flow for games played in timed rounds where every player responds once per round
-// (quiz answers, price guesses, ...).
+// RoundGame: the shared flow for games played in rounds where every player responds once per round
+// (quiz answers, price guesses, ...). There is no countdown and no deadline: answers open the moment a round
+// starts and the round ends only when the host presses Skip / Next.
 //
 //   lobby -> question -> reveal -> scoreboard -> (next round ...) -> podium
 //
 // A concrete game provides:
-//   rounds                the list of rounds; each has a `time` in seconds
-//   roundMsg()            the message that opens the current round (spread timingFields() into it)
+//   rounds                the list of rounds; each has a `time` in seconds, the scale for the speed bonus (not a deadline)
+//   roundMsg()            the message that opens the current round
 //   parseResponse(raw)    the player's response if valid, otherwise undefined
 //   acceptedMsg(player)   confirmation sent to a player whose response was accepted
 //   scoreRound()          updates every player's lastPoints/score; returns a summary for revealMsg()
@@ -16,9 +17,6 @@
 const { Room } = require('./room');
 const { send } = require('./messaging');
 const { AUTO_NEXT_MS } = require('./config');
-
-const ROUND_READY_MS = 4000;          // "get ready" pause before responses open
-const LATE_RESPONSE_GRACE_MS = 250;   // network slack after the clock hits zero
 
 class RoundGame extends Room {
   constructor(title, rounds) {
@@ -46,31 +44,26 @@ class RoundGame extends Room {
 
     this.state = 'question';
     for (const p of this.players.values()) { p.answer = null; p.answerDelayMs = null; p.lastPoints = 0; p.lastResult = null; }
-    this.answersOpenAt = Date.now() + ROUND_READY_MS;
-    this.answersCloseAt = this.answersOpenAt + this.round.time * 1000;
+    this.answersOpenAt = Date.now();     // speed is measured from here
 
     const message = this.roundMsg();
     this.toHost(message);
     for (const p of this.players.values()) this.toPlayer(p, message);
     this.toHost(this.answerCountMsg());
-
     this.clearTimers();
-    this.timer = setTimeout(() => this.reveal(), this.answersCloseAt - Date.now() + LATE_RESPONSE_GRACE_MS);
   }
 
   // ----- Responses -----
   submit(player, rawResponse) {
     if (this.state !== 'question' || player.answer !== null) return;
-    const now = Date.now();
-    if (now < this.answersOpenAt || now > this.answersCloseAt + LATE_RESPONSE_GRACE_MS) return;
     const response = this.parseResponse(rawResponse);
     if (response === undefined) return;
 
     player.answer = response;
-    player.answerDelayMs = now - this.answersOpenAt;
+    player.answerDelayMs = Date.now() - this.answersOpenAt;
     this.toPlayer(player, this.acceptedMsg(player));
 
-    this.sendAnswerCount();     // the round ends when its time runs out, or when the host presses Skip
+    this.sendAnswerCount();     // the round ends only when the host presses Skip
   }
 
   // ----- Auto next: reveal -> leaderboard -> next round move on by themselves after AUTO_NEXT_MS -----
@@ -88,7 +81,7 @@ class RoundGame extends Room {
     this.autoNextTimer = null;
   }
 
-  // Phones drop briefly (screen lock), so a disconnect only updates the count; the timer ends the round.
+  // Phones drop briefly (screen lock), so a disconnect only updates the count.
   rosterChanged() {
     super.rosterChanged();
     if (this.state === 'question') this.sendAnswerCount();
@@ -119,16 +112,6 @@ class RoundGame extends Room {
   }
 
   // ----- Messages -----
-  timingFields() {
-    const now = Date.now();
-    const timeLimitMs = this.round.time * 1000;
-    return {
-      readyMs: Math.max(0, this.answersOpenAt - now),
-      timeMs: Math.max(0, Math.min(timeLimitMs, this.answersCloseAt - now)),
-      fullMs: timeLimitMs,
-    };
-  }
-
   // How many connected players have answered, counted in one pass (this runs for every answer: up to 300 a second).
   answerCountMsg() {
     let n = 0, total = 0;

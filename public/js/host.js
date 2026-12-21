@@ -22,7 +22,6 @@ const SCOREBOARD_COMPACT_ABOVE = 8;                       // more players than t
 const PODIUM_LIST_START_DELAY_S = 1.6;
 
 // ===== State =====
-const timers = createTimerController();
 const countdownTimers = createTimerController();            // the countdown banner ("Next in ...")
 const KEEP_COUNTDOWN_BANNER = new Set(['autoNext', 'answerCount', 'lobby']);   // any other message means the screen moved on
 
@@ -154,7 +153,7 @@ function showCountdown(text, ms) {
   countdownTimers.stop();
   $('#countdownText').textContent = text;
   $('#countdownBanner').hidden = false;
-  countdownTimers.run(null, $('#countdownNum'), ms);
+  countdownTimers.run($('#countdownNum'), ms);
 }
 
 function hideCountdown() {
@@ -264,19 +263,12 @@ const messageHandlers = {
   },
 
   question(m) {
-    timers.stop();
     $('#qNum').textContent = 'Question ' + (m.index + 1);
     $('#qText').textContent = m.text;
     setPicture($('#qImage'), m.image);
     $('#question').classList.toggle('pic', !!m.image);   // picture questions get the big-picture layout (host.css)
-    $('#qChoices').replaceChildren();
-    $('#qReady').hidden = false;
+    $('#qChoices').replaceChildren(...(m.type === 'text' ? [typeHint()] : choiceTiles(m.choices)));
     show('question');
-
-    timers.afterReady(m.readyMs, $('#qReady'), () => {
-      $('#qReady').hidden = true;
-      $('#qChoices').replaceChildren(...(m.type === 'text' ? [typeHint()] : choiceTiles(m.choices)));
-    });
   },
 
   answerCount(m) { $('#qAnswers').textContent = `${m.n}/${m.total}`; },
@@ -284,7 +276,6 @@ const messageHandlers = {
   autoNext(m) { showCountdown('Next in', m.ms); },
 
   reveal(m) {
-    timers.stop();
     $('#rNum').textContent = 'Question ' + (m.index + 1);
     $('#rText').textContent = m.text;
     setPicture($('#rImage'), m.image);
@@ -307,7 +298,6 @@ const messageHandlers = {
   },
 
   podium(m) {
-    timers.stop();
     $('#pTitle').textContent = m.title;
 
     const placesShown = PODIUM_DISPLAY_ORDER.filter(place => m.top[place]);

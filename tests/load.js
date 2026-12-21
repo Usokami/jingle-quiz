@@ -43,7 +43,6 @@ async function fetchAsset(port, assetPath, headers) {
 
   const hostBefore = host.msgs.length, cpuQ0 = s.cpuSeconds();
   host.send({ t: 'next' });
-  await sleep(4100);
   const openAt = Date.now();
   await Promise.all(players.map(p => sleep(Math.random() * 800).then(() => p.send({ t: 'answer', choice: Math.floor(Math.random() * 4) }))));
   await host.waitFor(m => m.t === 'answerCount' && m.n === players.length, 10000);

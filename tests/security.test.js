@@ -273,7 +273,7 @@ async function leakScan(game, extra, forbidden) {
   const p = await makePlayer(s.port, host.pin, 'scout');
   host.send({ t: 'next' });
   await p.waitFor(m => m.t === (game === 'quiz' ? 'question' : 'price_round'));
-  await sleep(4400);
+  await sleep(300);
   host.send({ t: 'next' });                                                        // skip to the reveal
   await p.waitFor(m => /result/.test(m.t), 4000);
   const revealAt = p.msgs.findIndex(m => /result/.test(m.t));
@@ -285,16 +285,12 @@ async function leakScan(game, extra, forbidden) {
 attack('leak: a quiz phone never receives the answer before the reveal', () => leakScan('quiz', {}, ['answer', 'answers', 'correctText']));
 attack('leak: a price phone never receives the real price before the reveal', () => leakScan('price', { rounds: 2 }, ['actualPrice', 'offPercent']));
 
-attack('rules: guesses before the window opens / twice / invalid are rejected, only the first counts', async () => {
+attack('rules: guesses that are invalid or sent twice are rejected, only the first valid one counts', async () => {
   const s = await startServer();
   const host = await makeHost(s.port, 'price', { rounds: 1 });
   const p = await makePlayer(s.port, host.pin, 'rules');
   host.send({ t: 'next' });
   await p.waitFor(m => m.t === 'price_round');
-  p.send({ t: 'guess', guess: 111 });                                              // during the 4 s "get ready"
-  await sleep(500);
-  const earlyAccepted = p.msgs.some(m => m.t === 'price_locked');
-  await sleep(4000);
   for (const bad of [-5, 'abc', null, 1e12, NaN, {}, [1]]) p.send({ t: 'guess', guess: bad });
   await sleep(300);
   const invalidAccepted = p.msgs.some(m => m.t === 'price_locked');
@@ -302,7 +298,25 @@ attack('rules: guesses before the window opens / twice / invalid are rejected, o
   p.send({ t: 'guess', guess: 999 }); await sleep(200);                            // a second answer is ignored
   host.send({ t: 'next' });
   const res = await p.waitFor(m => m.t === 'price_result', 3000);
-  return { pass: !earlyAccepted && !invalidAccepted && !!res && res.guess === 50, detail: `early=${earlyAccepted} invalid=${invalidAccepted} finalGuess=${res && res.guess} (want 50)` };
+  return { pass: !invalidAccepted && !!res && res.guess === 50, detail: `invalid=${invalidAccepted} finalGuess=${res && res.guess} (want 50)` };
+});
+
+attack('rules: there is no timer — a round never closes by itself and a late answer still counts', async () => {
+  const s = await startServer();
+  const quiz = { title: 'no timer', questions: [{ q: 'Pick the first', choices: ['yes', 'no'], answer: 0, time: 5 }] };   // 5 s is the shortest `time`
+  const host = await makeHost(s.port, 'quiz', { quiz });
+  const p = await makePlayer(s.port, host.pin, 'slow');
+  host.send({ t: 'next' });
+  const question = await p.waitFor(m => m.t === 'question');
+  await sleep(6500);                                                               // longer than the question's `time`
+  const closedByItself = host.msgs.some(m => m.t === 'reveal') || p.msgs.some(m => m.t === 'result');
+  p.send({ t: 'answer', choice: 0 });
+  const accepted = await p.waitFor(m => m.t === 'answered', 2000);
+  host.send({ t: 'next' });
+  const result = await p.waitFor(m => m.t === 'result', 3000);
+  const noClockFields = ['readyMs', 'timeMs', 'fullMs'].every(k => !(k in question));
+  const pass = !closedByItself && !!accepted && !!result && result.correct && result.points === 500 && noClockFields;
+  return { pass, detail: `closedByItself=${closedByItself} accepted=${!!accepted} correct=${result && result.correct} points=${result && result.points} (want 500: correct, slowest) clockFieldsInMessage=${!noClockFields}` };
 });
 
 // =====================================================================================================================
@@ -315,7 +329,6 @@ attack('flow: a quiz round — host sees n/total, nothing reveals by itself, Ski
   const ps = []; for (let i = 0; i < 3; i++) ps.push(await makePlayer(s.port, host.pin, 'p' + i));
   host.send({ t: 'next' });
   await ps[0].waitFor(m => m.t === 'question');
-  await sleep(4300);
   ps.forEach((p, i) => p.send({ t: 'answer', choice: i }));
   await host.waitFor(m => m.t === 'answerCount' && m.n === 3, 3000);
   await sleep(1500);                                    // everyone has answered: the round must keep waiting for the host

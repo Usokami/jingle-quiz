@@ -135,7 +135,7 @@ class QuizGame extends RoundGame {
     return {
       t: 'question', index: this.roundIndex, total: this.totalRounds, text: question.q,
       ...(isTypedQuestion(question) ? { type: 'text' } : { choices: question.choices }),
-      image: question.image, ...this.timingFields(),
+      image: question.image,
     };
   }
 

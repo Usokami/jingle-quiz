@@ -1,6 +1,6 @@
 // Shared client helpers for computerScience-event. Loaded first by every page.
 //
-// Sections: constants · game-module registry · DOM helpers · network · timers · themes · snowfall
+// Sections: constants · game-module registry · DOM helpers · network · countdown · themes · snowfall
 
 // ===== Constants =====
 const SYMBOLS = ['▲', '◆', '●', '■'];   // answer shapes, matching the colour classes .c0–.c3
@@ -84,42 +84,26 @@ function connect(onOpen, onMessage) {
   };
 }
 
-// ===== Timers =====
-// Animates a shrinking bar and/or a seconds number over `ms`. Returns a cancel function.
-function runTimer(barElement, numberElement, ms, fullMs = ms) {
+// ===== Countdown =====
+// Counts a seconds number down over `ms` (used only by the host's optional "Next in …" banner). Returns a cancel function.
+function runTimer(numberElement, ms) {
   let frame;
   const endsAt = performance.now() + ms;
   const tick = () => {
     const left = Math.max(0, endsAt - performance.now());
-    if (barElement) barElement.style.transform = `scaleX(${left / fullMs})`;
-    if (numberElement) numberElement.textContent = Math.ceil(left / 1000);
+    numberElement.textContent = Math.ceil(left / 1000);
     if (left > 0) frame = requestAnimationFrame(tick);
   };
   tick();
   return () => cancelAnimationFrame(frame);
 }
 
-// Owns one screen's timers so they can all be cancelled together when the screen changes.
+// Owns one countdown so it can be cancelled when the screen changes.
 function createTimerController() {
   let cancelAnimation = () => {};
-  let pendingTimeout;
   return {
-    stop() { cancelAnimation(); clearTimeout(pendingTimeout); },
-
-    // Shrinking bar/number for `ms` (see runTimer).
-    run(barElement, numberElement, ms, fullMs) { cancelAnimation = runTimer(barElement, numberElement, ms, fullMs); },
-
-    // Runs `callback` once after `ms`.
-    later(ms, callback) { pendingTimeout = setTimeout(callback, ms); },
-
-    // The common "get ready" pattern: count down `readyMs` into countdownElement, then call onOpen
-    // (immediately if there is nothing to wait for).
-    afterReady(readyMs, countdownElement, onOpen) {
-      if (readyMs > 0) {
-        cancelAnimation = runTimer(null, countdownElement, readyMs);
-        pendingTimeout = setTimeout(onOpen, readyMs);
-      } else onOpen();
-    },
+    stop() { cancelAnimation(); },
+    run(numberElement, ms) { cancelAnimation = runTimer(numberElement, ms); },
   };
 }
 

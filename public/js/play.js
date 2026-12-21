@@ -16,7 +16,6 @@ const saveSession = (gamePin, value) => localStorage.setItem(sessionKey(gamePin)
 const clearSession = gamePin => localStorage.removeItem(sessionKey(gamePin));
 
 // ===== State =====
-const timers = createTimerController();
 let pin = (new URLSearchParams(location.search).get('pin') || '').trim();
 let session = loadSession(pin);        // { id, name } once the server has accepted us, else just { name }
 let hasJoined = false;
@@ -66,7 +65,6 @@ const messageHandlers = {
   question: showQuestion,
 
   answered(m) {
-    timers.stop();
     const typed = m.text !== undefined;               // a typed answer shows what was typed
     $('#answeredSym').textContent = typed ? '' : SYMBOLS[m.choice];
     $('#answeredText').hidden = !typed;
@@ -75,11 +73,10 @@ const messageHandlers = {
   },
 
   result(m) {
-    timers.stop();
-    const outcome = m.correct ? 'correct' : m.answered ? 'wrong' : 'timeout';
+    const outcome = m.correct ? 'correct' : m.answered ? 'wrong' : 'noAnswer';
     $('#result').className = 'screen ' + (m.correct ? 'good' : 'bad');
-    $('#resMark').textContent = { correct: '✅', wrong: '❌', timeout: '⌛' }[outcome];
-    $('#resTitle').textContent = { correct: 'Correct!', wrong: 'Not quite', timeout: "Time's up" }[outcome];
+    $('#resMark').textContent = { correct: '✅', wrong: '❌', noAnswer: '⌛' }[outcome];
+    $('#resTitle').textContent = { correct: 'Correct!', wrong: 'Not quite', noAnswer: 'No answer' }[outcome];
     $('#resPoints').textContent = '+' + m.points + ' points';
     $('#resStreak').textContent = m.streak >= MIN_STREAK_TO_SHOW ? `🔥 Answer streak: ${m.streak}` : '';
     $('#resRank').textContent = `You're #${m.rank} of ${m.of}`;
@@ -88,10 +85,9 @@ const messageHandlers = {
     show('result');
   },
 
-  wait() { timers.stop(); show('wait'); },
+  wait() { show('wait'); },
 
   podium(m) {
-    timers.stop();
     $('#podMark').textContent = PODIUM_MEDALS[m.rank - 1] || PARTICIPATION_MEDAL;
     $('#podTitle').textContent = m.rank <= PODIUM_MEDALS.length ? `You placed #${m.rank}!` : `You finished #${m.rank} of ${m.of}`;
     $('#podScore').textContent = m.score + ' points';
@@ -130,32 +126,21 @@ $('#ansTextForm').addEventListener('submit', event => {
 
 // ===== Question screens =====
 function showQuestion(m) {
-  timers.stop();
-
-  const openAnswers = () => {
-    $('#ansText').textContent = m.text;
-    setPicture($('#ansImage'), m.image);
-    const typed = m.type === 'text';                  // typed question: a text box instead of buttons
-    $('#ansChoices').hidden = typed;
-    $('#ansTextForm').hidden = !typed;
-    if (typed) {
-      $('#ansTextInput').value = '';
-      $('#ansTextError').textContent = '';
-    } else {
-      const buttons = $('#ansChoices');
-      buttons.replaceChildren(...m.choices.map((text, i) =>
-        el('button', { class: 'choice c' + i, onclick: () => sendToServer({ t: 'answer', choice: i }) },
-          el('span', { class: 'sym' }, SYMBOLS[i]), el('span', {}, text))));
-      buttons.style.gridTemplateRows = m.choices.length > 2 ? '1fr 1fr' : '1fr';
-    }
-    show('answer');
-    if (typed) $('#ansTextInput').focus();
-  };
-
-  if (m.readyMs > 0) {
-    $('#readyText').textContent = m.text;
-    setPicture($('#readyImage'), m.image);
-    show('ready');
+  $('#ansText').textContent = m.text;
+  setPicture($('#ansImage'), m.image);
+  const typed = m.type === 'text';                  // typed question: a text box instead of buttons
+  $('#ansChoices').hidden = typed;
+  $('#ansTextForm').hidden = !typed;
+  if (typed) {
+    $('#ansTextInput').value = '';
+    $('#ansTextError').textContent = '';
+  } else {
+    const buttons = $('#ansChoices');
+    buttons.replaceChildren(...m.choices.map((text, i) =>
+      el('button', { class: 'choice c' + i, onclick: () => sendToServer({ t: 'answer', choice: i }) },
+        el('span', { class: 'sym' }, SYMBOLS[i]), el('span', {}, text))));
+    buttons.style.gridTemplateRows = m.choices.length > 2 ? '1fr 1fr' : '1fr';
   }
-  timers.afterReady(m.readyMs, $('#readyCount'), openAnswers);
+  show('answer');
+  if (typed) $('#ansTextInput').focus();
 }

@@ -4,7 +4,6 @@
 // shared #scoreboard / #podium screens. Relies on the host page's shared classes (.screen, .top, .wide,
 // .count, .rows, .row, .gamecard) and on the server's price_* messages.
 (() => {
-  const timers = createTimerController();
   let sendToServer = () => {};
 
   // ----- Markup and styles -----
@@ -26,7 +25,7 @@
     #priceReveal .chart-bar { height: clamp(50px, 12vh, 150px); }
     #priceReveal .chart-tile { min-height: 64px; }
     /* Round and reveal share one layout so the picture stays put: picture in the middle of the screen,
-       timer / actual price on its left, guess count / closest guesses on its right. --price-pic is the picture's side. */
+       actual price on its left, guess count / closest guesses on its right. --price-pic is the picture's side. */
     #priceRound, #priceReveal { --price-pic: clamp(240px, min(100vh - 340px, 44vw), 860px); }
     #priceReveal { --price-pic: clamp(160px, min(100vh - 640px, 30vw), 520px); }
     #priceRound .price-stage, #priceReveal .price-stage { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px; align-items: center; width: min(1500px, 100%); }
@@ -56,9 +55,7 @@
         <button class="btn ghost" id="priceSkip">Skip</button>
       </div>
       <div class="price-stage wide">
-        <div class="price-side">
-          <div class="big" id="priceReady" style="font-size:6rem"></div>
-        </div>
+        <div class="price-side"></div>
         <div class="price-item pop"><img id="priceImg" alt=""><h2 id="priceName"></h2></div>
         <div class="price-side">
           <div class="count"><b id="priceAnswers">0</b>guesses</div>
@@ -95,19 +92,14 @@
 
   // ----- Live screens -----
   function showRound(m) {
-    timers.stop();
     $('#priceNum').textContent = 'Round ' + (m.index + 1);
     $('#priceName').textContent = m.name;
     setPicture($('#priceImg'), m.imageUrl);
     $('#priceAnswers').textContent = '0';
-    $('#priceReady').hidden = false;
     show('priceRound');
-
-    timers.afterReady(m.readyMs, $('#priceReady'), () => { $('#priceReady').hidden = true; });
   }
 
   function showReveal(m) {
-    timers.stop();
     $('#priceRevealNum').textContent = 'Round ' + (m.index + 1);
     $('#priceRevealName').textContent = m.name;
     setPicture($('#priceRevealImg'), m.imageUrl);
@@ -139,8 +131,6 @@
   const observingHandlers = {                 // react, but let host.js process the message as well
     created(m) { $('#pricePin').textContent = m.pin; },
     answerCount(m) { $('#priceAnswers').textContent = `${m.n}/${m.total}`; },
-    podium() { timers.stop(); },
-    gone() { timers.stop(); },
   };
 
   registerGame({

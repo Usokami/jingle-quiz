@@ -68,7 +68,7 @@ Optionally give it a look: add its `kind` to `GAME_THEMES` in `public/js/common.
 ## Games
 The host home screen offers two games. Choosing one creates the game and opens its lobby at once (same PIN, lobby and podium):
 - **Quizmas** – multiple-choice questions (details below).
-- **กาดม่วนก๊วนCS** – a product picture and name appear; everyone types a price guess before time runs out.
+- **กาดม่วนก๊วนCS** – a product picture and name appear; everyone types a price guess, and the host ends the round.
   After each round the host screen shows the actual price and the closest guesses, each phone shows the actual price
   next to the player's own guess, and a leaderboard follows. Points per round:
   `round(1000 * max(0, 1 - |guess - actual| / actual))` — exact = 1000, off by 50% or more = 0. Guesses within 10%
@@ -79,8 +79,8 @@ The host home screen offers two games. Choosing one creates the game and opens i
 ## Fair play and protection
 What the server does so one person cannot spoil a game for everyone (all of it is automatic; nothing to set up):
 - **Answers stay on the server.** The correct choice, the accepted typed spellings and the real price are only sent at the
-  reveal. Every answer is timed by the server's clock, a player can answer once, and one before the question opens or after
-  time is up is refused, so a modified page or a script cannot gain anything.
+  reveal. Every answer is timed by the server's clock and a player can answer only once, so a modified page or a
+  script cannot gain anything.
 - **One seat per connection.** A phone that already has a seat cannot take another, and cannot create or resume a game.
   A player who drops and reconnects gets the same seat back (same score, same answer).
 - **Nicknames** lose invisible and direction-changing characters (zero-width spaces, right-to-left overrides, control
@@ -102,8 +102,9 @@ What the server does so one person cannot spoil a game for everyone (all of it i
   by default because a venue's Wi-Fi can put every phone behind a single public address; on a LAN each phone has its own address,
   so it is safe there.
 
-What no server can stop: a player googling the answer on another tab, or friends telling each other the answer. Short time limits
-and questions a search engine cannot answer (a picture, a joke, something about the room) are the practical defences.
+What no server can stop: a player googling the answer on another tab, or friends telling each other the answer. Questions a search
+engine cannot answer (a picture, a joke, something about the room) and a host who presses Skip soon after most players have answered
+are the practical defences.
 
 Limits are per IP address. On a venue's shared Wi-Fi every phone can look like one address, so someone *on that network* can
 still use up that address's allowance (for example, trying 20 wrong PINs stops everyone behind the same address from joining for
@@ -147,9 +148,10 @@ PIN does not say which game it is). Choosing **← Back** in the lobby returns t
 The themes are pure CSS (no extra image files, so they work offline); on short screens (under 760 px tall) the decoration takes less room so the content keeps its space, and `prefers-reduced-motion` stops the twinkling lights.
 
 ## Ending a round
-There is no on-screen timer and no automatic reveal when everyone has answered: the host sees "n/total" answers and presses
-**Skip** when ready. A round that nobody skips still closes by itself when its `time` (in `questions.json` / `price.json`) runs out
-(answers after that are refused, and a faster correct answer still scores more), so phones and host screen show no clock.
+There is no timer anywhere: no countdown, no "get ready" pause and no deadline. Answers open the moment a question appears, the host
+sees "n/total" answers and presses **Skip** when ready, and a round nobody skips simply waits. Answers are never refused for being late.
+Speed still scores: the `time` of a question (in `questions.json` / `price.json`, 5–120 seconds) is only the scale for the speed bonus,
+so an instant answer earns the most and an answer after `time` seconds or later earns the minimum speed points.
 
 ## Auto next
 **Off by default.** After a round's results (the reveal) and again after the leaderboard, the game waits for the host to
@@ -175,11 +177,11 @@ earned (🔥 marks an answer streak), one player per row. With more than 8 playe
 scrolls inside the screen, so the Next button stays visible even with 300 players. The final podium still shows the top 10.
 
 ## How the quiz works
-Lobby → question (4 s "get ready", then answers open) → answer reveal with a bar chart → scoreboard → … → podium.
+Lobby → question (answers open at once) → answer reveal with a bar chart → scoreboard → … → podium.
 The host clicks one **Next** button to move through each step, and can click a player's name in the lobby to remove them.
-The host presses **Skip** to end a question early; otherwise it ends when its `time` runs out.
+The host presses **Skip** to end a question; there is no timer, so it waits until then.
 
-Scoring: correct answers earn 500–1000 points depending on speed, plus +100 per streak (max +500).
+Scoring: correct answers earn 500–1000 points depending on speed (1000 if instant, 500 after the question's `time`), plus +100 per streak (max +500).
 Players and the host can refresh or reconnect without losing progress.
 
 ## Your own questions
@@ -188,7 +190,7 @@ Edit `questions.json` (the host page has no setup screen: choosing **Quizmas** c
 { "title": "My quiz",
   "questions": [ { "q": "Question?", "choices": ["A", "B", "C", "D"], "answer": 0, "time": 20 } ] }
 ```
-`answer` is the index of the correct choice (0 = first). Each question needs 2–4 choices; `time` is in seconds (5–120).
+`answer` is the index of the correct choice (0 = first). Each question needs 2–4 choices; `time` (seconds, 5–120) sets the scale for the speed bonus and is not a deadline.
 
 A question can also show a picture ("What is this?"): add `"image": "/img/quiz/dog.jpg"`, where the file is in
 `public/img/quiz/` (or use an `https://...` address). File names may use only English letters, numbers, `-`, `_` and `.`.

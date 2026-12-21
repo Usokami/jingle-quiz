@@ -124,7 +124,7 @@ class PriceGame extends RoundGame {
   roundMsg() {
     return {
       t: 'price_round', index: this.roundIndex, total: this.totalRounds, currency: config.currency,
-      name: this.round.name, imageUrl: this.round.imageUrl, ...this.timingFields(),
+      name: this.round.name, imageUrl: this.round.imageUrl,
     };
   }
 

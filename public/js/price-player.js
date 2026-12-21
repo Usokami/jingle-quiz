@@ -3,14 +3,13 @@
 // (see common.js). Relies on the player page's shared classes (.screen, .pill, .mark) and on the
 // server's price_* messages. The final podium is play.js's shared #podium screen.
 (() => {
-  const timers = createTimerController();
   let sendToServer = () => {};
 
   // ----- Markup and styles -----
   document.head.append(el('style', {}, `
     .price-photo { width: min(86vw, 360px); height: min(26vh, 230px); object-fit: contain; background: #fff; border-radius: 18px; padding: 8px; display: block; }
     #priceGuess.screen { justify-content: flex-start; padding: 16px; gap: 10px; }
-    #priceGuess h2, #priceReady h2 { margin: 0; font-size: 1.5rem; max-width: 600px; }
+    #priceGuess h2 { margin: 0; font-size: 1.5rem; max-width: 600px; }
     .price-form { width: min(420px, 100%); display: flex; flex-direction: column; gap: 10px; }
     .price-input { position: relative; }
     .price-input span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-weight: 900; font-size: 1.4rem; color: #555; }
@@ -23,12 +22,6 @@
   `));
 
   document.body.insertAdjacentHTML('beforeend', `
-    <section class="screen" id="priceReady" hidden>
-      <img class="price-photo" id="priceReadyImg" alt="">
-      <h2 id="priceReadyName"></h2>
-      <p class="big pop" id="priceCount"></p>
-    </section>
-
     <section class="screen" id="priceGuess" hidden>
       <img class="price-photo" id="priceGuessImg" alt="">
       <h2 id="priceGuessName"></h2>
@@ -70,7 +63,7 @@
   // How the result is described. Judged on accuracy only, so a quick answer never upgrades the label.
   function verdict(m) {
     const accuracy = accuracyPoints(m);
-    if (m.guess === null) return { mark: '⌛', title: "Time's up" };
+    if (m.guess === null) return { mark: '⌛', title: 'No guess' };
     if (accuracy >= 950) return { title: 'Spot on!' };
     if (accuracy >= 800) return { title: 'So close!' };
     if (accuracy >= 500) return { title: 'Not bad' };
@@ -89,41 +82,28 @@
 
   // ----- Screens -----
   function showRound(m) {
-    timers.stop();
-
-    const openGuessing = () => {
-      $('#priceGuessName').textContent = m.name;
-      setPicture($('#priceGuessImg'), m.imageUrl);
-      $('#priceCurrency').textContent = m.currency;
-      $('#priceInput').value = '';
-      $('#priceError').textContent = '';
-      show('priceGuess');
-      $('#priceInput').focus();
-    };
-
-    if (m.readyMs > 0) {
-      $('#priceReadyName').textContent = m.name;
-      setPicture($('#priceReadyImg'), m.imageUrl);
-      show('priceReady');
-    }
-    timers.afterReady(m.readyMs, $('#priceCount'), openGuessing);
+    $('#priceGuessName').textContent = m.name;
+    setPicture($('#priceGuessImg'), m.imageUrl);
+    $('#priceCurrency').textContent = m.currency;
+    $('#priceInput').value = '';
+    $('#priceError').textContent = '';
+    show('priceGuess');
+    $('#priceInput').focus();
   }
 
   function showLocked(m) {
-    timers.stop();
     $('#priceLockedGuess').textContent = formatPrice(m.currency, m.guess);
     show('priceLocked');
   }
 
   function showResult(m) {
-    timers.stop();
     const { mark, title } = verdict(m);
     $('#priceResult').className = 'screen ' + (accuracyPoints(m) >= 500 ? 'good' : 'bad');
     $('#priceResMark').textContent = mark || '';
     $('#priceResTitle').textContent = title;
     $('#priceResActual').textContent = formatPrice(m.currency, m.actualPrice);
     $('#priceResGuess').textContent = m.guess === null ? '—' : formatPrice(m.currency, m.guess);
-    $('#priceResOff').textContent = m.guess === null ? 'You did not guess in time'
+    $('#priceResOff').textContent = m.guess === null ? 'You did not guess'
       : m.offPercent === 0 ? 'Right on the money'
       : `${m.offPercent}% too ${m.guess > m.actualPrice ? 'high' : 'low'}`;
     $('#priceResPoints').textContent = '+' + m.points + ' points' + (m.bonus ? ` (incl. +${m.bonus} speed bonus)` : '');
@@ -145,7 +125,6 @@
     // Return true to consume a message; false lets the player page handle it too.
     onMsg(m) {
       if (Object.hasOwn(consumingHandlers, m.t)) { consumingHandlers[m.t](m); return true; }
-      if (['podium', 'kicked', 'cancelled'].includes(m.t)) timers.stop();
       return false;
     },
   });
