@@ -5,11 +5,13 @@ const { RoundGame } = require('../src/round-game');
 const { validateQuiz, loadDefaultQuiz } = require('../src/quiz-data');
 
 // Scoring: 500–1000 points depending on speed, plus a streak bonus of +100 per extra correct answer (max +500).
+// A correct answer sent after the question timer ran out earns a flat LATE_POINTS instead.
+const LATE_POINTS = 50;
 const MAX_POINTS = 1000;
 const STREAK_BONUS = 100;
 const MAX_STREAK_BONUS_STEPS = 5;
 const MAX_TYPED_ANSWER_LENGTH = 100;
-const QUESTION_TIMER_MS = 30e3;      // shown on the host screen; at zero a sound plays and the question stays open
+const QUESTION_TIMER_MS = 30e3;      // shown on the host screen; at zero a sound plays, the question stays open
 
 function pointsForCorrectAnswer(answerDelayMs, timeLimitMs, streak) {
   const speedFraction = Math.min(1, answerDelayMs / timeLimitMs);
@@ -108,7 +110,7 @@ class QuizGame extends RoundGame {
 
       if (p.lastCorrect) {
         p.streak++;
-        p.lastPoints = pointsForCorrectAnswer(p.answerDelayMs, timeLimitMs, p.streak);
+        p.lastPoints = p.answerDelayMs > QUESTION_TIMER_MS ? LATE_POINTS : pointsForCorrectAnswer(p.answerDelayMs, timeLimitMs, p.streak);
       } else {
         p.streak = 0;
         p.lastPoints = 0;

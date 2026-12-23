@@ -183,6 +183,7 @@ The host clicks one **Next** button to move through each step, and can click a p
 The host presses **Skip** to end a question; the question waits until then, even after the timer reaches zero.
 
 Scoring: correct answers earn 500–1000 points depending on speed (1000 if instant, 500 after the question's `time`), plus +100 per streak (max +500).
+In Quizmas a correct answer sent after the 30-second timer earns a flat 50 points (it still keeps the streak going).
 Players and the host can refresh or reconnect without losing progress.
 
 ## Your own questions
