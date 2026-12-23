@@ -112,7 +112,7 @@
       "time": 30
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (2 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-1.jpg",
       "answers": [
@@ -121,7 +121,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (4 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-2.jpg",
       "answers": [
@@ -130,7 +130,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (2 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-3.jpg",
       "answers": [
@@ -139,7 +139,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (3 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-4.jpg",
       "answers": [
@@ -148,7 +148,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (2 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-5.jpg",
       "answers": [
@@ -157,7 +157,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (2 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-6.jpg",
       "answers": [
@@ -166,7 +166,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (3 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-7.jpg",
       "answers": [
@@ -175,7 +175,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (3 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-8.jpg",
       "answers": [
@@ -184,7 +184,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (2 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-9.jpg",
       "answers": [
@@ -193,7 +193,7 @@
       "time": 60
     },
     {
-      "q": "ภาพนี้คืออะไร",
+      "q": "ภาพนี้คืออะไร (3 พยางค์)",
       "type": "text",
       "image": "/img/quiz/davinci-10.jpg",
       "answers": [
