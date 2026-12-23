@@ -79,13 +79,18 @@ function connect(onOpen, onMessage) {
   };
   open();
   return {
-    send(message) { if (socket && socket.readyState === 1) socket.send(JSON.stringify(message)); },
+    // Returns true when the message went out, false when the connection is not open right now.
+    send(message) {
+      if (!socket || socket.readyState !== 1) return false;
+      socket.send(JSON.stringify(message));
+      return true;
+    },
     stop() { stopped = true; socket && socket.close(); },
   };
 }
 
 // ===== Countdown =====
-// Counts a seconds number down over `ms` (used only by the host's optional "Next in …" banner). Returns a cancel function.
+// Counts a seconds number down over `ms` (the host's question timer and "Next in …" banner). Returns a cancel function.
 function runTimer(numberElement, ms) {
   let frame;
   const endsAt = performance.now() + ms;

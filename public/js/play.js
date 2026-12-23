@@ -64,13 +64,7 @@ const messageHandlers = {
 
   question: showQuestion,
 
-  answered(m) {
-    const typed = m.text !== undefined;               // a typed answer shows what was typed
-    $('#answeredSym').textContent = typed ? '' : SYMBOLS[m.choice];
-    $('#answeredText').hidden = !typed;
-    $('#answeredText').textContent = typed ? m.text : '';
-    show('answered');
-  },
+  answered: showAnswered,
 
   result(m) {
     const outcome = m.correct ? 'correct' : m.answered ? 'wrong' : 'noAnswer';
@@ -115,13 +109,30 @@ function onMessage(m) {
   if (handler) handler(m);
 }
 
+// ===== Answering =====
+// The "locked in" screen: the server's confirmation shows it, but so does the tap itself, so the phone reacts at once
+// instead of waiting for a round trip on a busy network. If the server did not take the answer, the result screen that
+// follows (or the question it replays after a reconnect) replaces it.
+function showAnswered(m) {
+  const typed = m.text !== undefined;                 // a typed answer shows what was typed
+  $('#answeredSym').textContent = typed ? '' : SYMBOLS[m.choice];
+  $('#answeredText').hidden = !typed;
+  $('#answeredText').textContent = typed ? m.text : '';
+  show('answered');
+}
+
+// Sends an answer and, only if it really went out, shows the locked-in screen straight away.
+function submitAnswer(message, shown) {
+  if (sendToServer(message)) showAnswered(shown);
+}
+
 // ===== Typed answers =====
 $('#ansTextForm').addEventListener('submit', event => {
   event.preventDefault();
   const text = $('#ansTextInput').value.trim();
   if (!text) { $('#ansTextError').textContent = 'Type your answer first · พิมพ์คำตอบก่อน'; return; }
   $('#ansTextError').textContent = '';
-  sendToServer({ t: 'answer', text });
+  submitAnswer({ t: 'answer', text }, { text });
 });
 
 // ===== Question screens =====
@@ -137,7 +148,7 @@ function showQuestion(m) {
   } else {
     const buttons = $('#ansChoices');
     buttons.replaceChildren(...m.choices.map((text, i) =>
-      el('button', { class: 'choice c' + i, onclick: () => sendToServer({ t: 'answer', choice: i }) },
+      el('button', { class: 'choice c' + i, onclick: () => submitAnswer({ t: 'answer', choice: i }, { choice: i }) },
         el('span', { class: 'sym' }, SYMBOLS[i]), el('span', {}, text))));
     buttons.style.gridTemplateRows = m.choices.length > 2 ? '1fr 1fr' : '1fr';
   }

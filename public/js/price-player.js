@@ -3,6 +3,7 @@
 // (see common.js). Relies on the player page's shared classes (.screen, .pill, .mark) and on the
 // server's price_* messages. The final podium is play.js's shared #podium screen.
 (() => {
+  const MAX_GUESS = 1e9;              // the same limit as the server's, so a guess it would refuse is never shown as locked in
   let sendToServer = () => {};
 
   // ----- Markup and styles -----
@@ -75,9 +76,10 @@
     event.preventDefault();
     const text = $('#priceInput').value.trim();
     const guess = Number(text);
-    if (!text || !Number.isFinite(guess) || guess < 0) { $('#priceError').textContent = 'Type a price, like 1250'; return; }
+    if (!text || !Number.isFinite(guess) || guess < 0 || guess > MAX_GUESS) { $('#priceError').textContent = 'Type a price, like 1250'; return; }
     $('#priceError').textContent = '';
-    sendToServer({ t: 'guess', guess });
+    // Show "locked in" at once if the guess really went out; the server's confirmation shows the same screen.
+    if (sendToServer({ t: 'guess', guess })) showLocked({ currency: $('#priceCurrency').textContent, guess });
   });
 
   // ----- Screens -----
