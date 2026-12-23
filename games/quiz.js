@@ -9,6 +9,7 @@ const MAX_POINTS = 1000;
 const STREAK_BONUS = 100;
 const MAX_STREAK_BONUS_STEPS = 5;
 const MAX_TYPED_ANSWER_LENGTH = 100;
+const QUESTION_TIMER_MS = 30e3;      // shown on the host screen; at zero a sound plays and the question stays open
 
 function pointsForCorrectAnswer(answerDelayMs, timeLimitMs, streak) {
   const speedFraction = Math.min(1, answerDelayMs / timeLimitMs);
@@ -136,6 +137,7 @@ class QuizGame extends RoundGame {
       t: 'question', index: this.roundIndex, total: this.totalRounds, text: question.q,
       ...(isTypedQuestion(question) ? { type: 'text' } : { choices: question.choices }),
       image: question.image,
+      timerMs: Math.max(0, this.answersOpenAt + QUESTION_TIMER_MS - Date.now()),   // what is left, so a host refresh does not restart it
     };
   }
 

@@ -24,6 +24,10 @@ const PODIUM_LIST_START_DELAY_S = 1.6;
 // ===== State =====
 const countdownTimers = createTimerController();            // the countdown banner ("Next in ...")
 const KEEP_COUNTDOWN_BANNER = new Set(['autoNext', 'answerCount', 'lobby']);   // any other message means the screen moved on
+const questionTimer = createTimerController();             // the 30-second clock on a question
+const timeUpSound = new Audio('/sound_assets/tuturu.mp3');
+timeUpSound.preload = 'auto';
+let timeUpTimeout;
 
 // ===== Network =====
 let passwordRequired = false;       // the server has HOST_PASSWORD set
@@ -164,6 +168,21 @@ function hideCountdown() {
 // The countdown banner is also a button: clicking it goes to the next step right away.
 $('#countdownBanner').onclick = () => sendToServer({ t: 'next' });
 
+// ===== Question timer: counts down, then only plays a sound (the host still presses Skip) =====
+function startQuestionTimer(ms) {
+  stopQuestionTimer();
+  questionTimer.run($('#qTimer'), ms);
+  // A timeout, not the animation frames above: it also fires while the tab is in the background.
+  if (ms > 0) timeUpTimeout = setTimeout(() => timeUpSound.play().catch(() => {}), ms);   // refused until the page has been clicked
+}
+
+function stopQuestionTimer() {
+  questionTimer.stop();
+  clearTimeout(timeUpTimeout);
+  timeUpSound.pause();
+  timeUpSound.currentTime = 0;
+}
+
 // ===== Rendering helpers =====
 function choiceTiles(choices) {
   return choices.map((text, i) => el('div', { class: 'choice c' + i },
@@ -268,6 +287,7 @@ const messageHandlers = {
     setPicture($('#qImage'), m.image);
     $('#question').classList.toggle('pic', !!m.image);   // picture questions get the big-picture layout (host.css)
     $('#qChoices').replaceChildren(...(m.type === 'text' ? [typeHint()] : choiceTiles(m.choices)));
+    startQuestionTimer(m.timerMs);
     show('question');
   },
 
@@ -322,7 +342,7 @@ const messageHandlers = {
 
 // ===== Message routing =====
 function onMessage(m) {
-  if (!KEEP_COUNTDOWN_BANNER.has(m.t)) hideCountdown();
+  if (!KEEP_COUNTDOWN_BANNER.has(m.t)) { hideCountdown(); stopQuestionTimer(); }
   if (dispatchGame(m)) return;            // a game module may consume it (price_*)
   const handler = messageHandlers[m.t];
   if (handler) handler(m);

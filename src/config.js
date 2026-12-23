@@ -79,5 +79,6 @@ module.exports = {
     '.webp': 'image/webp',
     '.gif': 'image/gif',
     '.ico': 'image/x-icon',
+    '.mp3': 'audio/mpeg',
   },
 };

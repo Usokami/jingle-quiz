@@ -148,7 +148,8 @@ PIN does not say which game it is). Choosing **← Back** in the lobby returns t
 The themes are pure CSS (no extra image files, so they work offline); on short screens (under 760 px tall) the decoration takes less room so the content keeps its space, and `prefers-reduced-motion` stops the twinkling lights.
 
 ## Ending a round
-There is no timer anywhere: no countdown, no "get ready" pause and no deadline. Answers open the moment a question appears, the host
+There is no deadline and no "get ready" pause. In Quizmas the host screen counts down 30 seconds and plays a sound
+(`public/sound_assets/tuturu.mp3`) at zero, but the question stays open. Answers open the moment a question appears, the host
 sees "n/total" answers and presses **Skip** when ready, and a round nobody skips simply waits. Answers are never refused for being late.
 Speed still scores: the `time` of a question (in `questions.json` / `price.json`, 5–120 seconds) is only the scale for the speed bonus,
 so an instant answer earns the most and an answer after `time` seconds or later earns the minimum speed points.
@@ -179,7 +180,7 @@ scrolls inside the screen, so the Next button stays visible even with 300 player
 ## How the quiz works
 Lobby → question (answers open at once) → answer reveal with a bar chart → scoreboard → … → podium.
 The host clicks one **Next** button to move through each step, and can click a player's name in the lobby to remove them.
-The host presses **Skip** to end a question; there is no timer, so it waits until then.
+The host presses **Skip** to end a question; the question waits until then, even after the timer reaches zero.
 
 Scoring: correct answers earn 500–1000 points depending on speed (1000 if instant, 500 after the question's `time`), plus +100 per streak (max +500).
 Players and the host can refresh or reconnect without losing progress.

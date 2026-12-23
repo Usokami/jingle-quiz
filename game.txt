@@ -120,7 +120,8 @@ How a game works
   in for them) or type the PIN on the website, then choose a nickname.
 - The host presses "Start". Each round: answer (open at once) -> reveal ->
   leaderboard of all players -> next round.
-- There is no timer at all (no countdown, no get-ready pause, no deadline) and nothing
+- There is no deadline and no get-ready pause. Quizmas shows a 30-second countdown on
+  the host screen and plays a sound at zero; the question stays open. Nothing
   reveals by itself when everybody has answered: the host sees how many have answered
   and presses "Skip" when ready. A round nobody skips simply waits.
 - After the results and again after the leaderboard, the game waits for the host to
@@ -302,7 +303,7 @@ Notes
   3. When everybody is in, press "Start".
   4. Each round: answer (open at once) -> reveal with a column chart
      -> leaderboard of all players -> next question.
-  5. There is no timer on screen and no auto-reveal: the host presses "Skip" to show the results.
+  5. Quizmas counts down 30 seconds and plays a sound at zero. There is no auto-reveal: the host presses "Skip" to show the results.
      After the reveal and after the leaderboard the game waits for the host to press "Next"
      (automatic moving on is off; with AUTO_NEXT_SECONDS set, click the countdown button at
      the right-middle of the screen, or "Next", to go now).
