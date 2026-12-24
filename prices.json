@@ -20,7 +20,11 @@
     "imageUrl": "/img/price/5.jpg",
     "actualPrice": 45
   },
-  { "name": "PAK Coffee", "imageUrl": "/img/price/26.jpg", "actualPrice": 50 },
+  {
+    "name": "PAK Coffee (จากร้านpak)",
+    "imageUrl": "/img/price/26.jpg",
+    "actualPrice": 50
+  },
   {
     "name": "iPhone Duo จอพับ (256GB)",
     "imageUrl": "/img/price/7.jpg",
@@ -94,12 +98,12 @@
     "actualPrice": 700
   },
   {
-    "name": "กางเกงบ็อกเซอร์ช้างน้อย",
+    "name": "กางเกงช้างน้อย",
     "imageUrl": "/img/price/23.jpg",
     "actualPrice": 199
   },
   {
-    "name": "ยาหม่อง ตราหงส์ไทย",
+    "name": "หงส์ไทย",
     "imageUrl": "/img/price/24.jpg",
     "actualPrice": 35
   },
