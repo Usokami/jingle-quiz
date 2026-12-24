@@ -30,6 +30,24 @@ class RoundGame extends Room {
   get round() { return this.rounds[this.roundIndex]; }
   get totalRounds() { return this.rounds.length; }
 
+  // ----- Pictures: screens download the next round's picture before it is needed -----
+  // Only one round ahead, and never while a question is open, so later pictures stay private.
+  preloadNext(...sockets) {
+    const next = this.rounds[this.roundIndex + 1];
+    const url = this.state !== 'question' && next && (next.image || next.imageUrl);
+    if (url) for (const socket of sockets) send(socket, { t: 'preload', url });
+  }
+
+  hostSnapshot() {
+    super.hostSnapshot();
+    this.preloadNext(this.host);
+  }
+
+  playerSnapshot(player) {
+    super.playerSnapshot(player);
+    this.preloadNext(player.ws);
+  }
+
   // ----- Flow control (host presses "Next") -----
   next() {
     if (this.state === 'lobby') { if (this.players.size) this.nextRound(); }
@@ -96,6 +114,7 @@ class RoundGame extends Room {
     this.sendResults();
     this.hostView = this.revealMsg(summary);
     this.toHost(this.hostView);
+    this.preloadNext(this.host, ...[...this.players.values()].map(player => player.ws));
     this.scheduleAutoNext();
   }
 

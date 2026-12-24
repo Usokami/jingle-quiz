@@ -59,6 +59,7 @@ public/              browser side
   css/                 style.css (shared), host.css, play.css, themes.css (one look per game)
   js/                  common.js (shared helpers), host.js, play.js,
                        price-host.js, price-player.js (กาดม่วนก๊วนCS's screens, self-contained)
+  img/ui/              icons (Fluent Emoji by Microsoft, MIT licence in img/ui/LICENSE)
   img/price/           กาดม่วนก๊วนCS pictures (1-25.jpg, used by prices.json) and the old sample SVG drawings (unused)
 ```
 To add a game: write `games/<name>.js`, register it in `games/index.js`, and add a `<name>-host.js` / `<name>-player.js`
@@ -137,6 +138,9 @@ re-downloads nothing (a tiny "304 Not Modified"); pictures are cached for 10 min
 so editing a page and refreshing still works. The host screen's lobby list and "n/total answered" counter update at most about
 8 times a second however many phones join or answer at once (with 300 phones that is about 3 lobby updates instead of 300).
 
+The next round's picture is downloaded in advance (in the lobby for round 1, then at each reveal), so it is ready when the
+question appears. Only one round ahead is ever sent; a player inspecting the page's traffic could see that one picture early.
+
 ## Themes
 Each screen family has its own look, switched on by the game the server reports (`setTheme()` in `public/js/common.js`, styles in `public/css/themes.css`):
 - **Choose a game** (the host home, also the password screen) – *Christmas*: a pine garland with twinkling coloured lights across the top, a snow bank along the bottom, and red and gold glows on deep green.
@@ -145,7 +149,7 @@ Each screen family has its own look, switched on by the game the server reports 
 
 The host screen switches as soon as a game is created, and a phone as soon as it joins (so the phone's join form stays plain, because the
 PIN does not say which game it is). Choosing **← Back** in the lobby returns the host to the Christmas picker, where each card previews its game's theme.
-The themes are pure CSS (no extra image files, so they work offline); on short screens (under 760 px tall) the decoration takes less room so the content keeps its space, and `prefers-reduced-motion` stops the twinkling lights.
+The theme decorations are pure CSS and the icons are local files in `public/img/ui/`, so everything works offline; on short screens (under 760 px tall) the decoration takes less room so the content keeps its space, and `prefers-reduced-motion` stops the twinkling lights.
 
 ## Ending a round
 There is no deadline and no "get ready" pause. In Quizmas the host screen counts down 30 seconds and plays a sound

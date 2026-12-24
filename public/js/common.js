@@ -35,12 +35,21 @@ function el(tag, attrs = {}, ...children) {
 }
 
 // Shows a picture, or hides the <img> when there is none. A broken link just hides it, so the text stays readable.
+// A new picture stays invisible until it has arrived, so the previous round's one is never shown under a new question.
 function setPicture(img, url) {
   img.onerror = () => { img.style.visibility = 'hidden'; };
-  img.style.visibility = '';
+  img.onload = () => { img.style.visibility = ''; };
+  img.style.visibility = url && img.getAttribute('src') !== url ? 'hidden' : '';
   img.hidden = !url;
   if (url) img.src = url; else img.removeAttribute('src');
 }
+
+// A decorative picture from public/img/ui/ (Fluent Emoji, MIT licence: see the LICENSE file there).
+const uiIcon = (name, className) => el('img', { class: className, src: `/img/ui/${name}.png`, alt: '' });
+
+// Downloads a picture into the browser's cache before the screen that shows it (the server's "preload" message).
+const preloaded = new Image();
+const preloadPicture = url => { preloaded.src = url; };
 
 // ===== Charts =====
 // Column chart ("how everyone answered"). rows: [{ label, sub?, symbol?, count, className?, highlight?, dim?, mark? }].
@@ -74,7 +83,13 @@ function connect(onOpen, onMessage) {
   const open = () => {
     socket = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
     socket.onopen = onOpen;
-    socket.onmessage = event => { try { onMessage(JSON.parse(event.data)); } catch (err) { console.error(err); } };
+    socket.onmessage = event => {
+      try {
+        const message = JSON.parse(event.data);
+        if (message.t === 'preload') preloadPicture(message.url);     // the same for every page and game
+        else onMessage(message);
+      } catch (err) { console.error(err); }
+    };
     socket.onclose = () => { if (!stopped) setTimeout(open, RECONNECT_DELAY_MS); };
   };
   open();

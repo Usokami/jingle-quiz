@@ -11,9 +11,9 @@ const CREATE_DEBOUNCE_MS = 2000;                             // ignore repeated 
 
 const PODIUM_DISPLAY_ORDER = [1, 0, 2];                   // left to right: 2nd, 1st, 3rd place
 const PODIUM_STEPS = [                                    // indexed by place (0 = winner)
-  { height: 220, colorClass: 'c2', medal: '🥇' },
-  { height: 160, colorClass: 'c3', medal: '🥈' },
-  { height: 110, colorClass: 'c0', medal: '🥉' },
+  { height: 220, colorClass: 'c2', medal: 'gold' },
+  { height: 160, colorClass: 'c3', medal: 'silver' },
+  { height: 110, colorClass: 'c0', medal: 'bronze' },
 ];
 const PODIUM_STEP_DELAYS_S = [.6, 1.2, 0];                // reveal order: 3rd, then 2nd, then winner
 const ROW_STAGGER_S = .08;
@@ -326,7 +326,7 @@ const messageHandlers = {
       return el('div', { class: 'step', style: `animation-delay:${PODIUM_STEP_DELAYS_S[k]}s` },
         el('span', { class: 'nm' }, m.top[place].name),
         el('span', {}, m.top[place].score + ' pts'),
-        el('div', { class: 'block ' + step.colorClass, style: `height:${step.height}px` }, step.medal));
+        el('div', { class: 'block ' + step.colorClass, style: `height:${step.height}px` }, uiIcon(step.medal, 'medal')));
     }));
 
     const firstUnplaced = PODIUM_STEPS.length;

@@ -5,8 +5,8 @@
 
 // ===== Configuration =====
 const SESSION_KEY_PREFIX = 'jq:';                          // localStorage: remembers who we are in each game
-const PODIUM_MEDALS = ['🏆', '🥈', '🥉'];
-const PARTICIPATION_MEDAL = '🎁';
+const PODIUM_MEDALS = ['trophy', 'silver', 'bronze'];
+const PARTICIPATION_MEDAL = 'gift';
 const MIN_STREAK_TO_SHOW = 2;
 
 // ===== Saved session (so a refresh or dropped connection rejoins as the same player) =====
@@ -82,7 +82,7 @@ const messageHandlers = {
   wait() { show('wait'); },
 
   podium(m) {
-    $('#podMark').textContent = PODIUM_MEDALS[m.rank - 1] || PARTICIPATION_MEDAL;
+    $('#podMark').replaceChildren(uiIcon(PODIUM_MEDALS[m.rank - 1] || PARTICIPATION_MEDAL, 'medal'));
     $('#podTitle').textContent = m.rank <= PODIUM_MEDALS.length ? `You placed #${m.rank}!` : `You finished #${m.rank} of ${m.of}`;
     $('#podScore').textContent = m.score + ' points';
     $('#meScore').textContent = m.score;

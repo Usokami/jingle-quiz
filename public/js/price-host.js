@@ -44,6 +44,7 @@
 
   document.querySelector('.games').insertAdjacentHTML('beforeend', `
     <button class="gamecard theme-card-market" id="pickPrice">
+      <img class="game-icon" src="/img/ui/gift.png" alt="">
       <h2>กาดม่วนก๊วนCS</h2>
       <p>A product appears — type your price guess. The closest guess scores the most.</p>
     </button>`);
