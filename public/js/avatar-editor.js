@@ -5,6 +5,7 @@ const AVATAR_TABS = [
   { label: '🎩 Hair & hats', parts: { top: 'Style', hairColor: 'Hair colour', hatColor: 'Hat colour' } },
   { label: '👕 Clothes', parts: { clothing: 'Outfit', clothesColor: 'Colour' } },
   { label: '👓 Glasses', parts: { accessories: 'Glasses' } },
+  { label: '💻 CS', parts: { gear: 'Computer science gear' } },
 ];
 
 const savedAvatar = () => {

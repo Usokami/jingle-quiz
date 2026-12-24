@@ -18,12 +18,19 @@
       'blazerAndSweater', 'overall', 'graphicShirt'] },
     { key: 'clothesColor', color: true, values: CLOTH_COLORS },
     { key: 'accessories', values: ['none', 'round', 'prescription01', 'prescription02', 'wayfarers', 'sunglasses', 'kurt', 'eyepatch'] },
+    // Computer science gear: not part of Avataaars, drawn on top by avatar.js. Keep new parts at the end (see cleanAvatar).
+    { key: 'gear', values: ['none', 'headset', 'vrHeadset', 'laptop', 'codeBubble', 'binary', 'idCard', 'bug'] },
   ];
 
   // A clean copy of a valid avatar, otherwise null.
-  const cleanAvatar = raw => Array.isArray(raw) && raw.length === AVATAR_PARTS.length
-    && AVATAR_PARTS.every((part, i) => Number.isInteger(raw[i]) && raw[i] >= 0 && raw[i] < part.values.length)
-    ? raw.slice() : null;
+  // A character saved before `gear` existed is one number short: it keeps its look and gets no gear.
+  const cleanAvatar = raw => {
+    if (!Array.isArray(raw)) return null;
+    const full = raw.length === AVATAR_PARTS.length - 1 ? [...raw, 0] : raw.slice();
+    return full.length === AVATAR_PARTS.length
+      && AVATAR_PARTS.every((part, i) => Number.isInteger(full[i]) && full[i] >= 0 && full[i] < part.values.length)
+      ? full : null;
+  };
 
   const randomAvatar = () => AVATAR_PARTS.map(part =>
     part.values[0] === 'none' && Math.random() < .7 ? 0 : Math.floor(Math.random() * part.values.length));

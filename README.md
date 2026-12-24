@@ -142,8 +142,8 @@ The next round's picture is downloaded in advance (in the lobby for round 1, the
 question appears. Only one round ahead is ever sent; a player inspecting the page's traffic could see that one picture early.
 
 ## Avatars
-While waiting in the lobby each player can dress up a character: skin, face, beard, hair or winter hat, clothes and glasses,
-or **Random**. It shows in the host's lobby, leaderboard and podium, and the phone remembers it for the next game. It is
+While waiting in the lobby each player can dress up a character: skin, face, beard, hair or winter hat, clothes, glasses
+and computer science gear (headset, VR headset, laptop, code bubble, binary digits, CS ID card, a bug), or **Random**. It shows in the host's lobby, leaderboard and podium, and the phone remembers it for the next game. It is
 locked once the game starts. The server only accepts numbers that pick from the lists in `public/js/avatar-parts.js`.
 The art is [Avataaars](https://avataaars.com/) by Pablo Stanley, drawn by DiceBear (bundled in `public/js/vendor/`, licences there).
 
