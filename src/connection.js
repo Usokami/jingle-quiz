@@ -96,7 +96,10 @@ function routeMessage(socket, message) {
   if (message.t === 'resume') return resumeHost(socket, message);
   if (socket.role === ROLE.HOST) return handleHostMessage(socket.game, message);
   if (message.t === 'join') return joinGame(socket, message);
-  if (socket.role === ROLE.PLAYER && socket.player) socket.game.handlePlayerMessage(socket.player, message);
+  if (socket.role === ROLE.PLAYER && socket.player) {
+    if (message.t === 'avatar') return socket.game.setAvatar(socket.player, message.avatar);
+    socket.game.handlePlayerMessage(socket.player, message);
+  }
 }
 
 function handleDisconnect(socket) {

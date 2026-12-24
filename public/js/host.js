@@ -221,9 +221,9 @@ function renderTypedReveal(m) {
 }
 
 // One row of the scoreboard / podium list. streak and points are optional.
-function rankRow({ position, name, score, streak, points, delaySeconds }) {
+function rankRow({ position, name, avatar, score, streak, points, delaySeconds }) {
   return el('div', { class: 'row', style: `animation-delay:${delaySeconds}s` },
-    el('span', {}, `${position}. ${name}`, streak >= 2 ? ` 🔥${streak}` : ''),
+    el('span', { class: 'who' }, `${position}.`, avatarImage(avatar), `${name}`, streak >= 2 ? ` 🔥${streak}` : ''),
     el('span', {}, String(score), points ? el('span', { class: 'pts' }, '+' + points) : null));
 }
 
@@ -276,9 +276,9 @@ const messageHandlers = {
     $('#startBtn').disabled = m.players.length === 0;
     $('#players').replaceChildren(...m.players.map(p =>
       el('span', {
-        class: 'player pop' + (p.on ? '' : ' off'), title: 'Remove ' + p.name,
+        class: 'player who pop' + (p.on ? '' : ' off'), title: 'Remove ' + p.name,
         onclick: () => confirm(`Remove ${p.name}?`) && sendToServer({ t: 'kick', id: p.id }),
-      }, p.name)));
+      }, avatarImage(p.avatar), p.name)));
   },
 
   question(m) {
@@ -310,7 +310,7 @@ const messageHandlers = {
     $('#sNext').textContent = m.last ? 'Final results' : 'Next question';
     $('#sRows').classList.toggle('compact', m.top.length > SCOREBOARD_COMPACT_ABOVE);
     $('#sRows').replaceChildren(...m.top.map((p, i) => rankRow({
-      position: i + 1, name: p.name, score: p.score, streak: p.streak, points: p.points,
+      position: i + 1, name: p.name, avatar: p.avatar, score: p.score, streak: p.streak, points: p.points,
       delaySeconds: Math.min(i * ROW_STAGGER_S, ROW_STAGGER_MAX_S),
     })));
     if (!m.top.length) $('#sRows').append(el('p', { class: 'sub' }, 'No players'));
@@ -324,6 +324,7 @@ const messageHandlers = {
     $('#pSteps').replaceChildren(...placesShown.map((place, k) => {
       const step = PODIUM_STEPS[place];
       return el('div', { class: 'step', style: `animation-delay:${PODIUM_STEP_DELAYS_S[k]}s` },
+        avatarImage(m.top[place].avatar),
         el('span', { class: 'nm' }, m.top[place].name),
         el('span', {}, m.top[place].score + ' pts'),
         el('div', { class: 'block ' + step.colorClass, style: `height:${step.height}px` }, uiIcon(step.medal, 'medal')));
@@ -331,7 +332,7 @@ const messageHandlers = {
 
     const firstUnplaced = PODIUM_STEPS.length;
     $('#pRest').replaceChildren(...m.top.slice(firstUnplaced).map((p, i) => rankRow({
-      position: i + firstUnplaced + 1, name: p.name, score: p.score,
+      position: i + firstUnplaced + 1, name: p.name, avatar: p.avatar, score: p.score,
       delaySeconds: PODIUM_LIST_START_DELAY_S + i * ROW_STAGGER_S,
     })));
 

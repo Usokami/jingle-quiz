@@ -8,6 +8,7 @@ const { PORT, MAX_PLAYERS, MAX_PLAYERS_PER_IP, MAX_NICKNAME_LENGTH, HOST_UPDATE_
 const { lanAddresses } = require('./network');
 const { send } = require('./messaging');
 const { generatePin } = require('./registry');
+const { cleanAvatar, randomAvatar } = require('../public/js/avatar-parts');
 
 const PODIUM_SIZE = 10;
 
@@ -55,7 +56,7 @@ class Room {
 
   lobbyUpdate() {
     this.throttledToHost('lobby', () =>
-      ({ t: 'lobby', players: [...this.players.values()].map(p => ({ id: p.id, name: p.name, on: !!p.ws })) }));
+      ({ t: 'lobby', players: [...this.players.values()].map(p => ({ id: p.id, name: p.name, avatar: p.avatar, on: !!p.ws })) }));
   }
 
   createdMsg() {
@@ -66,7 +67,7 @@ class Room {
   }
 
   joinedMsg(player) {
-    return { t: 'joined', id: player.id, name: player.name, pin: this.pin, title: this.title, game: this.kind };
+    return { t: 'joined', id: player.id, name: player.name, pin: this.pin, title: this.title, game: this.kind, avatar: player.avatar };
   }
 
   // ----- Host connection -----
@@ -81,7 +82,7 @@ class Room {
 
   // ----- Player roster -----
   // Seats a new player, or reattaches a returning one (by id). Returns { player } or { error }.
-  joinPlayer(socket, { id, name }) {
+  joinPlayer(socket, { id, name, avatar }) {
     let player = typeof id === 'string' && this.players.get(id);
     if (player) {
       if (player.ws && player.ws !== socket) { player.ws.player = null; player.ws.close(); }
@@ -89,7 +90,7 @@ class Room {
       const nickname = normalizeNickname(name);
       const error = this.admissionError(nickname, socket.ip);
       if (error) return { error };
-      player = this.createPlayer(nickname, socket.ip);
+      player = this.createPlayer(nickname, socket.ip, avatar);
       this.players.set(player.id, player);
     }
     player.ws = socket;
@@ -107,11 +108,19 @@ class Room {
     return null;
   }
 
-  createPlayer(name, ip) {
+  createPlayer(name, ip, avatar) {
     return {
-      id: crypto.randomUUID(), name, ip, ws: null, view: null,
+      id: crypto.randomUUID(), name, avatar: cleanAvatar(avatar) || randomAvatar(), ip, ws: null, view: null,
       score: 0, streak: 0, answer: null, answerDelayMs: null, lastPoints: 0, lastResult: null,
     };
+  }
+
+  // Dressing up is for the lobby: once the game starts, the character stays as it is.
+  setAvatar(player, raw) {
+    const avatar = this.state === 'lobby' && cleanAvatar(raw);
+    if (!avatar) return;
+    player.avatar = avatar;
+    this.lobbyUpdate();
   }
 
   playerDisconnected(player) {
@@ -151,7 +160,7 @@ class Room {
     const ranked = this.ranked();
     this.hostView = {
       t: 'podium', title: this.title,
-      top: ranked.slice(0, PODIUM_SIZE).map(p => ({ name: p.name, score: p.score })),
+      top: ranked.slice(0, PODIUM_SIZE).map(p => ({ name: p.name, avatar: p.avatar, score: p.score })),
     };
     this.toHost(this.hostView);
     ranked.forEach((p, i) => this.toPlayer(p, { t: 'podium', rank: i + 1, of: ranked.length, score: p.score }));

@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/play.css">
 <link rel="stylesheet" href="/css/themes.css">
+<link rel="stylesheet" href="/css/avatar.css">
 </head>
 <body>
 
@@ -22,7 +23,8 @@
 
 <section class="screen" id="lobby" hidden>
   <h2 style="margin:0">You're in!</h2>
-  <p class="sub">See your nickname on the big screen?<br>Wait for the host to start.</p>
+  <p class="sub">Dress up your character while you wait!</p>
+  <div class="avatar-editor" id="avatarEditor"></div>
 </section>
 
 <section class="screen" id="answer" hidden>
@@ -75,9 +77,13 @@
   <a class="btn" href="/" style="text-decoration:none">Back</a>
 </section>
 
-<div class="me" id="me" hidden><span id="meName"></span><span id="meScore">0</span></div>
+<div class="me" id="me" hidden><span class="who"><img class="avatar" id="meAvatar" alt=""><span id="meName"></span></span><span id="meScore">0</span></div>
 
 <script src="/js/common.js"></script>
+<script src="/js/vendor/avataaars.js"></script>
+<script src="/js/avatar-parts.js"></script>
+<script src="/js/avatar.js"></script>
+<script src="/js/avatar-editor.js"></script>
 <script src="/js/price-player.js"></script>
 <script src="/js/play.js"></script>
 </body>

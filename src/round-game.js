@@ -124,7 +124,7 @@ class RoundGame extends Room {
     this.hostView = {
       t: 'scoreboard', last: this.roundIndex === this.totalRounds - 1,
       // Every player, best first (the field is called "top" for historical reasons).
-      top: this.ranked().map(p => ({ name: p.name, score: p.score, points: p.lastPoints, streak: p.streak })),
+      top: this.ranked().map(p => ({ name: p.name, avatar: p.avatar, score: p.score, points: p.lastPoints, streak: p.streak })),
     };
     this.toHost(this.hostView);
     this.scheduleAutoNext();

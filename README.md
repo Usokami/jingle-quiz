@@ -141,6 +141,12 @@ so editing a page and refreshing still works. The host screen's lobby list and "
 The next round's picture is downloaded in advance (in the lobby for round 1, then at each reveal), so it is ready when the
 question appears. Only one round ahead is ever sent; a player inspecting the page's traffic could see that one picture early.
 
+## Avatars
+While waiting in the lobby each player can dress up a character: skin, face, beard, hair or winter hat, clothes and glasses,
+or **Random**. It shows in the host's lobby, leaderboard and podium, and the phone remembers it for the next game. It is
+locked once the game starts. The server only accepts numbers that pick from the lists in `public/js/avatar-parts.js`.
+The art is [Avataaars](https://avataaars.com/) by Pablo Stanley, drawn by DiceBear (bundled in `public/js/vendor/`, licences there).
+
 ## Themes
 Each screen family has its own look, switched on by the game the server reports (`setTheme()` in `public/js/common.js`, styles in `public/css/themes.css`):
 - **Choose a game** (the host home, also the password screen) – *Christmas*: a pine garland with twinkling coloured lights across the top, a snow bank along the bottom, and red and gold glows on deep green.

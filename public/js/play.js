@@ -25,8 +25,13 @@ const connection = connect(rejoinIfSaved, onMessage);
 const sendToServer = message => connection.send(message);
 initGames({ send: sendToServer });
 
+const avatarEditor = createAvatarEditor($('#avatarEditor'), avatar => {
+  $('#meAvatar').src = avatarUrl(avatar);
+  sendToServer({ t: 'avatar', avatar });
+});
+
 function rejoinIfSaved() {
-  if (session) sendToServer({ t: 'join', pin, id: session.id, name: session.name });
+  if (session) sendToServer({ t: 'join', pin, id: session.id, name: session.name, avatar: avatarEditor.get() });
 }
 
 // ===== Join form =====
@@ -41,7 +46,7 @@ $('#joinForm').addEventListener('submit', event => {
   if (!name) return $('#joinErr').textContent = 'Pick a nickname';
   $('#joinErr').textContent = '';
   session = { name };
-  sendToServer({ t: 'join', pin, name });
+  sendToServer({ t: 'join', pin, name, avatar: avatarEditor.get() });
 });
 
 // ===== Message handlers (one per server message type) =====
@@ -58,6 +63,8 @@ const messageHandlers = {
     history.replaceState(null, '', '/play?pin=' + m.pin);
     $('#me').hidden = false;
     $('#meName').textContent = m.name;
+    avatarEditor.set(m.avatar);                       // the server's copy is what everyone else sees
+    $('#meAvatar').src = avatarUrl(avatarEditor.get());
     setTheme(m.game);                                // each game has its own look (themes.css)
     show('lobby');
   },
