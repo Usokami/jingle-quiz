@@ -105,11 +105,8 @@ fetch('/api/host').then(r => r.json()).then(config => {
 // The server answers with the lobby, or with an error that is shown on this home screen.
 $('#pickQuiz').onclick = () => sendToServer({ t: 'create' });
 
-// "End game": asks first (it cannot be undone), then everybody jumps to the final results.
-function confirmAndEndGame() {
-  if (confirm('End the game now and show the final results?\nจบเกมตอนนี้และแสดงผลสุดท้ายหรือไม่?')) sendToServer({ t: 'end' });
-}
-$('#sEnd').onclick = confirmAndEndGame;
+// "End game": everybody jumps straight to the final results (it cannot be undone).
+$('#sEnd').onclick = () => sendToServer({ t: 'end' });
 
 // Every "next" style button advances the game by one step.
 $('#startBtn').onclick = $('#skipBtn').onclick = $('#rNext').onclick = $('#sNext').onclick = () => sendToServer({ t: 'next' });

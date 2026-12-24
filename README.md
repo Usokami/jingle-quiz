@@ -166,7 +166,7 @@ so an instant answer earns the most and an answer after `time` seconds or later 
 
 ## Auto next
 **Off by default.** After a round's results (the reveal) and again after the leaderboard, the game waits for the host to
-press **Next** (reveal → leaderboard → next question; after the last leaderboard, the final podium). **End game** is on the leaderboard screen (it asks to confirm), so it cannot be hit by accident during a question.
+press **Next** (reveal → leaderboard → next question; after the last leaderboard, the final podium). **End game** is on the leaderboard screen, so it cannot be hit by accident during a question. It ends the game at once, without asking.
 To make it move on by itself, set `AUTO_NEXT_SECONDS` to a number of seconds (`0` or unset = off). The host then sees
 "Next in 15…" and can still press **Next** to go sooner:
 ```bash
