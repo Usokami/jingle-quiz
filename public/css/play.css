@@ -46,3 +46,8 @@ html[data-theme="school"] body:has(#me:not([hidden])) .screen { padding-bottom: 
   #answer .choice { gap: 4px; padding: 8px 6px; font-size: .9rem; }
   #answer .choice .sym { font-size: 1.5rem; }
 }
+
+/* Gift Catch, the mini game on the final screen (minigame.js) */
+.mini { align-items: center; padding: 14px; }
+.mini-status { margin: 0; font-weight: 700; }
+.mini-canvas { display: block; width: 100%; height: clamp(180px, 42vh, 420px); border-radius: 12px; background: linear-gradient(#10243f, #2b4a6f); border-bottom: 6px solid #fff; touch-action: none; user-select: none; }
